@@ -3108,6 +3108,45 @@ Census. Element counts are unchanged. `Connector::association` fills more
 `Element::name`/`qualifiedName` (Pilot examples +94/+20), `Feature::type` and
 `Usage::definition` (+17) gain a little. No verdict changed.
 
+## Step 61: OpenSysML at eb22d9bbdc (#2720 derived properties); props suites +18 (C21 passes in full), census unanswered 32 -> 21
+OpenSysML develop moved from `8e95d5fd87` to `eb22d9bbdc` (404 commits, 29
+merges), among them #2720 (more of the normative api-json form derived, and
+`instantiatedType` of an operator expression without syntax resolved from its
+operator), #2738 (implied relationships as elements in the semantic model, the
+first of three steps of #2415; no surface turns it on yet), #2729 (trigger
+function and receiver binding of an accept action), #2763 (succession end
+references in the export), #2742, #2799, the .NET client (#2728) and the
+NPR 7150 and HDBK 1009 libraries. sysml-toolkit v0.13.0 and the Pilot
+`82d26f18a7` are unchanged; the opensysml-go module needed no change.
+
+Suites. The props suites pass 18 more cases, all `instantiatedType` in C21:
+the type operators `as`, `all` and `istype` (C21-115..123, until now not
+derived) and the plain operators of Step 59 (C21-199..207). C21 now passes in full there. No
+other case moved in any suite. The props failures left are B13 first-end
+references (15) and C20 `while` (3). #2068 was closed by #2763 and reopened the
+same day: #2763 fixed the export's `relatedFeature` of unnamed, shorthand and
+action-node successions, but the first end's `ReferenceSubsetting` of the
+shorthand, action-node, guarded and transition forms is derived only as an
+implied relationship, which no surface includes yet (#2738 and its two
+follow-ups). That is what B13 reads, so its 15 cases wait for that.
+
+Census. Twelve derived properties OpenSysML declared not derived are answered
+now (`ActionDefinition::action`, `CalculationDefinition::calculation`,
+`BooleanExpression::predicate`, `EventOccurrenceUsage::eventOccurrence`,
+`PerformActionUsage::performedAction`, `ExhibitStateUsage::exhibitedState`,
+`Expression`/`Function::isModelLevelEvaluable`, `MetadataFeature::metaclass`,
+`AssertConstraintUsage::assertedConstraint`, and, always empty as for the
+Pilot, `AnnotatingElement::owningAnnotatingRelationship` and
+`Package::filterCondition`); `InstantiationExpression::instantiatedType` is
+answered on every element of the matrix models (62/62). Unanswered properties:
+matrix models 32 -> 21, Pilot examples 52 -> 40. Two verdicts are new, "fills
+more" for `ActionDefinition::action` and `CalculationDefinition::calculation`:
+OpenSysML and sysml-toolkit fill them on every element, the Pilot on none. The
+Pilot has no setting delegate for either (it has one for
+`ActionUsage::actionDefinition`), so it answers empty; SysML derives them from
+the definition's action and calculation usages. A Pilot gap, not an OpenSysML
+one; noted, not reported.
+
 ## Plan status
 All matrices of the Step 3 plan are written: 21 matrices, 1558 cases (A01,
 A02, A03, A10, A20, A30, A40, A50, A60, B10, B11, B12, B20, C01, C10, C20,
@@ -3176,3 +3215,4 @@ Step 57 took OpenSysML #2617/#2618 (action node parameters): props +6 (C20 assig
 Step 58 took OpenSysML #2701 (#2698 fixed): props +6 (C21 chain); opensysml-go module tidied for #2567.
 Step 59 added C21 plain operator expressions (+, unary -, >) after #2701: 24 matrices, 2128 cases; v1.5.0.
 Step 60 took OpenSysML at 8e95d5fd87 (#2711 implied binding connectors); no case moved, census gains.
+Step 61 took OpenSysML at eb22d9bbdc (#2720): props +18, C21 passes in full; census unanswered 32 -> 21.
