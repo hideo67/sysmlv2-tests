@@ -1,14 +1,14 @@
 # SysML v2 derived-property census
 
-Test suite commit: `bd90e38df974`
+Test suite commit: `03b0e15a1301`
 
 ## Versions tested
 
 |suite|MDK|version (git describe)|commit|commit date|standard library|API exercised|toolchain|run at (UTC)|
 |--|--|--|--|--|--|--|--|--|
-|pilot-java|SysML v2 Pilot Implementation|`2026-09.1-16-g82d26f18a` (master)|[`82d26f18a7`](https://github.com/Systems-Modeling/SysML-v2-Pilot-Implementation/commit/82d26f18a72569263f1971e1156c0f5f100e0b05)|2026-11-16|sysml.library of the tested commit (0.64.0-SNAPSHOT)|EMF model (org.omg.sysml.lang.sysml) via SysMLInteractive, build 0.64.0-SNAPSHOT|openjdk version "21.0.13.1" 2026-11-17|2026-11-28 12:44:34|
-|sysml-toolkit-rs|sysml-toolkit|`v0.13.0` (HEAD)|[`c8d256bdf6`](https://github.com/Open-MBEE/sysml-toolkit/commit/c8d256bdf6638d3f867e61850df332da43a0f9e9)|2026-11-19|SysML-v2-Release 2026-05 (de1070ae8), submodule spec-refs/SysML-v2-Release|Rust crate sysmlv2-parser, ResolvedModel compatibility reader (element_properties, derived), closure policy with implied heritage|rustc 1.99.1 (58cf8f9c3 2026-10-13)|2026-11-28 12:44:44|
-|opensysml-go-props|OpenSysML|`nightly-20261128-8e95d5fd87` (develop)|[`8e95d5fd87`](https://github.com/Open-MBEE/OpenSysML/commit/8e95d5fd874569265bbc6602b200fcc200fb8430)|2026-11-28|embedded; SysML-v2-Release 2026-09.1 (9546486f4), per scripts/pilot-pin.sh|Go API (client/opensysml) in process, element properties API (GetElementProperties)|go version go1.27.3 linux/amd64|2026-11-28 12:45:12|
+|pilot-java|SysML v2 Pilot Implementation|`2026-09.1-16-g82d26f18a` (master)|[`82d26f18a7`](https://github.com/Systems-Modeling/SysML-v2-Pilot-Implementation/commit/82d26f18a72569263f1971e1156c0f5f100e0b05)|2026-11-16|sysml.library of the tested commit (0.64.0-SNAPSHOT)|EMF model (org.omg.sysml.lang.sysml) via SysMLInteractive, build 0.64.0-SNAPSHOT|openjdk version "21.0.13.1" 2026-11-17|2026-11-30 12:19:01|
+|sysml-toolkit-rs|sysml-toolkit|`v0.13.0` (HEAD)|[`c8d256bdf6`](https://github.com/Open-MBEE/sysml-toolkit/commit/c8d256bdf6638d3f867e61850df332da43a0f9e9)|2026-11-19|SysML-v2-Release 2026-05 (de1070ae8), submodule spec-refs/SysML-v2-Release|Rust crate sysmlv2-parser, ResolvedModel compatibility reader (element_properties, derived), closure policy with implied heritage|rustc 1.99.1 (58cf8f9c3 2026-10-13)|2026-11-30 12:19:11|
+|opensysml-go-props|OpenSysML|`nightly-20261129-c4a5a0bfc3-297-geb22d9bbdc` (develop)|[`eb22d9bbdc`](https://github.com/Open-MBEE/OpenSysML/commit/eb22d9bbdcc31703669896d4dc844d09e5b18e44)|2026-11-30|embedded; SysML-v2-Release 2026-09.1 (9546486f4), per scripts/pilot-pin.sh|Go API (client/opensysml) in process, element properties API (GetElementProperties)|go version go1.27.3 linux/amd64|2026-11-30 12:19:40|
 
 Local changes at run time (tracked files only):
 
@@ -35,8 +35,8 @@ Properties, of those carried by some element of the corpus: answered with values
 
 |corpus|pilot-java|sysml-toolkit-rs|opensysml-go-props|
 |--|:-:|:-:|:-:|
-|matrix-models|201 / 75 / 0|198 / 76 / 2|182 / 62 / 32|
-|pilot-examples|300 / 22 / 0|297 / 22 / 3|253 / 16 / 52|
+|matrix-models|201 / 75 / 0|198 / 76 / 2|191 / 64 / 21|
+|pilot-examples|300 / 22 / 0|297 / 22 / 3|264 / 17 / 40|
 
 ## Differences from the reference
 
@@ -78,14 +78,12 @@ Properties, of those carried by some element of the corpus: answered with values
 |`Function::expression`|fills more|100% vs 0% (15/15 vs 0/15)||
 |`StateDefinition::state`|fills more|100% vs 0% (7/7 vs 0/7)||
 
-**opensysml-go-props**: 44 properties
+**opensysml-go-props**: 35 properties
 
 |property|difference|detail|note|
 |--|--|--|--|
-|`ActionDefinition::action`|unanswered|42 elements|ActionDefinition::action is not derived by OpenSysML: Requires the ActionDefinition::action engine fact: a resolved graph relationship or semantic value for this property, which the current semantic index does not provide.|
 |`AllocationDefinition::allocation`|unanswered|3 elements|AllocationDefinition::allocation is not derived by OpenSysML: Requires the AllocationDefinition::allocation engine fact: a resolved graph relationship or semantic value for this property, which the current semantic index does not provide.|
 |`AnalysisCaseDefinition::resultExpression`|unanswered|3 elements|AnalysisCaseDefinition::resultExpression is not derived by OpenSysML: Requires the AnalysisCaseDefinition::resultExpression engine fact: evaluate the AST expression and resolve its resulting Feature or value.|
-|`AnnotatingElement::owningAnnotatingRelationship`|unanswered|26 elements|AnnotatingElement::owningAnnotatingRelationship is not derived by OpenSysML: Requires the AnnotatingElement::owningAnnotatingRelationship engine fact: the annotation/documentation relationship endpoint and its owning element.|
 |`AssignmentActionUsage::referent`|unanswered|7 elements|AssignmentActionUsage::referent is not derived by OpenSysML: Requires the AssignmentActionUsage::referent engine fact: a resolved graph relationship or semantic value for this property, which the current semantic index does not provide.|
 |`AssignmentActionUsage::targetArgument`|unanswered|7 elements|AssignmentActionUsage::targetArgument is not derived by OpenSysML: Requires the AssignmentActionUsage::targetArgument engine fact: evaluate the AST expression and resolve its resulting Feature or value.|
 |`AssignmentActionUsage::valueExpression`|unanswered|7 elements|AssignmentActionUsage::valueExpression is not derived by OpenSysML: Requires the AssignmentActionUsage::valueExpression engine fact: evaluate the AST expression and resolve its resulting Feature or value.|
@@ -93,23 +91,14 @@ Properties, of those carried by some element of the corpus: answered with values
 |`Association::relatedType`|unanswered|17 elements|Association::relatedType is not derived by OpenSysML: Requires the Association::relatedType engine fact: the connector-end membership, its referenced Feature, and the associated Type needed by this property.|
 |`Association::sourceType`|unanswered|17 elements|Association::sourceType is not derived by OpenSysML: Requires the Association::sourceType engine fact: the connector-end membership, its referenced Feature, and the associated Type needed by this property.|
 |`Association::targetType`|unanswered|17 elements|Association::targetType is not derived by OpenSysML: Requires the Association::targetType engine fact: the connector-end membership, its referenced Feature, and the associated Type needed by this property.|
-|`BooleanExpression::predicate`|unanswered|3 elements|BooleanExpression::predicate is not derived by OpenSysML: Requires the BooleanExpression::predicate engine fact: evaluate the AST expression and resolve its resulting Feature or value.|
-|`CalculationDefinition::calculation`|unanswered|11 elements|CalculationDefinition::calculation is not derived by OpenSysML: Requires the CalculationDefinition::calculation engine fact: a resolved graph relationship or semantic value for this property, which the current semantic index does not provide.|
 |`ConnectionDefinition::connectionEnd`|unanswered|17 elements|ConnectionDefinition::connectionEnd is not derived by OpenSysML: Requires the ConnectionDefinition::connectionEnd engine fact: a resolved graph relationship or semantic value for this property, which the current semantic index does not provide.|
 |`EnumerationDefinition::enumeratedValue`|unanswered|3 elements|EnumerationDefinition::enumeratedValue is not derived by OpenSysML: Requires the EnumerationDefinition::enumeratedValue engine fact: a resolved graph relationship or semantic value for this property, which the current semantic index does not provide.|
-|`EventOccurrenceUsage::eventOccurrence`|unanswered|17 elements|EventOccurrenceUsage::eventOccurrence is not derived by OpenSysML: Requires the EventOccurrenceUsage::eventOccurrence engine fact: a resolved graph relationship or semantic value for this property, which the current semantic index does not provide.|
-|`ExhibitStateUsage::exhibitedState`|unanswered|4 elements|ExhibitStateUsage::exhibitedState is not derived by OpenSysML: Requires the ExhibitStateUsage::exhibitedState engine fact: a resolved graph relationship or semantic value for this property, which the current semantic index does not provide.|
-|`Expression::isModelLevelEvaluable`|unanswered|216 elements|Expression::isModelLevelEvaluable is not derived by OpenSysML: Requires the Expression::isModelLevelEvaluable engine fact: evaluate the expression or function body and determine whether its result is model-level.|
 |`ForLoopActionUsage::seqArgument`|unanswered|2 elements|ForLoopActionUsage::seqArgument is not derived by OpenSysML: Requires the ForLoopActionUsage::seqArgument engine fact: evaluate the AST expression and resolve its resulting Feature or value.|
-|`Function::isModelLevelEvaluable`|unanswered|15 elements|Function::isModelLevelEvaluable is not derived by OpenSysML: Requires the Function::isModelLevelEvaluable engine fact: evaluate the expression or function body and determine whether its result is model-level.|
 |`IfActionUsage::elseAction`|unanswered|2 elements|IfActionUsage::elseAction is not derived by OpenSysML: Requires the IfActionUsage::elseAction engine fact: a resolved graph relationship or semantic value for this property, which the current semantic index does not provide.|
 |`IfActionUsage::ifArgument`|unanswered|2 elements|IfActionUsage::ifArgument is not derived by OpenSysML: Requires the IfActionUsage::ifArgument engine fact: evaluate the AST expression and resolve its resulting Feature or value.|
 |`IfActionUsage::thenAction`|unanswered|2 elements|IfActionUsage::thenAction is not derived by OpenSysML: Requires the IfActionUsage::thenAction engine fact: a resolved graph relationship or semantic value for this property, which the current semantic index does not provide.|
 |`InterfaceDefinition::interfaceEnd`|unanswered|7 elements|InterfaceDefinition::interfaceEnd is not derived by OpenSysML: Requires the InterfaceDefinition::interfaceEnd engine fact: a resolved graph relationship or semantic value for this property, which the current semantic index does not provide.|
 |`LoopActionUsage::bodyAction`|unanswered|4 elements|LoopActionUsage::bodyAction is not derived by OpenSysML: Requires the LoopActionUsage::bodyAction engine fact: a resolved graph relationship or semantic value for this property, which the current semantic index does not provide.|
-|`MetadataFeature::metaclass`|unanswered|14 elements|MetadataFeature::metaclass is not derived by OpenSysML: Requires the MetadataFeature::metaclass engine fact: a resolved graph relationship or semantic value for this property, which the current semantic index does not provide.|
-|`Package::filterCondition`|unanswered|39 elements|Package::filterCondition is not derived by OpenSysML: Requires the Package::filterCondition engine fact: a resolved graph relationship or semantic value for this property, which the current semantic index does not provide.|
-|`PerformActionUsage::performedAction`|unanswered|15 elements|PerformActionUsage::performedAction is not derived by OpenSysML: Requires the PerformActionUsage::performedAction engine fact: a resolved graph relationship or semantic value for this property, which the current semantic index does not provide.|
 |`TextualRepresentation::representedElement`|unanswered|3 elements|TextualRepresentation::representedElement is not derived by OpenSysML: Requires the TextualRepresentation::representedElement engine fact: a resolved graph relationship or semantic value for this property, which the current semantic index does not provide.|
 |`VerificationCaseDefinition::verifiedRequirement`|unanswered|3 elements|VerificationCaseDefinition::verifiedRequirement is not derived by OpenSysML: Requires the VerificationCaseDefinition::verifiedRequirement engine fact: a resolved graph relationship or semantic value for this property, which the current semantic index does not provide.|
 |`WhileLoopActionUsage::untilArgument`|unanswered|2 elements|WhileLoopActionUsage::untilArgument is not derived by OpenSysML: Requires the WhileLoopActionUsage::untilArgument engine fact: evaluate the AST expression and resolve its resulting Feature or value.|
@@ -121,7 +110,9 @@ Properties, of those carried by some element of the corpus: answered with values
 |`Feature::ownedRedefinition`|fills less|3% vs 37% (36/1436 vs 541/1473)||
 |`Feature::ownedSubsetting`|fills less|9% vs 100% (135/1436 vs 1473/1473)||
 |`Type::ownedSpecialization`|fills less|28% vs 99% (462/1668 vs 1691/1705)||
+|`ActionDefinition::action`|fills more|100% vs 0% (42/42 vs 0/42)||
 |`Annotation::owningAnnotatedElement`|fills more|100% vs 0% (7/7 vs 0/7)||
+|`CalculationDefinition::calculation`|fills more|100% vs 0% (11/11 vs 0/11)||
 |`Element::owner`|fills more|99% vs 42% (4126/4152 vs 1756/4222)||
 |`Function::expression`|fills more|100% vs 0% (15/15 vs 0/15)||
 |`InvocationExpression::operand`|fills more|96% vs 0% (50/52 vs 0/54)||
@@ -175,16 +166,13 @@ Properties, of those carried by some element of the corpus: answered with values
 |`ViewUsage::exposedElement`|fills more|67% vs 11% (6/9 vs 1/9)||
 |`ViewpointUsage::viewpointStakeholder`|fills more|100% vs 50% (2/2 vs 1/2)||
 
-**opensysml-go-props**: 73 properties
+**opensysml-go-props**: 63 properties
 
 |property|difference|detail|note|
 |--|--|--|--|
-|`ActionDefinition::action`|unanswered|124 elements|ActionDefinition::action is not derived by OpenSysML: Requires the ActionDefinition::action engine fact: a resolved graph relationship or semantic value for this property, which the current semantic index does not provide.|
 |`AllocationDefinition::allocation`|unanswered|3 elements|AllocationDefinition::allocation is not derived by OpenSysML: Requires the AllocationDefinition::allocation engine fact: a resolved graph relationship or semantic value for this property, which the current semantic index does not provide.|
 |`AnalysisCaseDefinition::resultExpression`|unanswered|14 elements|AnalysisCaseDefinition::resultExpression is not derived by OpenSysML: Requires the AnalysisCaseDefinition::resultExpression engine fact: evaluate the AST expression and resolve its resulting Feature or value.|
 |`AnalysisCaseUsage::resultExpression`|unanswered|27 elements|AnalysisCaseUsage::resultExpression is not derived by OpenSysML: Requires the AnalysisCaseUsage::resultExpression engine fact: evaluate the AST expression and resolve its resulting Feature or value.|
-|`AnnotatingElement::owningAnnotatingRelationship`|unanswered|303 elements|AnnotatingElement::owningAnnotatingRelationship is not derived by OpenSysML: Requires the AnnotatingElement::owningAnnotatingRelationship engine fact: the annotation/documentation relationship endpoint and its owning element.|
-|`AssertConstraintUsage::assertedConstraint`|unanswered|39 elements|AssertConstraintUsage::assertedConstraint is not derived by OpenSysML: Requires the AssertConstraintUsage::assertedConstraint engine fact: a resolved graph relationship or semantic value for this property, which the current semantic index does not provide.|
 |`AssignmentActionUsage::referent`|unanswered|20 elements|AssignmentActionUsage::referent is not derived by OpenSysML: Requires the AssignmentActionUsage::referent engine fact: a resolved graph relationship or semantic value for this property, which the current semantic index does not provide.|
 |`AssignmentActionUsage::targetArgument`|unanswered|20 elements|AssignmentActionUsage::targetArgument is not derived by OpenSysML: Requires the AssignmentActionUsage::targetArgument engine fact: evaluate the AST expression and resolve its resulting Feature or value.|
 |`AssignmentActionUsage::valueExpression`|unanswered|20 elements|AssignmentActionUsage::valueExpression is not derived by OpenSysML: Requires the AssignmentActionUsage::valueExpression engine fact: evaluate the AST expression and resolve its resulting Feature or value.|
@@ -192,25 +180,16 @@ Properties, of those carried by some element of the corpus: answered with values
 |`Association::relatedType`|unanswered|36 elements|Association::relatedType is not derived by OpenSysML: Requires the Association::relatedType engine fact: the connector-end membership, its referenced Feature, and the associated Type needed by this property.|
 |`Association::sourceType`|unanswered|36 elements|Association::sourceType is not derived by OpenSysML: Requires the Association::sourceType engine fact: the connector-end membership, its referenced Feature, and the associated Type needed by this property.|
 |`Association::targetType`|unanswered|36 elements|Association::targetType is not derived by OpenSysML: Requires the Association::targetType engine fact: the connector-end membership, its referenced Feature, and the associated Type needed by this property.|
-|`BooleanExpression::predicate`|unanswered|210 elements|BooleanExpression::predicate is not derived by OpenSysML: Requires the BooleanExpression::predicate engine fact: evaluate the AST expression and resolve its resulting Feature or value.|
-|`CalculationDefinition::calculation`|unanswered|45 elements|CalculationDefinition::calculation is not derived by OpenSysML: Requires the CalculationDefinition::calculation engine fact: a resolved graph relationship or semantic value for this property, which the current semantic index does not provide.|
 |`ConnectionDefinition::connectionEnd`|unanswered|34 elements|ConnectionDefinition::connectionEnd is not derived by OpenSysML: Requires the ConnectionDefinition::connectionEnd engine fact: a resolved graph relationship or semantic value for this property, which the current semantic index does not provide.|
 |`EnumerationDefinition::enumeratedValue`|unanswered|9 elements|EnumerationDefinition::enumeratedValue is not derived by OpenSysML: Requires the EnumerationDefinition::enumeratedValue engine fact: a resolved graph relationship or semantic value for this property, which the current semantic index does not provide.|
-|`EventOccurrenceUsage::eventOccurrence`|unanswered|209 elements|EventOccurrenceUsage::eventOccurrence is not derived by OpenSysML: Requires the EventOccurrenceUsage::eventOccurrence engine fact: a resolved graph relationship or semantic value for this property, which the current semantic index does not provide.|
-|`ExhibitStateUsage::exhibitedState`|unanswered|3 elements|ExhibitStateUsage::exhibitedState is not derived by OpenSysML: Requires the ExhibitStateUsage::exhibitedState engine fact: a resolved graph relationship or semantic value for this property, which the current semantic index does not provide.|
-|`Expression::isModelLevelEvaluable`|unanswered|3423 elements|Expression::isModelLevelEvaluable is not derived by OpenSysML: Requires the Expression::isModelLevelEvaluable engine fact: evaluate the expression or function body and determine whether its result is model-level.|
 |`FlowDefinition::flowEnd`|unanswered|2 elements|FlowDefinition::flowEnd is not derived by OpenSysML: Requires the FlowDefinition::flowEnd engine fact: a resolved graph relationship or semantic value for this property, which the current semantic index does not provide.|
 |`ForLoopActionUsage::seqArgument`|unanswered|2 elements|ForLoopActionUsage::seqArgument is not derived by OpenSysML: Requires the ForLoopActionUsage::seqArgument engine fact: evaluate the AST expression and resolve its resulting Feature or value.|
-|`Function::isModelLevelEvaluable`|unanswered|90 elements|Function::isModelLevelEvaluable is not derived by OpenSysML: Requires the Function::isModelLevelEvaluable engine fact: evaluate the expression or function body and determine whether its result is model-level.|
 |`IfActionUsage::elseAction`|unanswered|4 elements|IfActionUsage::elseAction is not derived by OpenSysML: Requires the IfActionUsage::elseAction engine fact: a resolved graph relationship or semantic value for this property, which the current semantic index does not provide.|
 |`IfActionUsage::ifArgument`|unanswered|4 elements|IfActionUsage::ifArgument is not derived by OpenSysML: Requires the IfActionUsage::ifArgument engine fact: evaluate the AST expression and resolve its resulting Feature or value.|
 |`IfActionUsage::thenAction`|unanswered|4 elements|IfActionUsage::thenAction is not derived by OpenSysML: Requires the IfActionUsage::thenAction engine fact: a resolved graph relationship or semantic value for this property, which the current semantic index does not provide.|
 |`IncludeUseCaseUsage::useCaseIncluded`|unanswered|9 elements|IncludeUseCaseUsage::useCaseIncluded is not derived by OpenSysML: Requires the IncludeUseCaseUsage::useCaseIncluded engine fact: a resolved graph relationship or semantic value for this property, which the current semantic index does not provide.|
 |`InterfaceDefinition::interfaceEnd`|unanswered|12 elements|InterfaceDefinition::interfaceEnd is not derived by OpenSysML: Requires the InterfaceDefinition::interfaceEnd engine fact: a resolved graph relationship or semantic value for this property, which the current semantic index does not provide.|
 |`LoopActionUsage::bodyAction`|unanswered|6 elements|LoopActionUsage::bodyAction is not derived by OpenSysML: Requires the LoopActionUsage::bodyAction engine fact: a resolved graph relationship or semantic value for this property, which the current semantic index does not provide.|
-|`MetadataFeature::metaclass`|unanswered|124 elements|MetadataFeature::metaclass is not derived by OpenSysML: Requires the MetadataFeature::metaclass engine fact: a resolved graph relationship or semantic value for this property, which the current semantic index does not provide.|
-|`Package::filterCondition`|unanswered|261 elements|Package::filterCondition is not derived by OpenSysML: Requires the Package::filterCondition engine fact: a resolved graph relationship or semantic value for this property, which the current semantic index does not provide.|
-|`PerformActionUsage::performedAction`|unanswered|73 elements|PerformActionUsage::performedAction is not derived by OpenSysML: Requires the PerformActionUsage::performedAction engine fact: a resolved graph relationship or semantic value for this property, which the current semantic index does not provide.|
 |`RenderingDefinition::rendering`|unanswered|1 elements|RenderingDefinition::rendering is not derived by OpenSysML: Requires the RenderingDefinition::rendering engine fact: a resolved graph relationship or semantic value for this property, which the current semantic index does not provide.|
 |`SatisfyRequirementUsage::satisfiedRequirement`|unanswered|12 elements|SatisfyRequirementUsage::satisfiedRequirement is not derived by OpenSysML: Requires the SatisfyRequirementUsage::satisfiedRequirement engine fact: a resolved graph relationship or semantic value for this property, which the current semantic index does not provide.|
 |`SatisfyRequirementUsage::satisfyingFeature`|unanswered|12 elements|SatisfyRequirementUsage::satisfyingFeature is not derived by OpenSysML: Requires the SatisfyRequirementUsage::satisfyingFeature engine fact: a resolved graph relationship or semantic value for this property, which the current semantic index does not provide.|
@@ -247,7 +226,9 @@ Properties, of those carried by some element of the corpus: answered with values
 |`Type::inheritedFeature`|fills less|73% vs 100% (11076/15134 vs 21408/21408)|Type::inheritedFeature is not derived for this element: unresolved-reference Type::inheritedFeature has unresolved specialization references|
 |`Type::inheritedMembership`|fills less|73% vs 100% (11076/15134 vs 21408/21408)|Type::inheritedMembership is not derived for this element: unresolved-reference Type::inheritedMembership has unresolved specialization references|
 |`Type::ownedSpecialization`|fills less|24% vs 100% (3595/15142 vs 21329/21408)||
+|`ActionDefinition::action`|fills more|100% vs 0% (124/124 vs 0/164)||
 |`Annotation::owningAnnotatedElement`|fills more|100% vs 14% (16/16 vs 3/22)||
+|`CalculationDefinition::calculation`|fills more|100% vs 0% (45/45 vs 0/71)||
 |`Element::owner`|fills more|99% vs 42% (37563/37754 vs 22005/52689)||
 |`Function::expression`|fills more|100% vs 0% (90/90 vs 0/127)||
 |`InvocationExpression::operand`|fills more|99% vs 0% (1042/1051 vs 0/1372)||
@@ -311,14 +292,14 @@ Elements per metaclass where the MDKs differ by more than 10% (largest differenc
 |`AcceptActionUsage::payloadArgument`|0/9|0/9|0/9|
 |`AcceptActionUsage::payloadParameter`|9/9|9/9|9/9|
 |`AcceptActionUsage::receiverArgument`|7/9|7/9|7/9|
-|`ActionDefinition::action`|0/42|42/42|unanswered|
+|`ActionDefinition::action`|0/42|42/42|42/42|
 |`ActionUsage::actionDefinition`|131/131|36/131|125/131|
 |`AllocationDefinition::allocation`|0/3|0/3|unanswered|
 |`AnalysisCaseDefinition::resultExpression`|0/3|0/3|unanswered|
 |`AnnotatingElement::annotatedElement`|26/26|26/26|26/26|
 |`AnnotatingElement::annotation`|7/26|7/26|7/26|
 |`AnnotatingElement::ownedAnnotatingRelationship`|7/26|7/26|7/26|
-|`AnnotatingElement::owningAnnotatingRelationship`|0/26|0/26|unanswered|
+|`AnnotatingElement::owningAnnotatingRelationship`|0/26|0/26|0/26|
 |`Annotation::annotatingElement`|7/7|7/7|7/7|
 |`Annotation::ownedAnnotatingElement`|0/7|0/7|0/7|
 |`Annotation::owningAnnotatedElement`|0/7|0/7|7/7|
@@ -333,8 +314,8 @@ Elements per metaclass where the MDKs differ by more than 10% (largest differenc
 |`AttributeUsage::attributeDefinition`|75/75|71/75|75/75|
 |`Behavior::parameter`|25/46|25/46|25/46|
 |`Behavior::step`|46/46|46/46|46/46|
-|`BooleanExpression::predicate`|3/3|0/3|unanswered|
-|`CalculationDefinition::calculation`|0/11|11/11|unanswered|
+|`BooleanExpression::predicate`|3/3|0/3|3/3|
+|`CalculationDefinition::calculation`|0/11|11/11|11/11|
 |`CaseDefinition::actorParameter`|0/9|0/9|0/9|
 |`CaseDefinition::objectiveRequirement`|9/9|9/9|3/9|
 |`CaseDefinition::subjectParameter`|9/9|9/9|9/9|
@@ -397,10 +378,10 @@ Elements per metaclass where the MDKs differ by more than 10% (largest differenc
 |`Element::textualRepresentation`|3/4222|3/3926|3/4152|
 |`EnumerationDefinition::enumeratedValue`|3/3|3/3|unanswered|
 |`EnumerationUsage::enumerationDefinition`|6/6|6/6|6/6|
-|`EventOccurrenceUsage::eventOccurrence`|17/17|15/15|unanswered|
-|`ExhibitStateUsage::exhibitedState`|4/4|4/4|unanswered|
+|`EventOccurrenceUsage::eventOccurrence`|17/17|15/15|17/17|
+|`ExhibitStateUsage::exhibitedState`|4/4|4/4|4/4|
 |`Expression::function`|213/213|52/216|216/216|
-|`Expression::isModelLevelEvaluable`|213/213|216/216|unanswered|
+|`Expression::isModelLevelEvaluable`|213/213|216/216|214/214 (2 unanswered)|
 |`Expression::result`|213/213|206/216|216/216|
 |`Feature::chainingFeature`|38/1473|38/1329|38/1436|
 |`Feature::crossFeature`|0/1473|0/1329|0/1436|
@@ -436,7 +417,7 @@ Elements per metaclass where the MDKs differ by more than 10% (largest differenc
 |`ForLoopActionUsage::loopVariable`|2/2|2/2|2/2|
 |`ForLoopActionUsage::seqArgument`|2/2|2/2|unanswered|
 |`Function::expression`|0/15|15/15|15/15|
-|`Function::isModelLevelEvaluable`|15/15|15/15|unanswered|
+|`Function::isModelLevelEvaluable`|15/15|15/15|15/15|
 |`Function::result`|15/15|15/15|15/15|
 |`IfActionUsage::elseAction`|0/2|0/2|unanswered|
 |`IfActionUsage::ifArgument`|2/2|2/2|unanswered|
@@ -444,7 +425,7 @@ Elements per metaclass where the MDKs differ by more than 10% (largest differenc
 |`Import::importOwningNamespace`|21/21|21/21|21/21|
 |`Import::importedElement`|21/21|21/21|21/21|
 |`InstantiationExpression::argument`|60/64|58/62|58/62|
-|`InstantiationExpression::instantiatedType`|64/64|62/62|33/33 (29 unanswered)|
+|`InstantiationExpression::instantiatedType`|64/64|62/62|62/62|
 |`InterfaceDefinition::interfaceEnd`|7/7|7/7|unanswered|
 |`InterfaceUsage::interfaceDefinition`|8/8|7/8|8/8|
 |`InvocationExpression::operand`|0/54|unanswered|50/52|
@@ -452,7 +433,7 @@ Elements per metaclass where the MDKs differ by more than 10% (largest differenc
 |`LoopActionUsage::bodyAction`|4/4|4/4|unanswered|
 |`Membership::memberElementId`|1839/1839|1695/1695|1804/1804|
 |`Membership::membershipOwningNamespace`|1839/1839|1695/1695|1804/1804|
-|`MetadataFeature::metaclass`|14/14|14/14|unanswered|
+|`MetadataFeature::metaclass`|14/14|14/14|14/14|
 |`MetadataUsage::metadataDefinition`|14/14|14/14|14/14|
 |`MultiplicityRange::bound`|12/12|12/12|12/12|
 |`MultiplicityRange::lowerBound`|4/12|4/12|4/12|
@@ -470,10 +451,10 @@ Elements per metaclass where the MDKs differ by more than 10% (largest differenc
 |`OwningMembership::ownedMemberElementId`|1718/1718|1574/1574|1681/1681|
 |`OwningMembership::ownedMemberName`|1174/1718|943/1574|1157/1681|
 |`OwningMembership::ownedMemberShortName`|30/1718|30/1574|30/1681|
-|`Package::filterCondition`|0/39|0/39|unanswered|
+|`Package::filterCondition`|0/39|0/39|0/39|
 |`ParameterMembership::ownedMemberParameter`|316/316|188/188|305/305|
 |`PartUsage::partDefinition`|159/159|126/159|153/159|
-|`PerformActionUsage::performedAction`|15/15|15/15|unanswered|
+|`PerformActionUsage::performedAction`|15/15|15/15|15/15|
 |`PortConjugation::conjugatedPortDefinition`|14/14|14/14|14/14|
 |`PortDefinition::conjugatedPortDefinition`|14/28|14/28|14/28|
 |`PortUsage::portDefinition`|48/48|42/48|48/48|
@@ -594,7 +575,7 @@ Not carried by any element of this corpus: `ActorMembership::ownedActorParameter
 |`AcceptActionUsage::payloadArgument`|14/77|14/77|10/51|
 |`AcceptActionUsage::payloadParameter`|77/77|77/77|51/51|
 |`AcceptActionUsage::receiverArgument`|24/77|24/77|17/51|
-|`ActionDefinition::action`|0/164|164/164|unanswered|
+|`ActionDefinition::action`|0/164|164/164|124/124|
 |`ActionUsage::actionDefinition`|964/964|227/964|615/652|
 |`ActorMembership::ownedActorParameter`|31/31|31/31|21/21|
 |`AllocationDefinition::allocation`|0/4|0/4|unanswered|
@@ -605,12 +586,12 @@ Not carried by any element of this corpus: `ActorMembership::ownedActorParameter
 |`AnnotatingElement::annotatedElement`|362/364|362/362|303/303|
 |`AnnotatingElement::annotation`|16/364|16/362|13/303|
 |`AnnotatingElement::ownedAnnotatingRelationship`|16/364|16/362|13/303|
-|`AnnotatingElement::owningAnnotatingRelationship`|0/364|0/362|unanswered|
+|`AnnotatingElement::owningAnnotatingRelationship`|0/364|0/362|0/303|
 |`Annotation::annotatingElement`|22/22|19/19|16/16|
 |`Annotation::ownedAnnotatingElement`|3/22|0/19|0/16|
 |`Annotation::owningAnnotatedElement`|3/22|0/19|16/16|
 |`Annotation::owningAnnotatingElement`|19/22|19/19|16/16|
-|`AssertConstraintUsage::assertedConstraint`|50/50|50/50|unanswered|
+|`AssertConstraintUsage::assertedConstraint`|50/50|50/50|39/39|
 |`AssignmentActionUsage::referent`|20/20|0/20|unanswered|
 |`AssignmentActionUsage::targetArgument`|7/20|20/20|unanswered|
 |`AssignmentActionUsage::valueExpression`|20/20|20/20|unanswered|
@@ -621,8 +602,8 @@ Not carried by any element of this corpus: `ActorMembership::ownedActorParameter
 |`AttributeUsage::attributeDefinition`|782/782|672/782|550/552|
 |`Behavior::parameter`|180/220|179/220|133/169|
 |`Behavior::step`|220/220|220/220|169/169|
-|`BooleanExpression::predicate`|269/269|135/269|unanswered|
-|`CalculationDefinition::calculation`|0/71|71/71|unanswered|
+|`BooleanExpression::predicate`|269/269|135/269|210/210|
+|`CalculationDefinition::calculation`|0/71|71/71|45/45|
 |`CalculationUsage::calculationDefinition`|83/83|68/83|67/67|
 |`CaseDefinition::actorParameter`|8/31|8/31|5/24|
 |`CaseDefinition::objectiveRequirement`|31/31|31/31|15/24|
@@ -681,7 +662,7 @@ Not carried by any element of this corpus: `ActorMembership::ownedActorParameter
 |`Documentation::documentedElement`|121/121|120/120|100/100|
 |`Element::documentation`|120/52706|119/45728|99/37754|
 |`Element::isLibraryElement`|52706/52706|45728/45728|37754/37754|
-|`Element::name`|13179/52706|7990/45728|9563/37754|
+|`Element::name`|13179/52706|7990/45728|9573/37754|
 |`Element::ownedAnnotation`|3/52706|0/45728|13/37754|
 |`Element::ownedElement`|15884/52706|12294/45728|9088/37754|
 |`Element::owner`|22022/52706|18578/45728|37563/37754|
@@ -693,10 +674,10 @@ Not carried by any element of this corpus: `ActorMembership::ownedActorParameter
 |`ElementFilterMembership::condition`|15/15|15/15|7/7|
 |`EnumerationDefinition::enumeratedValue`|14/15|14/15|unanswered|
 |`EnumerationUsage::enumerationDefinition`|42/42|41/42|27/28|
-|`EventOccurrenceUsage::eventOccurrence`|334/334|284/284|unanswered|
-|`ExhibitStateUsage::exhibitedState`|15/15|15/15|unanswered|
+|`EventOccurrenceUsage::eventOccurrence`|334/334|284/284|209/209|
+|`ExhibitStateUsage::exhibitedState`|15/15|15/15|3/3|
 |`Expression::function`|4513/4513|1522/4442|3423/3423|
-|`Expression::isModelLevelEvaluable`|4513/4513|4442/4442|unanswered|
+|`Expression::isModelLevelEvaluable`|4513/4513|4442/4442|2968/2968 (455 unanswered)|
 |`Expression::result`|4513/4513|4336/4442|3415/3415 (8 unanswered)|
 |`Feature::chainingFeature`|602/20371|571/16929|381/14342|
 |`Feature::crossFeature`|48/20371|2/16929|2/14342|
@@ -713,7 +694,7 @@ Not carried by any element of this corpus: `ActorMembership::ownedActorParameter
 |`Feature::ownedTyping`|3745/20371|3574/16929|1653/14342|
 |`Feature::owningFeatureMembership`|12313/20371|8964/16929|8899/14342|
 |`Feature::owningType`|12313/20371|8964/16929|8899/14342|
-|`Feature::type`|20371/20371|5888/16929|13802/14077 (265 unanswered)|
+|`Feature::type`|20371/20371|5888/16929|13809/14077 (265 unanswered)|
 |`FeatureChainExpression::targetFeature`|361/361|368/368|350/350 (8 unanswered)|
 |`FeatureChaining::featureChained`|1396/1396|1318/1318|859/859|
 |`FeatureMembership::ownedMemberFeature`|12313/12313|8964/8964|8899/8899|
@@ -735,7 +716,7 @@ Not carried by any element of this corpus: `ActorMembership::ownedActorParameter
 |`FramedConcernMembership::ownedConcern`|7/7|7/7|5/5|
 |`FramedConcernMembership::referencedConcern`|7/7|7/7|5/5|
 |`Function::expression`|0/127|127/127|90/90|
-|`Function::isModelLevelEvaluable`|127/127|127/127|unanswered|
+|`Function::isModelLevelEvaluable`|127/127|127/127|90/90|
 |`Function::result`|127/127|127/127|90/90|
 |`IfActionUsage::elseAction`|2/4|2/4|unanswered|
 |`IfActionUsage::ifArgument`|4/4|4/4|unanswered|
@@ -744,7 +725,7 @@ Not carried by any element of this corpus: `ActorMembership::ownedActorParameter
 |`Import::importedElement`|408/408|408/408|321/321 (4 unanswered)|
 |`IncludeUseCaseUsage::useCaseIncluded`|11/11|11/11|unanswered|
 |`InstantiationExpression::argument`|1441/1456|1391/1406|1109/1127|
-|`InstantiationExpression::instantiatedType`|1456/1456|1406/1406|500/500 (627 unanswered)|
+|`InstantiationExpression::instantiatedType`|1456/1456|1406/1406|1127/1127|
 |`InterfaceDefinition::interfaceEnd`|17/17|17/17|unanswered|
 |`InterfaceUsage::interfaceDefinition`|38/38|30/38|22/22|
 |`InvocationExpression::operand`|0/1372|unanswered|1042/1051|
@@ -753,7 +734,7 @@ Not carried by any element of this corpus: `ActorMembership::ownedActorParameter
 |`Membership::memberElementId`|23511/23511|20101/20101|16872/16872 (8 unanswered)|
 |`Membership::membershipOwningNamespace`|23511/23511|20101/20101|16880/16880|
 |`MetadataAccessExpression::referencedElement`|17/17|17/17||
-|`MetadataFeature::metaclass`|153/153|153/153|unanswered|
+|`MetadataFeature::metaclass`|153/153|153/153|124/124|
 |`MetadataUsage::metadataDefinition`|153/153|153/153|124/124|
 |`MultiplicityRange::bound`|475/475|475/475|356/356|
 |`MultiplicityRange::lowerBound`|107/475|107/475|87/356|
@@ -769,12 +750,12 @@ Not carried by any element of this corpus: `ActorMembership::ownedActorParameter
 |`OccurrenceUsage::occurrenceDefinition`|3148/3148|1734/3098|2136/2163 (38 unanswered)|
 |`OwningMembership::ownedMemberElement`|21481/21481|18071/18071|15208/15208|
 |`OwningMembership::ownedMemberElementId`|21481/21481|18071/18071|15208/15208|
-|`OwningMembership::ownedMemberName`|13179/21481|7990/18071|9563/15208|
+|`OwningMembership::ownedMemberName`|13179/21481|7990/18071|9573/15208|
 |`OwningMembership::ownedMemberShortName`|63/21481|61/18071|45/15134 (74 unanswered)|
-|`Package::filterCondition`|10/378|10/378|unanswered|
+|`Package::filterCondition`|10/378|10/378|6/261|
 |`ParameterMembership::ownedMemberParameter`|6068/6068|3054/3054|4478/4478|
 |`PartUsage::partDefinition`|977/977|665/977|708/713|
-|`PerformActionUsage::performedAction`|169/169|169/169|unanswered|
+|`PerformActionUsage::performedAction`|169/169|169/169|73/73|
 |`PortConjugation::conjugatedPortDefinition`|79/79|79/79|39/39|
 |`PortDefinition::conjugatedPortDefinition`|79/158|79/158|39/78|
 |`PortUsage::portDefinition`|333/333|297/333|158/158|

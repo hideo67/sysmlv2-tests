@@ -1,22 +1,22 @@
 # SysML v2 MDK test results
 
-Test suite commit: `bd90e38df974`
+Test suite commit: `03b0e15a1301`
 
 ## Versions tested
 
 |suite|MDK|version (git describe)|commit|commit date|standard library|API exercised|toolchain|run at (UTC)|
 |--|--|--|--|--|--|--|--|--|
-|opensysml-go-props|OpenSysML|`nightly-20261128-8e95d5fd87` (develop)|[`8e95d5fd87`](https://github.com/Open-MBEE/OpenSysML/commit/8e95d5fd874569265bbc6602b200fcc200fb8430)|2026-11-28|embedded; SysML-v2-Release 2026-09.1 (9546486f4), per scripts/pilot-pin.sh|Go API (client/opensysml) in process, element properties API (GetElementProperties)|go version go1.27.3 linux/amd64|2026-11-28 12:39:06|
-|opensysml-go|OpenSysML|`nightly-20261128-8e95d5fd87` (develop)|[`8e95d5fd87`](https://github.com/Open-MBEE/OpenSysML/commit/8e95d5fd874569265bbc6602b200fcc200fb8430)|2026-11-28|embedded; SysML-v2-Release 2026-09.1 (9546486f4), per scripts/pilot-pin.sh|Go API (client/opensysml) in process, Symbol API|go version go1.27.3 linux/amd64|2026-11-28 12:38:57|
-|opensysml-java|OpenSysML|`nightly-20261128-8e95d5fd87` (develop)|[`8e95d5fd87`](https://github.com/Open-MBEE/OpenSysML/commit/8e95d5fd874569265bbc6602b200fcc200fb8430)|2026-11-28|embedded; SysML-v2-Release 2026-09.1 (9546486f4), per scripts/pilot-pin.sh|Java client (client/java, installed from this commit), Symbol API, over sysml-grpc built from this commit|openjdk version "21.0.13.1" 2026-11-17|2026-11-28 12:39:55|
-|opensysml-py-props|OpenSysML|`nightly-20261128-8e95d5fd87` (develop)|[`8e95d5fd87`](https://github.com/Open-MBEE/OpenSysML/commit/8e95d5fd874569265bbc6602b200fcc200fb8430)|2026-11-28|embedded; SysML-v2-Release 2026-09.1 (9546486f4), per scripts/pilot-pin.sh|Python client (client/python), element properties API (GetElementProperties), over sysml-grpc built from this commit|Python 3.14.4|2026-11-28 12:38:33|
-|opensysml-py|OpenSysML|`nightly-20261128-8e95d5fd87` (develop)|[`8e95d5fd87`](https://github.com/Open-MBEE/OpenSysML/commit/8e95d5fd874569265bbc6602b200fcc200fb8430)|2026-11-28|embedded; SysML-v2-Release 2026-09.1 (9546486f4), per scripts/pilot-pin.sh|Python client (client/python), Symbol API, over sysml-grpc built from this commit|Python 3.14.4|2026-11-28 12:38:21|
-|opensysml-rs|OpenSysML|`nightly-20261128-8e95d5fd87` (develop)|[`8e95d5fd87`](https://github.com/Open-MBEE/OpenSysML/commit/8e95d5fd874569265bbc6602b200fcc200fb8430)|2026-11-28|embedded; SysML-v2-Release 2026-09.1 (9546486f4), per scripts/pilot-pin.sh|Rust client (client/rust), Symbol API, over sysml-grpc built from this commit|rustc 1.99.1 (58cf8f9c3 2026-10-13)|2026-11-28 12:39:22|
-|opensysml-ts-wasm|OpenSysML|`nightly-20261128-8e95d5fd87` (develop)|[`8e95d5fd87`](https://github.com/Open-MBEE/OpenSysML/commit/8e95d5fd874569265bbc6602b200fcc200fb8430)|2026-11-28|embedded; SysML-v2-Release 2026-09.1 (9546486f4), per scripts/pilot-pin.sh|TypeScript client (client/node), Symbol API, over the sysml-wasm WebAssembly module built from this commit (connectWasm)|Node.js v24.22.2|2026-11-28 12:39:44|
-|opensysml-ts|OpenSysML|`nightly-20261128-8e95d5fd87` (develop)|[`8e95d5fd87`](https://github.com/Open-MBEE/OpenSysML/commit/8e95d5fd874569265bbc6602b200fcc200fb8430)|2026-11-28|embedded; SysML-v2-Release 2026-09.1 (9546486f4), per scripts/pilot-pin.sh|TypeScript client (client/node), Symbol API, over sysml-grpc built from this commit|Node.js v24.22.2|2026-11-28 12:39:32|
-|pilot-java|SysML v2 Pilot Implementation|`2026-09.1-16-g82d26f18a` (master)|[`82d26f18a7`](https://github.com/Systems-Modeling/SysML-v2-Pilot-Implementation/commit/82d26f18a72569263f1971e1156c0f5f100e0b05)|2026-11-16|sysml.library of the tested commit (0.64.0-SNAPSHOT)|EMF model (org.omg.sysml.lang.sysml) via SysMLInteractive, build 0.64.0-SNAPSHOT|openjdk version "21.0.13.1" 2026-11-17|2026-11-28 12:40:12|
-|sysml-toolkit-rs-checked|sysml-toolkit|`v0.13.0` (HEAD)|[`c8d256bdf6`](https://github.com/Open-MBEE/sysml-toolkit/commit/c8d256bdf6638d3f867e61850df332da43a0f9e9)|2026-11-19|SysML-v2-Release 2026-05 (de1070ae8), submodule spec-refs/SysML-v2-Release|Rust crate sysmlv2-parser, ResolvedModel checked reader (property), closure policy with implied heritage|rustc 1.99.1 (58cf8f9c3 2026-10-13)|2026-11-28 12:39:59|
-|sysml-toolkit-rs|sysml-toolkit|`v0.13.0` (HEAD)|[`c8d256bdf6`](https://github.com/Open-MBEE/sysml-toolkit/commit/c8d256bdf6638d3f867e61850df332da43a0f9e9)|2026-11-19|SysML-v2-Release 2026-05 (de1070ae8), submodule spec-refs/SysML-v2-Release|Rust crate sysmlv2-parser, ResolvedModel compatibility reader (element_properties, derived), closure policy with implied heritage|rustc 1.99.1 (58cf8f9c3 2026-10-13)|2026-11-28 12:39:56|
+|opensysml-go-props|OpenSysML|`nightly-20261129-c4a5a0bfc3-297-geb22d9bbdc` (develop)|[`eb22d9bbdc`](https://github.com/Open-MBEE/OpenSysML/commit/eb22d9bbdcc31703669896d4dc844d09e5b18e44)|2026-11-30|embedded; SysML-v2-Release 2026-09.1 (9546486f4), per scripts/pilot-pin.sh|Go API (client/opensysml) in process, element properties API (GetElementProperties)|go version go1.27.3 linux/amd64|2026-11-30 12:13:37|
+|opensysml-go|OpenSysML|`nightly-20261129-c4a5a0bfc3-297-geb22d9bbdc` (develop)|[`eb22d9bbdc`](https://github.com/Open-MBEE/OpenSysML/commit/eb22d9bbdcc31703669896d4dc844d09e5b18e44)|2026-11-30|embedded; SysML-v2-Release 2026-09.1 (9546486f4), per scripts/pilot-pin.sh|Go API (client/opensysml) in process, Symbol API|go version go1.27.3 linux/amd64|2026-11-30 12:13:27|
+|opensysml-java|OpenSysML|`nightly-20261129-c4a5a0bfc3-297-geb22d9bbdc` (develop)|[`eb22d9bbdc`](https://github.com/Open-MBEE/OpenSysML/commit/eb22d9bbdcc31703669896d4dc844d09e5b18e44)|2026-11-30|embedded; SysML-v2-Release 2026-09.1 (9546486f4), per scripts/pilot-pin.sh|Java client (client/java, installed from this commit), Symbol API, over sysml-grpc built from this commit|openjdk version "21.0.13.1" 2026-11-17|2026-11-30 12:14:30|
+|opensysml-py-props|OpenSysML|`nightly-20261129-c4a5a0bfc3-297-geb22d9bbdc` (develop)|[`eb22d9bbdc`](https://github.com/Open-MBEE/OpenSysML/commit/eb22d9bbdcc31703669896d4dc844d09e5b18e44)|2026-11-30|embedded; SysML-v2-Release 2026-09.1 (9546486f4), per scripts/pilot-pin.sh|Python client (client/python), element properties API (GetElementProperties), over sysml-grpc built from this commit|Python 3.14.4|2026-11-30 12:13:03|
+|opensysml-py|OpenSysML|`nightly-20261129-c4a5a0bfc3-297-geb22d9bbdc` (develop)|[`eb22d9bbdc`](https://github.com/Open-MBEE/OpenSysML/commit/eb22d9bbdcc31703669896d4dc844d09e5b18e44)|2026-11-30|embedded; SysML-v2-Release 2026-09.1 (9546486f4), per scripts/pilot-pin.sh|Python client (client/python), Symbol API, over sysml-grpc built from this commit|Python 3.14.4|2026-11-30 12:12:50|
+|opensysml-rs|OpenSysML|`nightly-20261129-c4a5a0bfc3-297-geb22d9bbdc` (develop)|[`eb22d9bbdc`](https://github.com/Open-MBEE/OpenSysML/commit/eb22d9bbdcc31703669896d4dc844d09e5b18e44)|2026-11-30|embedded; SysML-v2-Release 2026-09.1 (9546486f4), per scripts/pilot-pin.sh|Rust client (client/rust), Symbol API, over sysml-grpc built from this commit|rustc 1.99.1 (58cf8f9c3 2026-10-13)|2026-11-30 12:13:54|
+|opensysml-ts-wasm|OpenSysML|`nightly-20261129-c4a5a0bfc3-297-geb22d9bbdc` (develop)|[`eb22d9bbdc`](https://github.com/Open-MBEE/OpenSysML/commit/eb22d9bbdcc31703669896d4dc844d09e5b18e44)|2026-11-30|embedded; SysML-v2-Release 2026-09.1 (9546486f4), per scripts/pilot-pin.sh|TypeScript client (client/node), Symbol API, over the sysml-wasm WebAssembly module built from this commit (connectWasm)|Node.js v24.22.2|2026-11-30 12:14:18|
+|opensysml-ts|OpenSysML|`nightly-20261129-c4a5a0bfc3-297-geb22d9bbdc` (develop)|[`eb22d9bbdc`](https://github.com/Open-MBEE/OpenSysML/commit/eb22d9bbdcc31703669896d4dc844d09e5b18e44)|2026-11-30|embedded; SysML-v2-Release 2026-09.1 (9546486f4), per scripts/pilot-pin.sh|TypeScript client (client/node), Symbol API, over sysml-grpc built from this commit|Node.js v24.22.2|2026-11-30 12:14:04|
+|pilot-java|SysML v2 Pilot Implementation|`2026-09.1-16-g82d26f18a` (master)|[`82d26f18a7`](https://github.com/Systems-Modeling/SysML-v2-Pilot-Implementation/commit/82d26f18a72569263f1971e1156c0f5f100e0b05)|2026-11-16|sysml.library of the tested commit (0.64.0-SNAPSHOT)|EMF model (org.omg.sysml.lang.sysml) via SysMLInteractive, build 0.64.0-SNAPSHOT|openjdk version "21.0.13.1" 2026-11-17|2026-11-30 12:14:48|
+|sysml-toolkit-rs-checked|sysml-toolkit|`v0.13.0` (HEAD)|[`c8d256bdf6`](https://github.com/Open-MBEE/sysml-toolkit/commit/c8d256bdf6638d3f867e61850df332da43a0f9e9)|2026-11-19|SysML-v2-Release 2026-05 (de1070ae8), submodule spec-refs/SysML-v2-Release|Rust crate sysmlv2-parser, ResolvedModel checked reader (property), closure policy with implied heritage|rustc 1.99.1 (58cf8f9c3 2026-10-13)|2026-11-30 12:14:34|
+|sysml-toolkit-rs|sysml-toolkit|`v0.13.0` (HEAD)|[`c8d256bdf6`](https://github.com/Open-MBEE/sysml-toolkit/commit/c8d256bdf6638d3f867e61850df332da43a0f9e9)|2026-11-19|SysML-v2-Release 2026-05 (de1070ae8), submodule spec-refs/SysML-v2-Release|Rust crate sysmlv2-parser, ResolvedModel compatibility reader (element_properties, derived), closure policy with implied heritage|rustc 1.99.1 (58cf8f9c3 2026-10-13)|2026-11-30 12:14:32|
 
 Local changes at run time (tracked files only):
 
@@ -43,14 +43,14 @@ Local changes at run time (tracked files only):
 |C01|114|114 / 0 / 0 / 0|76 / 0 / 38 / 0|76 / 0 / 38 / 0|114 / 0 / 0 / 0|76 / 0 / 38 / 0|76 / 0 / 38 / 0|76 / 0 / 38 / 0|76 / 0 / 38 / 0|114 / 0 / 0 / 0|80 / 0 / 0 / 34|114 / 0 / 0 / 0|
 |C10|116|96 / 0 / 20 / 0|36 / 0 / 80 / 0|36 / 0 / 80 / 0|96 / 0 / 20 / 0|36 / 0 / 80 / 0|36 / 0 / 80 / 0|36 / 0 / 80 / 0|36 / 0 / 80 / 0|96 / 0 / 20 / 0|96 / 0 / 20 / 0|96 / 0 / 20 / 0|
 |C20|168|162 / 3 / 3 / 0|24 / 0 / 144 / 0|24 / 0 / 144 / 0|162 / 3 / 3 / 0|24 / 0 / 144 / 0|24 / 0 / 144 / 0|24 / 0 / 144 / 0|24 / 0 / 144 / 0|168 / 0 / 0 / 0|165 / 0 / 0 / 3|165 / 3 / 0 / 0|
-|C21|252|234 / 0 / 18 / 0|0 / 0 / 252 / 0|0 / 0 / 252 / 0|234 / 0 / 18 / 0|0 / 0 / 252 / 0|0 / 0 / 252 / 0|0 / 0 / 252 / 0|0 / 0 / 252 / 0|252 / 0 / 0 / 0|180 / 0 / 0 / 72|204 / 48 / 0 / 0|
+|C21|252|252 / 0 / 0 / 0|0 / 0 / 252 / 0|0 / 0 / 252 / 0|252 / 0 / 0 / 0|0 / 0 / 252 / 0|0 / 0 / 252 / 0|0 / 0 / 252 / 0|0 / 0 / 252 / 0|252 / 0 / 0 / 0|180 / 0 / 0 / 72|204 / 48 / 0 / 0|
 |C30|108|108 / 0 / 0 / 0|6 / 0 / 102 / 0|6 / 0 / 102 / 0|108 / 0 / 0 / 0|6 / 0 / 102 / 0|6 / 0 / 102 / 0|6 / 0 / 102 / 0|6 / 0 / 102 / 0|108 / 0 / 0 / 0|108 / 0 / 0 / 0|108 / 0 / 0 / 0|
 |C31|42|42 / 0 / 0 / 0|30 / 0 / 12 / 0|30 / 0 / 12 / 0|42 / 0 / 0 / 0|30 / 0 / 12 / 0|30 / 0 / 12 / 0|30 / 0 / 12 / 0|30 / 0 / 12 / 0|42 / 0 / 0 / 0|42 / 0 / 0 / 0|42 / 0 / 0 / 0|
 |D10|45|45 / 0 / 0 / 0|30 / 0 / 15 / 0|30 / 0 / 15 / 0|45 / 0 / 0 / 0|30 / 0 / 15 / 0|30 / 0 / 15 / 0|30 / 0 / 15 / 0|30 / 0 / 15 / 0|45 / 0 / 0 / 0|30 / 0 / 0 / 15|45 / 0 / 0 / 0|
 |D20|48|48 / 0 / 0 / 0|0 / 0 / 48 / 0|0 / 0 / 48 / 0|48 / 0 / 0 / 0|0 / 0 / 48 / 0|0 / 0 / 48 / 0|0 / 0 / 48 / 0|0 / 0 / 48 / 0|48 / 0 / 0 / 0|48 / 0 / 0 / 0|48 / 0 / 0 / 0|
 |E10|48|48 / 0 / 0 / 0|48 / 0 / 0 / 0|48 / 0 / 0 / 0|48 / 0 / 0 / 0|48 / 0 / 0 / 0|48 / 0 / 0 / 0|48 / 0 / 0 / 0|48 / 0 / 0 / 0|48 / 0 / 0 / 0|48 / 0 / 0 / 0|48 / 0 / 0 / 0|
 |F10|30|30 / 0 / 0 / 0|30 / 0 / 0 / 0|30 / 0 / 0 / 0|30 / 0 / 0 / 0|30 / 0 / 0 / 0|24 / 0 / 6 / 0|24 / 0 / 6 / 0|30 / 0 / 0 / 0|0 / 0 / 30 / 0|0 / 0 / 30 / 0|0 / 0 / 30 / 0|
-|**all**|2128|2056 / 18 / 54 / 0|907 / 75 / 1146 / 0|897 / 85 / 1146 / 0|2056 / 18 / 54 / 0|907 / 75 / 1146 / 0|891 / 85 / 1152 / 0|891 / 85 / 1152 / 0|897 / 85 / 1146 / 0|2078 / 0 / 50 / 0|1898 / 18 / 50 / 162|1983 / 95 / 50 / 0|
+|**all**|2128|2074 / 18 / 36 / 0|907 / 75 / 1146 / 0|897 / 85 / 1146 / 0|2074 / 18 / 36 / 0|907 / 75 / 1146 / 0|891 / 85 / 1152 / 0|891 / 85 / 1152 / 0|897 / 85 / 1146 / 0|2078 / 0 / 50 / 0|1898 / 18 / 50 / 162|1983 / 95 / 50 / 0|
 
 ## Results
 
@@ -1725,15 +1725,15 @@ Local changes at run time (tracked files only):
 |C21-112|PASS|UNSUP|UNSUP|PASS|UNSUP|UNSUP|UNSUP|UNSUP|PASS|PASS|PASS|
 |C21-113|PASS|UNSUP|UNSUP|PASS|UNSUP|UNSUP|UNSUP|UNSUP|PASS|PASS|PASS|
 |C21-114|PASS|UNSUP|UNSUP|PASS|UNSUP|UNSUP|UNSUP|UNSUP|PASS|PASS|PASS|
-|C21-115|UNSUP|UNSUP|UNSUP|UNSUP|UNSUP|UNSUP|UNSUP|UNSUP|PASS|PASS|PASS|
-|C21-116|UNSUP|UNSUP|UNSUP|UNSUP|UNSUP|UNSUP|UNSUP|UNSUP|PASS|PASS|PASS|
-|C21-117|UNSUP|UNSUP|UNSUP|UNSUP|UNSUP|UNSUP|UNSUP|UNSUP|PASS|PASS|PASS|
-|C21-118|UNSUP|UNSUP|UNSUP|UNSUP|UNSUP|UNSUP|UNSUP|UNSUP|PASS|PASS|PASS|
-|C21-119|UNSUP|UNSUP|UNSUP|UNSUP|UNSUP|UNSUP|UNSUP|UNSUP|PASS|PASS|PASS|
-|C21-120|UNSUP|UNSUP|UNSUP|UNSUP|UNSUP|UNSUP|UNSUP|UNSUP|PASS|PASS|PASS|
-|C21-121|UNSUP|UNSUP|UNSUP|UNSUP|UNSUP|UNSUP|UNSUP|UNSUP|PASS|PASS|PASS|
-|C21-122|UNSUP|UNSUP|UNSUP|UNSUP|UNSUP|UNSUP|UNSUP|UNSUP|PASS|PASS|PASS|
-|C21-123|UNSUP|UNSUP|UNSUP|UNSUP|UNSUP|UNSUP|UNSUP|UNSUP|PASS|PASS|PASS|
+|C21-115|PASS|UNSUP|UNSUP|PASS|UNSUP|UNSUP|UNSUP|UNSUP|PASS|PASS|PASS|
+|C21-116|PASS|UNSUP|UNSUP|PASS|UNSUP|UNSUP|UNSUP|UNSUP|PASS|PASS|PASS|
+|C21-117|PASS|UNSUP|UNSUP|PASS|UNSUP|UNSUP|UNSUP|UNSUP|PASS|PASS|PASS|
+|C21-118|PASS|UNSUP|UNSUP|PASS|UNSUP|UNSUP|UNSUP|UNSUP|PASS|PASS|PASS|
+|C21-119|PASS|UNSUP|UNSUP|PASS|UNSUP|UNSUP|UNSUP|UNSUP|PASS|PASS|PASS|
+|C21-120|PASS|UNSUP|UNSUP|PASS|UNSUP|UNSUP|UNSUP|UNSUP|PASS|PASS|PASS|
+|C21-121|PASS|UNSUP|UNSUP|PASS|UNSUP|UNSUP|UNSUP|UNSUP|PASS|PASS|PASS|
+|C21-122|PASS|UNSUP|UNSUP|PASS|UNSUP|UNSUP|UNSUP|UNSUP|PASS|PASS|PASS|
+|C21-123|PASS|UNSUP|UNSUP|PASS|UNSUP|UNSUP|UNSUP|UNSUP|PASS|PASS|PASS|
 |C21-124|PASS|UNSUP|UNSUP|PASS|UNSUP|UNSUP|UNSUP|UNSUP|PASS|PASS|PASS|
 |C21-125|PASS|UNSUP|UNSUP|PASS|UNSUP|UNSUP|UNSUP|UNSUP|PASS|PASS|PASS|
 |C21-126|PASS|UNSUP|UNSUP|PASS|UNSUP|UNSUP|UNSUP|UNSUP|PASS|PASS|PASS|
@@ -1809,15 +1809,15 @@ Local changes at run time (tracked files only):
 |C21-196|PASS|UNSUP|UNSUP|PASS|UNSUP|UNSUP|UNSUP|UNSUP|PASS|PASS|PASS|
 |C21-197|PASS|UNSUP|UNSUP|PASS|UNSUP|UNSUP|UNSUP|UNSUP|PASS|PASS|PASS|
 |C21-198|PASS|UNSUP|UNSUP|PASS|UNSUP|UNSUP|UNSUP|UNSUP|PASS|PASS|PASS|
-|C21-199|UNSUP|UNSUP|UNSUP|UNSUP|UNSUP|UNSUP|UNSUP|UNSUP|PASS|PASS|PASS|
-|C21-200|UNSUP|UNSUP|UNSUP|UNSUP|UNSUP|UNSUP|UNSUP|UNSUP|PASS|PASS|PASS|
-|C21-201|UNSUP|UNSUP|UNSUP|UNSUP|UNSUP|UNSUP|UNSUP|UNSUP|PASS|PASS|PASS|
-|C21-202|UNSUP|UNSUP|UNSUP|UNSUP|UNSUP|UNSUP|UNSUP|UNSUP|PASS|PASS|PASS|
-|C21-203|UNSUP|UNSUP|UNSUP|UNSUP|UNSUP|UNSUP|UNSUP|UNSUP|PASS|PASS|PASS|
-|C21-204|UNSUP|UNSUP|UNSUP|UNSUP|UNSUP|UNSUP|UNSUP|UNSUP|PASS|PASS|PASS|
-|C21-205|UNSUP|UNSUP|UNSUP|UNSUP|UNSUP|UNSUP|UNSUP|UNSUP|PASS|PASS|PASS|
-|C21-206|UNSUP|UNSUP|UNSUP|UNSUP|UNSUP|UNSUP|UNSUP|UNSUP|PASS|PASS|PASS|
-|C21-207|UNSUP|UNSUP|UNSUP|UNSUP|UNSUP|UNSUP|UNSUP|UNSUP|PASS|PASS|PASS|
+|C21-199|PASS|UNSUP|UNSUP|PASS|UNSUP|UNSUP|UNSUP|UNSUP|PASS|PASS|PASS|
+|C21-200|PASS|UNSUP|UNSUP|PASS|UNSUP|UNSUP|UNSUP|UNSUP|PASS|PASS|PASS|
+|C21-201|PASS|UNSUP|UNSUP|PASS|UNSUP|UNSUP|UNSUP|UNSUP|PASS|PASS|PASS|
+|C21-202|PASS|UNSUP|UNSUP|PASS|UNSUP|UNSUP|UNSUP|UNSUP|PASS|PASS|PASS|
+|C21-203|PASS|UNSUP|UNSUP|PASS|UNSUP|UNSUP|UNSUP|UNSUP|PASS|PASS|PASS|
+|C21-204|PASS|UNSUP|UNSUP|PASS|UNSUP|UNSUP|UNSUP|UNSUP|PASS|PASS|PASS|
+|C21-205|PASS|UNSUP|UNSUP|PASS|UNSUP|UNSUP|UNSUP|UNSUP|PASS|PASS|PASS|
+|C21-206|PASS|UNSUP|UNSUP|PASS|UNSUP|UNSUP|UNSUP|UNSUP|PASS|PASS|PASS|
+|C21-207|PASS|UNSUP|UNSUP|PASS|UNSUP|UNSUP|UNSUP|UNSUP|PASS|PASS|PASS|
 |C21-208|PASS|UNSUP|UNSUP|PASS|UNSUP|UNSUP|UNSUP|UNSUP|PASS|PASS|PASS|
 |C21-209|PASS|UNSUP|UNSUP|PASS|UNSUP|UNSUP|UNSUP|UNSUP|PASS|PASS|PASS|
 |C21-210|PASS|UNSUP|UNSUP|PASS|UNSUP|UNSUP|UNSUP|UNSUP|PASS|PASS|PASS|
@@ -8061,74 +8061,56 @@ Local changes at run time (tracked files only):
 - C21-114 [opensysml-rs] unsupported: the Symbol API reports neither the arguments of an action nor expression structure, so no constructor expression is reachable
 - C21-114 [opensysml-ts-wasm] unsupported: the Symbol API reports neither the arguments of an action nor expression structure, so no constructor expression is reachable
 - C21-114 [opensysml-ts] unsupported: the Symbol API reports neither the arguments of an action nor expression structure, so no constructor expression is reachable
-- C21-115 [opensysml-go-props] unsupported: instantiatedType of OperatorExpression: InstantiationExpression::instantiatedType is not derived for this element: missing-structure instantiation target lookup has no containing namespace
 - C21-115 [opensysml-go] unsupported: the Symbol API reports neither the arguments of an action nor expression structure, so no constructor expression is reachable
 - C21-115 [opensysml-java] unsupported: the Symbol API reports neither the arguments of an action nor expression structure, so no constructor expression is reachable
-- C21-115 [opensysml-py-props] unsupported: instantiatedType of OperatorExpression: InstantiationExpression::instantiatedType is not derived for this element: missing-structure instantiation target lookup has no containing namespace
 - C21-115 [opensysml-py] unsupported: the Symbol API reports neither the arguments of an action nor expression structure, so no constructor expression is reachable
 - C21-115 [opensysml-rs] unsupported: the Symbol API reports neither the arguments of an action nor expression structure, so no constructor expression is reachable
 - C21-115 [opensysml-ts-wasm] unsupported: the Symbol API reports neither the arguments of an action nor expression structure, so no constructor expression is reachable
 - C21-115 [opensysml-ts] unsupported: the Symbol API reports neither the arguments of an action nor expression structure, so no constructor expression is reachable
-- C21-116 [opensysml-go-props] unsupported: instantiatedType of OperatorExpression: InstantiationExpression::instantiatedType is not derived for this element: missing-structure instantiation target lookup has no containing namespace
 - C21-116 [opensysml-go] unsupported: the Symbol API reports neither the arguments of an action nor expression structure, so no constructor expression is reachable
 - C21-116 [opensysml-java] unsupported: the Symbol API reports neither the arguments of an action nor expression structure, so no constructor expression is reachable
-- C21-116 [opensysml-py-props] unsupported: instantiatedType of OperatorExpression: InstantiationExpression::instantiatedType is not derived for this element: missing-structure instantiation target lookup has no containing namespace
 - C21-116 [opensysml-py] unsupported: the Symbol API reports neither the arguments of an action nor expression structure, so no constructor expression is reachable
 - C21-116 [opensysml-rs] unsupported: the Symbol API reports neither the arguments of an action nor expression structure, so no constructor expression is reachable
 - C21-116 [opensysml-ts-wasm] unsupported: the Symbol API reports neither the arguments of an action nor expression structure, so no constructor expression is reachable
 - C21-116 [opensysml-ts] unsupported: the Symbol API reports neither the arguments of an action nor expression structure, so no constructor expression is reachable
-- C21-117 [opensysml-go-props] unsupported: instantiatedType of OperatorExpression: InstantiationExpression::instantiatedType is not derived for this element: missing-structure instantiation target lookup has no containing namespace
 - C21-117 [opensysml-go] unsupported: the Symbol API reports neither the arguments of an action nor expression structure, so no constructor expression is reachable
 - C21-117 [opensysml-java] unsupported: the Symbol API reports neither the arguments of an action nor expression structure, so no constructor expression is reachable
-- C21-117 [opensysml-py-props] unsupported: instantiatedType of OperatorExpression: InstantiationExpression::instantiatedType is not derived for this element: missing-structure instantiation target lookup has no containing namespace
 - C21-117 [opensysml-py] unsupported: the Symbol API reports neither the arguments of an action nor expression structure, so no constructor expression is reachable
 - C21-117 [opensysml-rs] unsupported: the Symbol API reports neither the arguments of an action nor expression structure, so no constructor expression is reachable
 - C21-117 [opensysml-ts-wasm] unsupported: the Symbol API reports neither the arguments of an action nor expression structure, so no constructor expression is reachable
 - C21-117 [opensysml-ts] unsupported: the Symbol API reports neither the arguments of an action nor expression structure, so no constructor expression is reachable
-- C21-118 [opensysml-go-props] unsupported: instantiatedType of OperatorExpression: InstantiationExpression::instantiatedType is not derived for this element: missing-structure instantiation target lookup has no containing namespace
 - C21-118 [opensysml-go] unsupported: the Symbol API reports neither the arguments of an action nor expression structure, so no constructor expression is reachable
 - C21-118 [opensysml-java] unsupported: the Symbol API reports neither the arguments of an action nor expression structure, so no constructor expression is reachable
-- C21-118 [opensysml-py-props] unsupported: instantiatedType of OperatorExpression: InstantiationExpression::instantiatedType is not derived for this element: missing-structure instantiation target lookup has no containing namespace
 - C21-118 [opensysml-py] unsupported: the Symbol API reports neither the arguments of an action nor expression structure, so no constructor expression is reachable
 - C21-118 [opensysml-rs] unsupported: the Symbol API reports neither the arguments of an action nor expression structure, so no constructor expression is reachable
 - C21-118 [opensysml-ts-wasm] unsupported: the Symbol API reports neither the arguments of an action nor expression structure, so no constructor expression is reachable
 - C21-118 [opensysml-ts] unsupported: the Symbol API reports neither the arguments of an action nor expression structure, so no constructor expression is reachable
-- C21-119 [opensysml-go-props] unsupported: instantiatedType of OperatorExpression: InstantiationExpression::instantiatedType is not derived for this element: missing-structure instantiation target lookup has no containing namespace
 - C21-119 [opensysml-go] unsupported: the Symbol API reports neither the arguments of an action nor expression structure, so no constructor expression is reachable
 - C21-119 [opensysml-java] unsupported: the Symbol API reports neither the arguments of an action nor expression structure, so no constructor expression is reachable
-- C21-119 [opensysml-py-props] unsupported: instantiatedType of OperatorExpression: InstantiationExpression::instantiatedType is not derived for this element: missing-structure instantiation target lookup has no containing namespace
 - C21-119 [opensysml-py] unsupported: the Symbol API reports neither the arguments of an action nor expression structure, so no constructor expression is reachable
 - C21-119 [opensysml-rs] unsupported: the Symbol API reports neither the arguments of an action nor expression structure, so no constructor expression is reachable
 - C21-119 [opensysml-ts-wasm] unsupported: the Symbol API reports neither the arguments of an action nor expression structure, so no constructor expression is reachable
 - C21-119 [opensysml-ts] unsupported: the Symbol API reports neither the arguments of an action nor expression structure, so no constructor expression is reachable
-- C21-120 [opensysml-go-props] unsupported: instantiatedType of OperatorExpression: InstantiationExpression::instantiatedType is not derived for this element: missing-structure instantiation target lookup has no containing namespace
 - C21-120 [opensysml-go] unsupported: the Symbol API reports neither the arguments of an action nor expression structure, so no constructor expression is reachable
 - C21-120 [opensysml-java] unsupported: the Symbol API reports neither the arguments of an action nor expression structure, so no constructor expression is reachable
-- C21-120 [opensysml-py-props] unsupported: instantiatedType of OperatorExpression: InstantiationExpression::instantiatedType is not derived for this element: missing-structure instantiation target lookup has no containing namespace
 - C21-120 [opensysml-py] unsupported: the Symbol API reports neither the arguments of an action nor expression structure, so no constructor expression is reachable
 - C21-120 [opensysml-rs] unsupported: the Symbol API reports neither the arguments of an action nor expression structure, so no constructor expression is reachable
 - C21-120 [opensysml-ts-wasm] unsupported: the Symbol API reports neither the arguments of an action nor expression structure, so no constructor expression is reachable
 - C21-120 [opensysml-ts] unsupported: the Symbol API reports neither the arguments of an action nor expression structure, so no constructor expression is reachable
-- C21-121 [opensysml-go-props] unsupported: instantiatedType of OperatorExpression: InstantiationExpression::instantiatedType is not derived for this element: missing-structure instantiation target lookup has no containing namespace
 - C21-121 [opensysml-go] unsupported: the Symbol API reports neither the arguments of an action nor expression structure, so no constructor expression is reachable
 - C21-121 [opensysml-java] unsupported: the Symbol API reports neither the arguments of an action nor expression structure, so no constructor expression is reachable
-- C21-121 [opensysml-py-props] unsupported: instantiatedType of OperatorExpression: InstantiationExpression::instantiatedType is not derived for this element: missing-structure instantiation target lookup has no containing namespace
 - C21-121 [opensysml-py] unsupported: the Symbol API reports neither the arguments of an action nor expression structure, so no constructor expression is reachable
 - C21-121 [opensysml-rs] unsupported: the Symbol API reports neither the arguments of an action nor expression structure, so no constructor expression is reachable
 - C21-121 [opensysml-ts-wasm] unsupported: the Symbol API reports neither the arguments of an action nor expression structure, so no constructor expression is reachable
 - C21-121 [opensysml-ts] unsupported: the Symbol API reports neither the arguments of an action nor expression structure, so no constructor expression is reachable
-- C21-122 [opensysml-go-props] unsupported: instantiatedType of OperatorExpression: InstantiationExpression::instantiatedType is not derived for this element: missing-structure instantiation target lookup has no containing namespace
 - C21-122 [opensysml-go] unsupported: the Symbol API reports neither the arguments of an action nor expression structure, so no constructor expression is reachable
 - C21-122 [opensysml-java] unsupported: the Symbol API reports neither the arguments of an action nor expression structure, so no constructor expression is reachable
-- C21-122 [opensysml-py-props] unsupported: instantiatedType of OperatorExpression: InstantiationExpression::instantiatedType is not derived for this element: missing-structure instantiation target lookup has no containing namespace
 - C21-122 [opensysml-py] unsupported: the Symbol API reports neither the arguments of an action nor expression structure, so no constructor expression is reachable
 - C21-122 [opensysml-rs] unsupported: the Symbol API reports neither the arguments of an action nor expression structure, so no constructor expression is reachable
 - C21-122 [opensysml-ts-wasm] unsupported: the Symbol API reports neither the arguments of an action nor expression structure, so no constructor expression is reachable
 - C21-122 [opensysml-ts] unsupported: the Symbol API reports neither the arguments of an action nor expression structure, so no constructor expression is reachable
-- C21-123 [opensysml-go-props] unsupported: instantiatedType of OperatorExpression: InstantiationExpression::instantiatedType is not derived for this element: missing-structure instantiation target lookup has no containing namespace
 - C21-123 [opensysml-go] unsupported: the Symbol API reports neither the arguments of an action nor expression structure, so no constructor expression is reachable
 - C21-123 [opensysml-java] unsupported: the Symbol API reports neither the arguments of an action nor expression structure, so no constructor expression is reachable
-- C21-123 [opensysml-py-props] unsupported: instantiatedType of OperatorExpression: InstantiationExpression::instantiatedType is not derived for this element: missing-structure instantiation target lookup has no containing namespace
 - C21-123 [opensysml-py] unsupported: the Symbol API reports neither the arguments of an action nor expression structure, so no constructor expression is reachable
 - C21-123 [opensysml-rs] unsupported: the Symbol API reports neither the arguments of an action nor expression structure, so no constructor expression is reachable
 - C21-123 [opensysml-ts-wasm] unsupported: the Symbol API reports neither the arguments of an action nor expression structure, so no constructor expression is reachable
@@ -8604,74 +8586,56 @@ Local changes at run time (tracked files only):
 - C21-198 [opensysml-rs] unsupported: the Symbol API reports neither the arguments of an action nor expression structure, so no constructor expression is reachable
 - C21-198 [opensysml-ts-wasm] unsupported: the Symbol API reports neither the arguments of an action nor expression structure, so no constructor expression is reachable
 - C21-198 [opensysml-ts] unsupported: the Symbol API reports neither the arguments of an action nor expression structure, so no constructor expression is reachable
-- C21-199 [opensysml-go-props] unsupported: instantiatedType of OperatorExpression: InstantiationExpression::instantiatedType is not derived for this element: missing-structure instantiation target lookup has no containing namespace
 - C21-199 [opensysml-go] unsupported: the Symbol API reports neither the arguments of an action nor expression structure, so no constructor expression is reachable
 - C21-199 [opensysml-java] unsupported: the Symbol API reports neither the arguments of an action nor expression structure, so no constructor expression is reachable
-- C21-199 [opensysml-py-props] unsupported: instantiatedType of OperatorExpression: InstantiationExpression::instantiatedType is not derived for this element: missing-structure instantiation target lookup has no containing namespace
 - C21-199 [opensysml-py] unsupported: the Symbol API reports neither the arguments of an action nor expression structure, so no constructor expression is reachable
 - C21-199 [opensysml-rs] unsupported: the Symbol API reports neither the arguments of an action nor expression structure, so no constructor expression is reachable
 - C21-199 [opensysml-ts-wasm] unsupported: the Symbol API reports neither the arguments of an action nor expression structure, so no constructor expression is reachable
 - C21-199 [opensysml-ts] unsupported: the Symbol API reports neither the arguments of an action nor expression structure, so no constructor expression is reachable
-- C21-200 [opensysml-go-props] unsupported: instantiatedType of OperatorExpression: InstantiationExpression::instantiatedType is not derived for this element: missing-structure instantiation target lookup has no containing namespace
 - C21-200 [opensysml-go] unsupported: the Symbol API reports neither the arguments of an action nor expression structure, so no constructor expression is reachable
 - C21-200 [opensysml-java] unsupported: the Symbol API reports neither the arguments of an action nor expression structure, so no constructor expression is reachable
-- C21-200 [opensysml-py-props] unsupported: instantiatedType of OperatorExpression: InstantiationExpression::instantiatedType is not derived for this element: missing-structure instantiation target lookup has no containing namespace
 - C21-200 [opensysml-py] unsupported: the Symbol API reports neither the arguments of an action nor expression structure, so no constructor expression is reachable
 - C21-200 [opensysml-rs] unsupported: the Symbol API reports neither the arguments of an action nor expression structure, so no constructor expression is reachable
 - C21-200 [opensysml-ts-wasm] unsupported: the Symbol API reports neither the arguments of an action nor expression structure, so no constructor expression is reachable
 - C21-200 [opensysml-ts] unsupported: the Symbol API reports neither the arguments of an action nor expression structure, so no constructor expression is reachable
-- C21-201 [opensysml-go-props] unsupported: instantiatedType of OperatorExpression: InstantiationExpression::instantiatedType is not derived for this element: missing-structure instantiation target lookup has no containing namespace
 - C21-201 [opensysml-go] unsupported: the Symbol API reports neither the arguments of an action nor expression structure, so no constructor expression is reachable
 - C21-201 [opensysml-java] unsupported: the Symbol API reports neither the arguments of an action nor expression structure, so no constructor expression is reachable
-- C21-201 [opensysml-py-props] unsupported: instantiatedType of OperatorExpression: InstantiationExpression::instantiatedType is not derived for this element: missing-structure instantiation target lookup has no containing namespace
 - C21-201 [opensysml-py] unsupported: the Symbol API reports neither the arguments of an action nor expression structure, so no constructor expression is reachable
 - C21-201 [opensysml-rs] unsupported: the Symbol API reports neither the arguments of an action nor expression structure, so no constructor expression is reachable
 - C21-201 [opensysml-ts-wasm] unsupported: the Symbol API reports neither the arguments of an action nor expression structure, so no constructor expression is reachable
 - C21-201 [opensysml-ts] unsupported: the Symbol API reports neither the arguments of an action nor expression structure, so no constructor expression is reachable
-- C21-202 [opensysml-go-props] unsupported: instantiatedType of OperatorExpression: InstantiationExpression::instantiatedType is not derived for this element: missing-structure instantiation target lookup has no containing namespace
 - C21-202 [opensysml-go] unsupported: the Symbol API reports neither the arguments of an action nor expression structure, so no constructor expression is reachable
 - C21-202 [opensysml-java] unsupported: the Symbol API reports neither the arguments of an action nor expression structure, so no constructor expression is reachable
-- C21-202 [opensysml-py-props] unsupported: instantiatedType of OperatorExpression: InstantiationExpression::instantiatedType is not derived for this element: missing-structure instantiation target lookup has no containing namespace
 - C21-202 [opensysml-py] unsupported: the Symbol API reports neither the arguments of an action nor expression structure, so no constructor expression is reachable
 - C21-202 [opensysml-rs] unsupported: the Symbol API reports neither the arguments of an action nor expression structure, so no constructor expression is reachable
 - C21-202 [opensysml-ts-wasm] unsupported: the Symbol API reports neither the arguments of an action nor expression structure, so no constructor expression is reachable
 - C21-202 [opensysml-ts] unsupported: the Symbol API reports neither the arguments of an action nor expression structure, so no constructor expression is reachable
-- C21-203 [opensysml-go-props] unsupported: instantiatedType of OperatorExpression: InstantiationExpression::instantiatedType is not derived for this element: missing-structure instantiation target lookup has no containing namespace
 - C21-203 [opensysml-go] unsupported: the Symbol API reports neither the arguments of an action nor expression structure, so no constructor expression is reachable
 - C21-203 [opensysml-java] unsupported: the Symbol API reports neither the arguments of an action nor expression structure, so no constructor expression is reachable
-- C21-203 [opensysml-py-props] unsupported: instantiatedType of OperatorExpression: InstantiationExpression::instantiatedType is not derived for this element: missing-structure instantiation target lookup has no containing namespace
 - C21-203 [opensysml-py] unsupported: the Symbol API reports neither the arguments of an action nor expression structure, so no constructor expression is reachable
 - C21-203 [opensysml-rs] unsupported: the Symbol API reports neither the arguments of an action nor expression structure, so no constructor expression is reachable
 - C21-203 [opensysml-ts-wasm] unsupported: the Symbol API reports neither the arguments of an action nor expression structure, so no constructor expression is reachable
 - C21-203 [opensysml-ts] unsupported: the Symbol API reports neither the arguments of an action nor expression structure, so no constructor expression is reachable
-- C21-204 [opensysml-go-props] unsupported: instantiatedType of OperatorExpression: InstantiationExpression::instantiatedType is not derived for this element: missing-structure instantiation target lookup has no containing namespace
 - C21-204 [opensysml-go] unsupported: the Symbol API reports neither the arguments of an action nor expression structure, so no constructor expression is reachable
 - C21-204 [opensysml-java] unsupported: the Symbol API reports neither the arguments of an action nor expression structure, so no constructor expression is reachable
-- C21-204 [opensysml-py-props] unsupported: instantiatedType of OperatorExpression: InstantiationExpression::instantiatedType is not derived for this element: missing-structure instantiation target lookup has no containing namespace
 - C21-204 [opensysml-py] unsupported: the Symbol API reports neither the arguments of an action nor expression structure, so no constructor expression is reachable
 - C21-204 [opensysml-rs] unsupported: the Symbol API reports neither the arguments of an action nor expression structure, so no constructor expression is reachable
 - C21-204 [opensysml-ts-wasm] unsupported: the Symbol API reports neither the arguments of an action nor expression structure, so no constructor expression is reachable
 - C21-204 [opensysml-ts] unsupported: the Symbol API reports neither the arguments of an action nor expression structure, so no constructor expression is reachable
-- C21-205 [opensysml-go-props] unsupported: instantiatedType of OperatorExpression: InstantiationExpression::instantiatedType is not derived for this element: missing-structure instantiation target lookup has no containing namespace
 - C21-205 [opensysml-go] unsupported: the Symbol API reports neither the arguments of an action nor expression structure, so no constructor expression is reachable
 - C21-205 [opensysml-java] unsupported: the Symbol API reports neither the arguments of an action nor expression structure, so no constructor expression is reachable
-- C21-205 [opensysml-py-props] unsupported: instantiatedType of OperatorExpression: InstantiationExpression::instantiatedType is not derived for this element: missing-structure instantiation target lookup has no containing namespace
 - C21-205 [opensysml-py] unsupported: the Symbol API reports neither the arguments of an action nor expression structure, so no constructor expression is reachable
 - C21-205 [opensysml-rs] unsupported: the Symbol API reports neither the arguments of an action nor expression structure, so no constructor expression is reachable
 - C21-205 [opensysml-ts-wasm] unsupported: the Symbol API reports neither the arguments of an action nor expression structure, so no constructor expression is reachable
 - C21-205 [opensysml-ts] unsupported: the Symbol API reports neither the arguments of an action nor expression structure, so no constructor expression is reachable
-- C21-206 [opensysml-go-props] unsupported: instantiatedType of OperatorExpression: InstantiationExpression::instantiatedType is not derived for this element: missing-structure instantiation target lookup has no containing namespace
 - C21-206 [opensysml-go] unsupported: the Symbol API reports neither the arguments of an action nor expression structure, so no constructor expression is reachable
 - C21-206 [opensysml-java] unsupported: the Symbol API reports neither the arguments of an action nor expression structure, so no constructor expression is reachable
-- C21-206 [opensysml-py-props] unsupported: instantiatedType of OperatorExpression: InstantiationExpression::instantiatedType is not derived for this element: missing-structure instantiation target lookup has no containing namespace
 - C21-206 [opensysml-py] unsupported: the Symbol API reports neither the arguments of an action nor expression structure, so no constructor expression is reachable
 - C21-206 [opensysml-rs] unsupported: the Symbol API reports neither the arguments of an action nor expression structure, so no constructor expression is reachable
 - C21-206 [opensysml-ts-wasm] unsupported: the Symbol API reports neither the arguments of an action nor expression structure, so no constructor expression is reachable
 - C21-206 [opensysml-ts] unsupported: the Symbol API reports neither the arguments of an action nor expression structure, so no constructor expression is reachable
-- C21-207 [opensysml-go-props] unsupported: instantiatedType of OperatorExpression: InstantiationExpression::instantiatedType is not derived for this element: missing-structure instantiation target lookup has no containing namespace
 - C21-207 [opensysml-go] unsupported: the Symbol API reports neither the arguments of an action nor expression structure, so no constructor expression is reachable
 - C21-207 [opensysml-java] unsupported: the Symbol API reports neither the arguments of an action nor expression structure, so no constructor expression is reachable
-- C21-207 [opensysml-py-props] unsupported: instantiatedType of OperatorExpression: InstantiationExpression::instantiatedType is not derived for this element: missing-structure instantiation target lookup has no containing namespace
 - C21-207 [opensysml-py] unsupported: the Symbol API reports neither the arguments of an action nor expression structure, so no constructor expression is reachable
 - C21-207 [opensysml-rs] unsupported: the Symbol API reports neither the arguments of an action nor expression structure, so no constructor expression is reachable
 - C21-207 [opensysml-ts-wasm] unsupported: the Symbol API reports neither the arguments of an action nor expression structure, so no constructor expression is reachable
