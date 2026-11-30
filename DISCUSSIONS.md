@@ -3147,6 +3147,54 @@ Pilot has no setting delegate for either (it has one for
 the definition's action and calculation usages. A Pilot gap, not an OpenSysML
 one; noted, not reported.
 
+## Step 62: the OpenSysML .NET client as suites opensysml-dotnet and opensysml-dotnet-props (13 suites)
+OpenSysML #2728 added a .NET client, `OpenMBEE.OpenSysML` (client/dotnet), for
+`sysml-grpc`, with the Symbol API, the element properties API, evaluation,
+instantiation and instance paths, the surface of the Python and Go clients. It
+became two suites, as for those clients, from one console project,
+test-opensysml-dotnet, chosen by `OPENSYSML_DOTNET_SUITE`:
+
+- `opensysml-dotnet` reads through the Symbol API (`SymbolReads.cs`), a port of
+  the Java adapter's reads: a .NET `Symbol` has the Java one's shape (child ids,
+  attribute facts, members with library content, annotating metadata ids).
+- `opensysml-dotnet-props` reads every model value through
+  `Model.ElementPropertiesAsync`, the GetElementProperties RPC (`PropsReads.cs`),
+  a port of the Python props adapter, with the same lookup (`Either`).
+- E10 and F10 use `EvalAsync`, `InstantiateAsync` and `InstancePathsAsync`
+  (`Runtime.cs`), as the other clients' adapters do.
+
+The project references the client's project, not a package, so `dotnet run`
+builds the client from the checkout under test, the counterpart of the Java
+suite's check that it uses the locally installed jar; the service is the local
+`bin/sysml-grpc` (`ConnectionOptions.BinaryPath`). The client marks its API
+experimental (OSML0001), which the project acknowledges as the client's own
+projects do.
+
+Toolchain. OpenSysML's `global.json` pins SDK 10.0.402 with `latestPatch`, so
+only the 10.0.4xx band builds the client; Ubuntu 26.04's `dotnet-sdk-10.0` is
+10.0.115 and is refused. 10.0.402 was installed into `~/.dotnet` with Microsoft's
+`dotnet-install.sh`; the suite pins the same in its own `global.json`, and the
+scripts call `DOTNET` (default `~/.dotnet/dotnet`), as they call `JDK21`.
+`build-opensysml.sh` gained a `dotnet` part; `run-all.sh`, `mdk_version.py` and
+`progress.py` list the suites, and the README documents them.
+
+One client difference. The first run of the Symbol suite failed six A60
+`resolve` cases that the Java and TypeScript suites pass: an alias answered as
+itself, and private members were found. The Java client's `findSymbol` sends
+`resolve_name` by default (an `Either` lookup that is not by reported id), so a
+string is resolved as a qualified name from the root namespace, through visible
+memberships and to an alias's element; the .NET client's
+`SymbolOptions.ResolveName` defaults to false, a lookup by reported id. The
+adapter states `ResolveName = true`, as the Java client's default asks. Both
+are documented behaviours of their clients, so this is noted, not reported.
+
+Results at OpenSysML `eb22d9bbdc`: `opensysml-dotnet` 897 / 85 / 1146, case for
+case the same as `opensysml-java` and `opensysml-ts`; `opensysml-dotnet-props`
+2074 / 18 / 36, case for case the same as `opensysml-py-props` and
+`opensysml-go-props`. Each suite runs in about ten seconds. No case moved in the
+other eleven suites, and the census changed only in its version lines
+(snapshots after 8edbf5e).
+
 ## Plan status
 All matrices of the Step 3 plan are written: 21 matrices, 1558 cases (A01,
 A02, A03, A10, A20, A30, A40, A50, A60, B10, B11, B12, B20, C01, C10, C20,
@@ -3216,3 +3264,4 @@ Step 58 took OpenSysML #2701 (#2698 fixed): props +6 (C21 chain); opensysml-go m
 Step 59 added C21 plain operator expressions (+, unary -, >) after #2701: 24 matrices, 2128 cases; v1.5.0.
 Step 60 took OpenSysML at 8e95d5fd87 (#2711 implied binding connectors); no case moved, census gains.
 Step 61 took OpenSysML at eb22d9bbdc (#2720): props +18, C21 passes in full; census unanswered 32 -> 21.
+Step 62 added the OpenSysML .NET client as suites opensysml-dotnet and opensysml-dotnet-props: 13 suites.
