@@ -6,14 +6,19 @@
 # Results: results/<suite>.csv (one row per test case); raw output: results/logs/<suite>.log.
 # results/ is git-ignored. A table of all results is written to results/report-all.md.
 # Prerequisites: see "Building and running" in ../README.md.
-# Set JDK21 to a JDK 21 home if it is not at the default path below.
+# Set JDK21 to a JDK 21 home, and DOTNET to the dotnet of a .NET SDK 10.0.4xx, if they are
+# not at the default paths below.
 cd "$(dirname "$0")" || exit 2
 export RESULTS_DIR="$PWD/results"
 export JDK21="${JDK21:-/usr/lib/jvm/java-21-openjdk-amd64}"
 if [[ ! -x "$JDK21/bin/java" ]]; then
   echo "warning: no JDK at JDK21=$JDK21; the pilot-java suite needs JDK 21" >&2
 fi
-SUITES=(opensysml-py opensysml-py-props opensysml-go opensysml-go-props opensysml-rs opensysml-ts opensysml-ts-wasm opensysml-java sysml-toolkit-rs sysml-toolkit-rs-checked pilot-java)
+export DOTNET="${DOTNET:-$HOME/.dotnet/dotnet}"
+if [[ ! -x "$DOTNET" ]]; then
+  echo "warning: no dotnet at DOTNET=$DOTNET; the opensysml-dotnet suites need a .NET SDK 10.0.4xx" >&2
+fi
+SUITES=(opensysml-py opensysml-py-props opensysml-go opensysml-go-props opensysml-rs opensysml-ts opensysml-ts-wasm opensysml-java opensysml-dotnet opensysml-dotnet-props sysml-toolkit-rs sysml-toolkit-rs-checked pilot-java)
 
 run_suite() {
   case "$1" in
@@ -30,6 +35,10 @@ run_suite() {
                       cd test-opensysml-ts && OPENSYSML_TS_BACKEND=wasm node matrices.ts ;;
     opensysml-java)   cd test-opensysml-java &&
                       JAVA_HOME=$JDK21 PATH=$JDK21/bin:$PATH mvn -B test ;;
+    opensysml-dotnet|opensysml-dotnet-props)
+                      # dotnet run builds the suite, and the client from the checkout, when stale
+                      cd test-opensysml-dotnet && DOTNET_CLI_TELEMETRY_OPTOUT=1 DOTNET_NOLOGO=1 \
+                      OPENSYSML_DOTNET_SUITE=$1 "$DOTNET" run -c Release ;;
     sysml-toolkit-rs) cd test-sysml-toolkit-rs &&
                       SYSML_TOOLKIT_READER=compatibility cargo test --release -- --nocapture ;;
     sysml-toolkit-rs-checked)

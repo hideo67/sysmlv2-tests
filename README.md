@@ -24,6 +24,7 @@ The project has the following directory structure:
   - test-opensysml-rs
   - test-opensysml-ts
   - test-opensysml-java
+  - test-opensysml-dotnet (two suites: the Symbol API, and the element properties API)
   - test-sysml-toolkit-rs
   - results (created by a test run, not tracked by git)
 - SysMLv2-Pilot-Implementation
@@ -91,12 +92,22 @@ used on Linux (Ubuntu under WSL2).
 | Rust (rustup, cargo) | stable; sysml-toolkit pins 1.98.1 in its `rust-toolchain.toml` | the sysml-toolkit suite, the OpenSysML Rust suite |
 | JDK | **21** | the Pilot Implementation and its suite, the OpenSysML Java client and its suite (the client needs 17 or later). The Pilot does not build under JDK 25 ("Unsupported class file major version 69"). |
 | Maven | 3.9 | building the Pilot Implementation, the OpenSysML Java client and their suites |
+| .NET SDK | **10.0.4xx** (OpenSysML's `global.json` pins 10.0.402, `latestPatch`) | the OpenSysML .NET client and its suites. Ubuntu's own `dotnet-sdk-10.0` is a 10.0.1xx SDK, which that pin refuses; install 10.0.402 with Microsoft's `dotnet-install.sh` (below) |
 
 If JDK 21 is not your default JDK, set `JDK21` to its home directory. The
 default is `/usr/lib/jvm/java-21-openjdk-amd64`:
 
 ```sh
 export JDK21=/path/to/jdk-21
+```
+
+The .NET suites call `dotnet` from `DOTNET`, by default `~/.dotnet/dotnet`, where
+Microsoft's install script puts the SDK:
+
+```sh
+curl -sSL https://dot.net/v1/dotnet-install.sh -o /tmp/dotnet-install.sh
+bash /tmp/dotnet-install.sh --version 10.0.402 --install-dir ~/.dotnet
+export DOTNET=/path/to/dotnet   # only if it is not ~/.dotnet/dotnet
 ```
 
 ## 1. Clone the MDKs
@@ -120,7 +131,7 @@ The three MDK directories are listed in `.gitignore`.
 One script per MDK builds only what the suites use:
 
 ```sh
-test-suite/build-opensysml.sh        # or name parts: grpc wasm node java rust
+test-suite/build-opensysml.sh        # or name parts: grpc wasm node java rust dotnet
 test-suite/build-pilot.sh
 test-suite/build-sysml-toolkit.sh
 ```
@@ -153,8 +164,10 @@ JAVA_HOME=$JDK21 PATH=$JDK21/bin:$PATH mvn -B -DskipTests -f OpenSysML/client/ja
 (cd SysMLv2-Pilot-Implementation && JAVA_HOME=$JDK21 PATH=$JDK21/bin:$PATH mvn -B -DskipTests package)
 ```
 
-sysml-toolkit and the OpenSysML Rust client need no separate step: the Rust
-suites compile them as path dependencies.
+sysml-toolkit and the OpenSysML Rust and .NET clients need no separate step: the
+Rust suites compile them as path dependencies, and the .NET suite references the
+client's project (`OpenSysML/client/dotnet/src/OpenMBEE.OpenSysML`), so
+`dotnet run` builds it from the checkout.
 
 The Pilot's Maven build rewrites two committed jar files, so its checkout shows
 as modified afterwards. The test report lists them as build output.
@@ -172,8 +185,8 @@ cd ../..
 
 This installs the OpenSysML Python client from the local `OpenSysML` checkout
 in editable mode, and links the TypeScript suite to the local
-`OpenSysML/client/node` build. The Go, Rust and Java suites fetch their own dependencies on
-first run (Go modules, crates.io, Maven Central).
+`OpenSysML/client/node` build. The Go, Rust, Java and .NET suites fetch their own
+dependencies on first run (Go modules, crates.io, Maven Central, nuget.org).
 
 ## 4. Run the tests
 
@@ -181,7 +194,7 @@ first run (Go modules, crates.io, Maven Central).
 cd test-suite
 ./run-all.sh                    # every suite
 ./run-all.sh opensysml-go       # one suite (or several, separated by spaces)
-./run-all.sh --list             # suite names: opensysml-py opensysml-py-props opensysml-go opensysml-go-props opensysml-rs opensysml-ts opensysml-ts-wasm opensysml-java sysml-toolkit-rs sysml-toolkit-rs-checked pilot-java
+./run-all.sh --list             # suite names: opensysml-py opensysml-py-props opensysml-go opensysml-go-props opensysml-rs opensysml-ts opensysml-ts-wasm opensysml-java opensysml-dotnet opensysml-dotnet-props sysml-toolkit-rs sysml-toolkit-rs-checked pilot-java
 ```
 
 sysml-toolkit is run twice, from the same test-sysml-toolkit-rs crate:
@@ -208,6 +221,16 @@ process (`connectWasm()`). The environment variable `OPENSYSML_TS_BACKEND`
 (`grpc` or `wasm`) selects the backend. The WebAssembly module serves no
 `Query`, so the notes on unsupported reads say so instead of naming what the
 query API offers.
+
+The OpenSysML .NET client is run twice, from test-opensysml-dotnet, like the
+Python and Go clients: `opensysml-dotnet` reads through the Symbol API
+(`SymbolReads.cs`, the Java adapter's reads) and `opensysml-dotnet-props`
+through `Model.ElementPropertiesAsync`, the GetElementProperties RPC
+(`PropsReads.cs`, the Python props adapter's reads). The environment variable
+`OPENSYSML_DOTNET_SUITE` selects the suite; `run-all.sh` sets it. The .NET
+client looks a symbol up by its reported id by default; the Symbol suite asks it
+to resolve the string as a qualified name (`SymbolOptions.ResolveName`), as the
+Java client does by default.
 
 A suite that finds failing test cases exits non-zero. That is the normal
 outcome while the MDKs have defects, and the script carries on with the next

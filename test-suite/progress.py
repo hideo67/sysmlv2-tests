@@ -31,6 +31,7 @@ SUITES = [
     ("opensysml-py-props", "py-props"), ("opensysml-go-props", "go-props"),
     ("opensysml-py", "py"), ("opensysml-go", "go"), ("opensysml-rs", "rs"),
     ("opensysml-ts", "ts"), ("opensysml-ts-wasm", "ts-wasm"), ("opensysml-java", "java"),
+    ("opensysml-dotnet-props", "dotnet-props"), ("opensysml-dotnet", "dotnet"),
     ("sysml-toolkit-rs", "toolkit"), ("sysml-toolkit-rs-checked", "toolkit-checked"),
     ("pilot-java", "Pilot"),
 ]

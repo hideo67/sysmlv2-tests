@@ -17,6 +17,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 JDK21 = os.environ.get("JDK21", "/usr/lib/jvm/java-21-openjdk-amd64")
+DOTNET = os.environ.get("DOTNET", str(Path.home() / ".dotnet" / "dotnet"))
 
 
 def sh(*cmd, cwd=None):
@@ -107,6 +108,18 @@ SUITES = {
         api="Java client (client/java, installed from this commit), Symbol API, over sysml-grpc built from this commit",
         library=opensysml_library,
         toolchain=lambda: sh(f"{JDK21}/bin/java", "-version").splitlines()[0]),
+    "opensysml-dotnet": dict(
+        mdk="OpenSysML", dir="OpenSysML",
+        api=".NET client (client/dotnet, a ProjectReference to this commit), Symbol API, "
+            "over sysml-grpc built from this commit",
+        library=opensysml_library,
+        toolchain=lambda: ".NET SDK " + sh(DOTNET, "--version", cwd=HERE / "test-opensysml-dotnet")),
+    "opensysml-dotnet-props": dict(
+        mdk="OpenSysML", dir="OpenSysML",
+        api=".NET client (client/dotnet, a ProjectReference to this commit), element properties API "
+            "(GetElementProperties), over sysml-grpc built from this commit",
+        library=opensysml_library,
+        toolchain=lambda: ".NET SDK " + sh(DOTNET, "--version", cwd=HERE / "test-opensysml-dotnet")),
     "sysml-toolkit-rs": dict(
         mdk="sysml-toolkit", dir="sysml-toolkit",
         api="Rust crate sysmlv2-parser, ResolvedModel compatibility reader (element_properties, "

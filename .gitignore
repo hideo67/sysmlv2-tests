@@ -6,6 +6,8 @@ __pycache__/
 .pytest_cache/
 target/
 node_modules/
+test-suite/test-opensysml-dotnet/bin/
+test-suite/test-opensysml-dotnet/obj/
 
 # test run output (CSV results and logs)
 test-suite/results/

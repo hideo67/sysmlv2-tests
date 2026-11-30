@@ -6,18 +6,22 @@
 #     and wasm_exec.js                        opensysml-ts-wasm
 #   client/node/dist                          opensysml-ts, opensysml-ts-wasm
 #   client/java, installed into ~/.m2         opensysml-java
+#   client/dotnet, compiled into
+#     test-opensysml-dotnet/bin               opensysml-dotnet(-props) (warms the suite's build)
 #   client/rust/opensysml, compiled into
 #     test-opensysml-rs/target                opensysml-rs (warms the suite's build)
 # The Python client needs no build: the suite's setup installs it in editable mode
 # (see "Building and running" in ../README.md).
 #   ./build-opensysml.sh            everything above
-#   ./build-opensysml.sh grpc wasm  only the named parts: grpc wasm node java rust
-# Set JDK21 to a JDK 21 home if it is not at the default path below.
+#   ./build-opensysml.sh grpc wasm  only the named parts: grpc wasm node java rust dotnet
+# Set JDK21 to a JDK 21 home, and DOTNET to the dotnet of a .NET SDK 10.0.4xx, if they are
+# not at the default paths below.
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
 MDK="$HERE/../OpenSysML"
 JDK21="${JDK21:-/usr/lib/jvm/java-21-openjdk-amd64}"
-PARTS=(grpc wasm node java rust)
+DOTNET="${DOTNET:-$HOME/.dotnet/dotnet}"
+PARTS=(grpc wasm node java rust dotnet)
 
 [[ -d "$MDK" ]] || { echo "no OpenSysML checkout at $MDK (see ../README.md, step 1)" >&2; exit 2; }
 selected=("$@"); [[ ${#selected[@]} -eq 0 ]] && selected=("${PARTS[@]}")
@@ -64,6 +68,14 @@ if want rust; then
   # --no-run compiles the client and the suite's test binary and runs nothing
   # (cargo panics on `build -p` naming a dev-only dependency).
   cargo test --release --no-run --manifest-path "$HERE/test-opensysml-rs/Cargo.toml"
+fi
+
+if want dotnet; then
+  echo "== OpenSysML: .NET client (into test-opensysml-dotnet/bin)"
+  [[ -x "$DOTNET" ]] || { echo "no dotnet at DOTNET=$DOTNET" >&2; exit 2; }
+  # the suite references client/dotnet as a ProjectReference; building the suite builds the
+  # client from the checkout. Run from the suite's directory, whose global.json pins the SDK.
+  (cd "$HERE/test-opensysml-dotnet" && DOTNET_CLI_TELEMETRY_OPTOUT=1 DOTNET_NOLOGO=1 "$DOTNET" build -c Release)
 fi
 
 echo "== OpenSysML: done"
