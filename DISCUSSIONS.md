@@ -3195,6 +3195,27 @@ case the same as `opensysml-java` and `opensysml-ts`; `opensysml-dotnet-props`
 other eleven suites, and the census changed only in its version lines
 (snapshots after 8edbf5e).
 
+## Step 63: OpenSysML at 1b4266551e (name resolution through aliases and imports); no case moved
+OpenSysML develop moved from `eb22d9bbdc` to `1b4266551e` (474 commits, 26
+merges). Most of them are name resolution: #2672 (an enclosing namespace's
+import found before an outer member), #2755, #2769 and #2773 (imports and
+membership imports through an alias), #2762 (filters evaluated on the aliased
+element). Others are #2777 (metadata, activity and bound-subject properties in
+the query API), #2826 (non-keeping transient parses over gRPC), #2814 (strict
+validation, FMI sessions, parse cache), #2809 and #2774 (runtime), #2745 and
+#2811 (edit and document plan), #2833 (a lean WebAssembly core), and dependency
+updates. sysml-toolkit v0.13.0 and the Pilot `82d26f18a7` are unchanged; the
+build needed no change in any suite, the .NET one included.
+
+Suites. No case moved in any of the 13 suites. The props failures are still B13
+first-end references (15, #2068, waiting for the implied relationships of
+#2738) and C20 `while` (3, no reply to our #2577 comment yet). The A60 alias
+and import cases already passed, so the resolution fixes move none of them. No
+reply on sysml-toolkit #44 either.
+
+Census. Unchanged apart from its version lines: the same element counts and
+the same answers in all three runs.
+
 ## Plan status
 All matrices of the Step 3 plan are written: 21 matrices, 1558 cases (A01,
 A02, A03, A10, A20, A30, A40, A50, A60, B10, B11, B12, B20, C01, C10, C20,
@@ -3265,3 +3286,4 @@ Step 59 added C21 plain operator expressions (+, unary -, >) after #2701: 24 mat
 Step 60 took OpenSysML at 8e95d5fd87 (#2711 implied binding connectors); no case moved, census gains.
 Step 61 took OpenSysML at eb22d9bbdc (#2720): props +18, C21 passes in full; census unanswered 32 -> 21.
 Step 62 added the OpenSysML .NET client as suites opensysml-dotnet and opensysml-dotnet-props: 13 suites.
+Step 63 took OpenSysML at 1b4266551e (alias and import resolution); no case moved.
