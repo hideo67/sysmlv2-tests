@@ -1,17 +1,15 @@
 # SysML v2 MDK test results
 
-Test suite commit: `b3298b41d758`
-
 ## Versions tested
 
 |suite|MDK|version (git describe)|commit|commit date|standard library|API exercised|toolchain|run at (UTC)|
 |--|--|--|--|--|--|--|--|--|
 |opensysml-dotnet-props|OpenSysML|`nightly-20261203-a3702a8c71-254-g533687675d` (develop)|[`533687675d`](https://github.com/Open-MBEE/OpenSysML/commit/533687675dd2ba6b498ae089a1344b96f575efd2)|2026-12-03|embedded; SysML-v2-Release 2026-09.1 (9546486f4), per scripts/pilot-pin.sh|.NET client (client/dotnet, a ProjectReference to this commit), element properties API (GetElementProperties), over sysml-grpc built from this commit|.NET SDK 10.0.402|2026-12-03 12:27:47|
 |opensysml-dotnet|OpenSysML|`nightly-20261203-a3702a8c71-254-g533687675d` (develop)|[`533687675d`](https://github.com/Open-MBEE/OpenSysML/commit/533687675dd2ba6b498ae089a1344b96f575efd2)|2026-12-03|embedded; SysML-v2-Release 2026-09.1 (9546486f4), per scripts/pilot-pin.sh|.NET client (client/dotnet, a ProjectReference to this commit), Symbol API, over sysml-grpc built from this commit|.NET SDK 10.0.402|2026-12-03 12:27:36|
-|opensysml-go-props|OpenSysML|`nightly-20261203-a3702a8c71-254-g533687675d` (develop)|[`533687675d`](https://github.com/Open-MBEE/OpenSysML/commit/533687675dd2ba6b498ae089a1344b96f575efd2)|2026-12-03|embedded; SysML-v2-Release 2026-09.1 (9546486f4), per scripts/pilot-pin.sh|Go API (client/opensysml) in process, element properties API (GetElementProperties)|go version go1.27.3 linux/amd64|2026-12-03 12:26:30|
+|opensysml-go-props|OpenSysML|`nightly-20261203-a3702a8c71-254-g533687675d` (develop)|[`533687675d`](https://github.com/Open-MBEE/OpenSysML/commit/533687675dd2ba6b498ae089a1344b96f575efd2)|2026-12-03|embedded; SysML-v2-Release 2026-09.1 (9546486f4), per scripts/pilot-pin.sh|Go API (client/opensysml) in process, element properties API (GetElementProperties)|go version go1.27.3 linux/amd64|2026-12-03 15:09:54|
 |opensysml-go|OpenSysML|`nightly-20261203-a3702a8c71-254-g533687675d` (develop)|[`533687675d`](https://github.com/Open-MBEE/OpenSysML/commit/533687675dd2ba6b498ae089a1344b96f575efd2)|2026-12-03|embedded; SysML-v2-Release 2026-09.1 (9546486f4), per scripts/pilot-pin.sh|Go API (client/opensysml) in process, Symbol API|go version go1.27.3 linux/amd64|2026-12-03 12:26:21|
 |opensysml-java|OpenSysML|`nightly-20261203-a3702a8c71-254-g533687675d` (develop)|[`533687675d`](https://github.com/Open-MBEE/OpenSysML/commit/533687675dd2ba6b498ae089a1344b96f575efd2)|2026-12-03|embedded; SysML-v2-Release 2026-09.1 (9546486f4), per scripts/pilot-pin.sh|Java client (client/java, installed from this commit), Symbol API, over sysml-grpc built from this commit|openjdk version "21.0.13.1" 2026-11-17|2026-12-03 12:27:25|
-|opensysml-py-props|OpenSysML|`nightly-20261203-a3702a8c71-254-g533687675d` (develop)|[`533687675d`](https://github.com/Open-MBEE/OpenSysML/commit/533687675dd2ba6b498ae089a1344b96f575efd2)|2026-12-03|embedded; SysML-v2-Release 2026-09.1 (9546486f4), per scripts/pilot-pin.sh|Python client (client/python), element properties API (GetElementProperties), over sysml-grpc built from this commit|Python 3.14.4|2026-12-03 12:25:57|
+|opensysml-py-props|OpenSysML|`nightly-20261203-a3702a8c71-254-g533687675d` (develop)|[`533687675d`](https://github.com/Open-MBEE/OpenSysML/commit/533687675dd2ba6b498ae089a1344b96f575efd2)|2026-12-03|embedded; SysML-v2-Release 2026-09.1 (9546486f4), per scripts/pilot-pin.sh|Python client (client/python), element properties API (GetElementProperties), over sysml-grpc built from this commit|Python 3.14.4|2026-12-03 15:10:06|
 |opensysml-py|OpenSysML|`nightly-20261203-a3702a8c71-254-g533687675d` (develop)|[`533687675d`](https://github.com/Open-MBEE/OpenSysML/commit/533687675dd2ba6b498ae089a1344b96f575efd2)|2026-12-03|embedded; SysML-v2-Release 2026-09.1 (9546486f4), per scripts/pilot-pin.sh|Python client (client/python), Symbol API, over sysml-grpc built from this commit|Python 3.14.4|2026-12-03 12:25:46|
 |opensysml-rs|OpenSysML|`nightly-20261203-a3702a8c71-254-g533687675d` (develop)|[`533687675d`](https://github.com/Open-MBEE/OpenSysML/commit/533687675dd2ba6b498ae089a1344b96f575efd2)|2026-12-03|embedded; SysML-v2-Release 2026-09.1 (9546486f4), per scripts/pilot-pin.sh|Rust client (client/rust), Symbol API, over sysml-grpc built from this commit|rustc 1.99.1 (58cf8f9c3 2026-10-13)|2026-12-03 12:26:47|
 |opensysml-ts-wasm|OpenSysML|`nightly-20261203-a3702a8c71-254-g533687675d` (develop)|[`533687675d`](https://github.com/Open-MBEE/OpenSysML/commit/533687675dd2ba6b498ae089a1344b96f575efd2)|2026-12-03|embedded; SysML-v2-Release 2026-09.1 (9546486f4), per scripts/pilot-pin.sh|TypeScript client (client/node), Symbol API, over the sysml-wasm WebAssembly module built from this commit (connectWasm)|Node.js v24.22.2|2026-12-03 12:27:15|
@@ -40,7 +38,7 @@ Local changes at run time (tracked files only):
 |B10|98|98 / 0 / 0 / 0|36 / 0 / 62 / 0|98 / 0 / 0 / 0|36 / 0 / 62 / 0|36 / 0 / 62 / 0|98 / 0 / 0 / 0|36 / 0 / 62 / 0|36 / 0 / 62 / 0|36 / 0 / 62 / 0|36 / 0 / 62 / 0|98 / 0 / 0 / 0|90 / 0 / 0 / 8|98 / 0 / 0 / 0|
 |B11|90|90 / 0 / 0 / 0|36 / 0 / 54 / 0|90 / 0 / 0 / 0|36 / 0 / 54 / 0|36 / 0 / 54 / 0|90 / 0 / 0 / 0|36 / 0 / 54 / 0|36 / 0 / 54 / 0|36 / 0 / 54 / 0|36 / 0 / 54 / 0|90 / 0 / 0 / 0|90 / 0 / 0 / 0|90 / 0 / 0 / 0|
 |B12|108|108 / 0 / 0 / 0|54 / 0 / 54 / 0|108 / 0 / 0 / 0|54 / 0 / 54 / 0|54 / 0 / 54 / 0|108 / 0 / 0 / 0|54 / 0 / 54 / 0|54 / 0 / 54 / 0|54 / 0 / 54 / 0|54 / 0 / 54 / 0|108 / 0 / 0 / 0|108 / 0 / 0 / 0|108 / 0 / 0 / 0|
-|B13|165|150 / 15 / 0 / 0|28 / 38 / 99 / 0|150 / 15 / 0 / 0|28 / 38 / 99 / 0|28 / 38 / 99 / 0|150 / 15 / 0 / 0|28 / 38 / 99 / 0|28 / 38 / 99 / 0|24 / 42 / 99 / 0|28 / 38 / 99 / 0|165 / 0 / 0 / 0|147 / 18 / 0 / 0|147 / 18 / 0 / 0|
+|B13|165|150 / 15 / 0 / 0|28 / 38 / 99 / 0|165 / 0 / 0 / 0|28 / 38 / 99 / 0|28 / 38 / 99 / 0|165 / 0 / 0 / 0|28 / 38 / 99 / 0|28 / 38 / 99 / 0|24 / 42 / 99 / 0|28 / 38 / 99 / 0|165 / 0 / 0 / 0|147 / 18 / 0 / 0|147 / 18 / 0 / 0|
 |B20|90|87 / 0 / 3 / 0|27 / 3 / 60 / 0|87 / 0 / 3 / 0|27 / 3 / 60 / 0|27 / 3 / 60 / 0|87 / 0 / 3 / 0|27 / 3 / 60 / 0|27 / 3 / 60 / 0|27 / 3 / 60 / 0|27 / 3 / 60 / 0|90 / 0 / 0 / 0|60 / 0 / 0 / 30|84 / 6 / 0 / 0|
 |C01|114|114 / 0 / 0 / 0|76 / 0 / 38 / 0|114 / 0 / 0 / 0|76 / 0 / 38 / 0|76 / 0 / 38 / 0|114 / 0 / 0 / 0|76 / 0 / 38 / 0|76 / 0 / 38 / 0|76 / 0 / 38 / 0|76 / 0 / 38 / 0|114 / 0 / 0 / 0|80 / 0 / 0 / 34|114 / 0 / 0 / 0|
 |C10|116|96 / 0 / 20 / 0|36 / 0 / 80 / 0|96 / 0 / 20 / 0|36 / 0 / 80 / 0|36 / 0 / 80 / 0|96 / 0 / 20 / 0|36 / 0 / 80 / 0|36 / 0 / 80 / 0|36 / 0 / 80 / 0|36 / 0 / 80 / 0|96 / 0 / 20 / 0|96 / 0 / 20 / 0|96 / 0 / 20 / 0|
@@ -52,7 +50,7 @@ Local changes at run time (tracked files only):
 |D20|48|48 / 0 / 0 / 0|0 / 0 / 48 / 0|48 / 0 / 0 / 0|0 / 0 / 48 / 0|0 / 0 / 48 / 0|48 / 0 / 0 / 0|0 / 0 / 48 / 0|0 / 0 / 48 / 0|0 / 0 / 48 / 0|0 / 0 / 48 / 0|48 / 0 / 0 / 0|48 / 0 / 0 / 0|48 / 0 / 0 / 0|
 |E10|48|48 / 0 / 0 / 0|48 / 0 / 0 / 0|48 / 0 / 0 / 0|48 / 0 / 0 / 0|48 / 0 / 0 / 0|48 / 0 / 0 / 0|48 / 0 / 0 / 0|48 / 0 / 0 / 0|48 / 0 / 0 / 0|48 / 0 / 0 / 0|48 / 0 / 0 / 0|48 / 0 / 0 / 0|48 / 0 / 0 / 0|
 |F10|30|30 / 0 / 0 / 0|30 / 0 / 0 / 0|30 / 0 / 0 / 0|30 / 0 / 0 / 0|30 / 0 / 0 / 0|30 / 0 / 0 / 0|30 / 0 / 0 / 0|24 / 0 / 6 / 0|24 / 0 / 6 / 0|30 / 0 / 0 / 0|0 / 0 / 30 / 0|0 / 0 / 30 / 0|0 / 0 / 30 / 0|
-|**all**|2128|2074 / 18 / 36 / 0|931 / 51 / 1146 / 0|2074 / 18 / 36 / 0|941 / 41 / 1146 / 0|931 / 51 / 1146 / 0|2074 / 18 / 36 / 0|941 / 41 / 1146 / 0|925 / 51 / 1152 / 0|921 / 55 / 1152 / 0|931 / 51 / 1146 / 0|2078 / 0 / 50 / 0|1898 / 18 / 50 / 162|1983 / 95 / 50 / 0|
+|**all**|2128|2074 / 18 / 36 / 0|931 / 51 / 1146 / 0|2089 / 3 / 36 / 0|941 / 41 / 1146 / 0|931 / 51 / 1146 / 0|2089 / 3 / 36 / 0|941 / 41 / 1146 / 0|925 / 51 / 1152 / 0|921 / 55 / 1152 / 0|931 / 51 / 1146 / 0|2078 / 0 / 50 / 0|1898 / 18 / 50 / 162|1983 / 95 / 50 / 0|
 
 ## Results
 
@@ -987,21 +985,21 @@ Local changes at run time (tracked files only):
 |B13-025|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|
 |B13-026|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|
 |B13-027|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|
-|B13-028|FAIL|PASS|FAIL|PASS|PASS|FAIL|PASS|PASS|PASS|PASS|PASS|FAIL|FAIL|
-|B13-029|FAIL|PASS|FAIL|PASS|PASS|FAIL|PASS|PASS|PASS|PASS|PASS|FAIL|FAIL|
-|B13-030|FAIL|PASS|FAIL|PASS|PASS|FAIL|PASS|PASS|PASS|PASS|PASS|FAIL|FAIL|
-|B13-031|FAIL|FAIL|FAIL|FAIL|FAIL|FAIL|FAIL|FAIL|FAIL|FAIL|PASS|FAIL|FAIL|
-|B13-032|FAIL|FAIL|FAIL|FAIL|FAIL|FAIL|FAIL|FAIL|FAIL|FAIL|PASS|FAIL|FAIL|
-|B13-033|FAIL|FAIL|FAIL|FAIL|FAIL|FAIL|FAIL|FAIL|FAIL|FAIL|PASS|FAIL|FAIL|
-|B13-034|FAIL|FAIL|FAIL|FAIL|FAIL|FAIL|FAIL|FAIL|FAIL|FAIL|PASS|PASS|PASS|
-|B13-035|FAIL|FAIL|FAIL|FAIL|FAIL|FAIL|FAIL|FAIL|FAIL|FAIL|PASS|PASS|PASS|
-|B13-036|FAIL|FAIL|FAIL|FAIL|FAIL|FAIL|FAIL|FAIL|FAIL|FAIL|PASS|PASS|PASS|
-|B13-037|FAIL|PASS|FAIL|PASS|PASS|FAIL|PASS|PASS|FAIL|PASS|PASS|PASS|PASS|
-|B13-038|FAIL|FAIL|FAIL|FAIL|FAIL|FAIL|FAIL|FAIL|FAIL|FAIL|PASS|PASS|PASS|
-|B13-039|FAIL|FAIL|FAIL|FAIL|FAIL|FAIL|FAIL|FAIL|FAIL|FAIL|PASS|PASS|PASS|
-|B13-040|FAIL|PASS|FAIL|PASS|PASS|FAIL|PASS|PASS|FAIL|PASS|PASS|PASS|PASS|
-|B13-041|FAIL|FAIL|FAIL|FAIL|FAIL|FAIL|FAIL|FAIL|FAIL|FAIL|PASS|PASS|PASS|
-|B13-042|FAIL|FAIL|FAIL|FAIL|FAIL|FAIL|FAIL|FAIL|FAIL|FAIL|PASS|PASS|PASS|
+|B13-028|FAIL|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|FAIL|FAIL|
+|B13-029|FAIL|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|FAIL|FAIL|
+|B13-030|FAIL|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|FAIL|FAIL|
+|B13-031|FAIL|FAIL|PASS|FAIL|FAIL|PASS|FAIL|FAIL|FAIL|FAIL|PASS|FAIL|FAIL|
+|B13-032|FAIL|FAIL|PASS|FAIL|FAIL|PASS|FAIL|FAIL|FAIL|FAIL|PASS|FAIL|FAIL|
+|B13-033|FAIL|FAIL|PASS|FAIL|FAIL|PASS|FAIL|FAIL|FAIL|FAIL|PASS|FAIL|FAIL|
+|B13-034|FAIL|FAIL|PASS|FAIL|FAIL|PASS|FAIL|FAIL|FAIL|FAIL|PASS|PASS|PASS|
+|B13-035|FAIL|FAIL|PASS|FAIL|FAIL|PASS|FAIL|FAIL|FAIL|FAIL|PASS|PASS|PASS|
+|B13-036|FAIL|FAIL|PASS|FAIL|FAIL|PASS|FAIL|FAIL|FAIL|FAIL|PASS|PASS|PASS|
+|B13-037|FAIL|PASS|PASS|PASS|PASS|PASS|PASS|PASS|FAIL|PASS|PASS|PASS|PASS|
+|B13-038|FAIL|FAIL|PASS|FAIL|FAIL|PASS|FAIL|FAIL|FAIL|FAIL|PASS|PASS|PASS|
+|B13-039|FAIL|FAIL|PASS|FAIL|FAIL|PASS|FAIL|FAIL|FAIL|FAIL|PASS|PASS|PASS|
+|B13-040|FAIL|PASS|PASS|PASS|PASS|PASS|PASS|PASS|FAIL|PASS|PASS|PASS|PASS|
+|B13-041|FAIL|FAIL|PASS|FAIL|FAIL|PASS|FAIL|FAIL|FAIL|FAIL|PASS|PASS|PASS|
+|B13-042|FAIL|FAIL|PASS|FAIL|FAIL|PASS|FAIL|FAIL|FAIL|FAIL|PASS|PASS|PASS|
 |B13-043|PASS|UNSUP|PASS|UNSUP|UNSUP|PASS|UNSUP|UNSUP|UNSUP|UNSUP|PASS|PASS|PASS|
 |B13-044|PASS|UNSUP|PASS|UNSUP|UNSUP|PASS|UNSUP|UNSUP|UNSUP|UNSUP|PASS|PASS|PASS|
 |B13-045|PASS|UNSUP|PASS|UNSUP|UNSUP|PASS|UNSUP|UNSUP|UNSUP|UNSUP|PASS|PASS|PASS|
@@ -4400,26 +4398,18 @@ Local changes at run time (tracked files only):
 - B13-021 [opensysml-ts-wasm] fail: endCount B13::Machine::t: got "<unnamed SuccessionAsUsage #0 of B13::Machine::t not listed>", want 2
 - B13-021 [opensysml-ts] fail: endCount B13::Machine::t: got "<unnamed SuccessionAsUsage #0 of B13::Machine::t not listed>", want 2
 - B13-028 [opensysml-dotnet-props] fail: endReferences B13::Shorthand: got [null,["B13::Shorthand::a2"]], want [["B13::Shorthand::a1"],["B13::Shorthand::a2"]]
-- B13-028 [opensysml-go-props] fail: endReferences B13::Shorthand: got [null,["B13::Shorthand::a2"]], want [["B13::Shorthand::a1"],["B13::Shorthand::a2"]]
-- B13-028 [opensysml-py-props] fail: endReferences B13::Shorthand: got [None, ['B13::Shorthand::a2']], want [['B13::Shorthand::a1'], ['B13::Shorthand::a2']]
 - B13-028 [sysml-toolkit-rs-checked] fail: endReferences B13::Shorthand: got [["B13::Shorthand::a2"],["B13::Shorthand::a2"]], want [["B13::Shorthand::a1"],["B13::Shorthand::a2"]]
 - B13-028 [sysml-toolkit-rs] fail: endReferences B13::Shorthand: got [["B13::Shorthand::a2"],["B13::Shorthand::a2"]], want [["B13::Shorthand::a1"],["B13::Shorthand::a2"]]
 - B13-029 [opensysml-dotnet-props] fail: endReferences B13::Shorthand: got [null,["B13::Shorthand::a2"]], want [["B13::Shorthand::a1"],["B13::Shorthand::a2"]]
-- B13-029 [opensysml-go-props] fail: endReferences B13::Shorthand: got [null,["B13::Shorthand::a2"]], want [["B13::Shorthand::a1"],["B13::Shorthand::a2"]]
-- B13-029 [opensysml-py-props] fail: endReferences B13::Shorthand: got [None, ['B13::Shorthand::a2']], want [['B13::Shorthand::a1'], ['B13::Shorthand::a2']]
 - B13-029 [sysml-toolkit-rs-checked] fail: endReferences B13::Shorthand: got [["B13::Shorthand::a2"],["B13::Shorthand::a2"]], want [["B13::Shorthand::a1"],["B13::Shorthand::a2"]]
 - B13-029 [sysml-toolkit-rs] fail: endReferences B13::Shorthand: got [["B13::Shorthand::a2"],["B13::Shorthand::a2"]], want [["B13::Shorthand::a1"],["B13::Shorthand::a2"]]
 - B13-030 [opensysml-dotnet-props] fail: endReferences B13::Shorthand: got [null,["B13::Shorthand::a2"]], want [["B13::Shorthand::a1"],["B13::Shorthand::a2"]]
-- B13-030 [opensysml-go-props] fail: endReferences B13::Shorthand: got [null,["B13::Shorthand::a2"]], want [["B13::Shorthand::a1"],["B13::Shorthand::a2"]]
-- B13-030 [opensysml-py-props] fail: endReferences B13::Shorthand: got [None, ['B13::Shorthand::a2']], want [['B13::Shorthand::a1'], ['B13::Shorthand::a2']]
 - B13-030 [sysml-toolkit-rs-checked] fail: endReferences B13::Shorthand: got [["B13::Shorthand::a2"],["B13::Shorthand::a2"]], want [["B13::Shorthand::a1"],["B13::Shorthand::a2"]]
 - B13-030 [sysml-toolkit-rs] fail: endReferences B13::Shorthand: got [["B13::Shorthand::a2"],["B13::Shorthand::a2"]], want [["B13::Shorthand::a1"],["B13::Shorthand::a2"]]
 - B13-031 [opensysml-dotnet-props] fail: endReferences B13::NodeEnds: got [null,[null]], want [["B13::NodeEnds::a1"],[null]]
 - B13-031 [opensysml-dotnet] fail: endReferences B13::NodeEnds: got [["B13::NodeEnds::a1"],["B13::NodeEnds::@3"]], want [["B13::NodeEnds::a1"],[null]]
-- B13-031 [opensysml-go-props] fail: endReferences B13::NodeEnds: got [null,[null]], want [["B13::NodeEnds::a1"],[null]]
 - B13-031 [opensysml-go] fail: endReferences B13::NodeEnds: got [["B13::NodeEnds::a1"],["B13::NodeEnds::@3"]], want [["B13::NodeEnds::a1"],[null]]
 - B13-031 [opensysml-java] fail: endReferences B13::NodeEnds: got [["B13::NodeEnds::a1"],["B13::NodeEnds::@3"]], want [["B13::NodeEnds::a1"],[null]]
-- B13-031 [opensysml-py-props] fail: endReferences B13::NodeEnds: got [None, [None]], want [['B13::NodeEnds::a1'], [None]]
 - B13-031 [opensysml-py] fail: endReferences B13::NodeEnds: got [['B13::NodeEnds::a1'], ['B13::NodeEnds::@3']], want [['B13::NodeEnds::a1'], [None]]
 - B13-031 [opensysml-rs] fail: endReferences B13::NodeEnds: got [["B13::NodeEnds::a1"],["B13::NodeEnds::@3"]], want [["B13::NodeEnds::a1"],[null]]
 - B13-031 [opensysml-ts-wasm] fail: endReferences B13::NodeEnds: got [["B13::NodeEnds::a1"],["B13::NodeEnds::@3"]], want [["B13::NodeEnds::a1"],[null]]
@@ -4428,10 +4418,8 @@ Local changes at run time (tracked files only):
 - B13-031 [sysml-toolkit-rs] fail: endReferences B13::NodeEnds: got [["B13::NodeEnds::a2"],[null]], want [["B13::NodeEnds::a1"],[null]]
 - B13-032 [opensysml-dotnet-props] fail: endReferences B13::NodeEnds: got [null,[null]], want [["B13::NodeEnds::a1"],[null]]
 - B13-032 [opensysml-dotnet] fail: endReferences B13::NodeEnds: got [["B13::NodeEnds::a1"],["B13::NodeEnds::@3"]], want [["B13::NodeEnds::a1"],[null]]
-- B13-032 [opensysml-go-props] fail: endReferences B13::NodeEnds: got [null,[null]], want [["B13::NodeEnds::a1"],[null]]
 - B13-032 [opensysml-go] fail: endReferences B13::NodeEnds: got [["B13::NodeEnds::a1"],["B13::NodeEnds::@3"]], want [["B13::NodeEnds::a1"],[null]]
 - B13-032 [opensysml-java] fail: endReferences B13::NodeEnds: got [["B13::NodeEnds::a1"],["B13::NodeEnds::@3"]], want [["B13::NodeEnds::a1"],[null]]
-- B13-032 [opensysml-py-props] fail: endReferences B13::NodeEnds: got [None, [None]], want [['B13::NodeEnds::a1'], [None]]
 - B13-032 [opensysml-py] fail: endReferences B13::NodeEnds: got [['B13::NodeEnds::a1'], ['B13::NodeEnds::@3']], want [['B13::NodeEnds::a1'], [None]]
 - B13-032 [opensysml-rs] fail: endReferences B13::NodeEnds: got [["B13::NodeEnds::a1"],["B13::NodeEnds::@3"]], want [["B13::NodeEnds::a1"],[null]]
 - B13-032 [opensysml-ts-wasm] fail: endReferences B13::NodeEnds: got [["B13::NodeEnds::a1"],["B13::NodeEnds::@3"]], want [["B13::NodeEnds::a1"],[null]]
@@ -4440,10 +4428,8 @@ Local changes at run time (tracked files only):
 - B13-032 [sysml-toolkit-rs] fail: endReferences B13::NodeEnds: got [["B13::NodeEnds::a2"],[null]], want [["B13::NodeEnds::a1"],[null]]
 - B13-033 [opensysml-dotnet-props] fail: endReferences B13::NodeEnds: got [null,[null]], want [["B13::NodeEnds::a1"],[null]]
 - B13-033 [opensysml-dotnet] fail: endReferences B13::NodeEnds: got [["B13::NodeEnds::a1"],["B13::NodeEnds::@3"]], want [["B13::NodeEnds::a1"],[null]]
-- B13-033 [opensysml-go-props] fail: endReferences B13::NodeEnds: got [null,[null]], want [["B13::NodeEnds::a1"],[null]]
 - B13-033 [opensysml-go] fail: endReferences B13::NodeEnds: got [["B13::NodeEnds::a1"],["B13::NodeEnds::@3"]], want [["B13::NodeEnds::a1"],[null]]
 - B13-033 [opensysml-java] fail: endReferences B13::NodeEnds: got [["B13::NodeEnds::a1"],["B13::NodeEnds::@3"]], want [["B13::NodeEnds::a1"],[null]]
-- B13-033 [opensysml-py-props] fail: endReferences B13::NodeEnds: got [None, [None]], want [['B13::NodeEnds::a1'], [None]]
 - B13-033 [opensysml-py] fail: endReferences B13::NodeEnds: got [['B13::NodeEnds::a1'], ['B13::NodeEnds::@3']], want [['B13::NodeEnds::a1'], [None]]
 - B13-033 [opensysml-rs] fail: endReferences B13::NodeEnds: got [["B13::NodeEnds::a1"],["B13::NodeEnds::@3"]], want [["B13::NodeEnds::a1"],[null]]
 - B13-033 [opensysml-ts-wasm] fail: endReferences B13::NodeEnds: got [["B13::NodeEnds::a1"],["B13::NodeEnds::@3"]], want [["B13::NodeEnds::a1"],[null]]
@@ -4452,78 +4438,60 @@ Local changes at run time (tracked files only):
 - B13-033 [sysml-toolkit-rs] fail: endReferences B13::NodeEnds: got [["B13::NodeEnds::a2"],[null]], want [["B13::NodeEnds::a1"],[null]]
 - B13-034 [opensysml-dotnet-props] fail: endReferences B13::NodeEnds: got [null,["B13::NodeEnds::a3"]], want [[null],["B13::NodeEnds::a3"]]
 - B13-034 [opensysml-dotnet] fail: endReferences B13::NodeEnds: got [["B13::NodeEnds::@3"],["B13::NodeEnds::a3"]], want [[null],["B13::NodeEnds::a3"]]
-- B13-034 [opensysml-go-props] fail: endReferences B13::NodeEnds: got [null,["B13::NodeEnds::a3"]], want [[null],["B13::NodeEnds::a3"]]
 - B13-034 [opensysml-go] fail: endReferences B13::NodeEnds: got [["B13::NodeEnds::@3"],["B13::NodeEnds::a3"]], want [[null],["B13::NodeEnds::a3"]]
 - B13-034 [opensysml-java] fail: endReferences B13::NodeEnds: got [["B13::NodeEnds::@3"],["B13::NodeEnds::a3"]], want [[null],["B13::NodeEnds::a3"]]
-- B13-034 [opensysml-py-props] fail: endReferences B13::NodeEnds: got [None, ['B13::NodeEnds::a3']], want [[None], ['B13::NodeEnds::a3']]
 - B13-034 [opensysml-py] fail: endReferences B13::NodeEnds: got [['B13::NodeEnds::@3'], ['B13::NodeEnds::a3']], want [[None], ['B13::NodeEnds::a3']]
 - B13-034 [opensysml-rs] fail: endReferences B13::NodeEnds: got [["B13::NodeEnds::@3"],["B13::NodeEnds::a3"]], want [[null],["B13::NodeEnds::a3"]]
 - B13-034 [opensysml-ts-wasm] fail: endReferences B13::NodeEnds: got [["B13::NodeEnds::@3"],["B13::NodeEnds::a3"]], want [[null],["B13::NodeEnds::a3"]]
 - B13-034 [opensysml-ts] fail: endReferences B13::NodeEnds: got [["B13::NodeEnds::@3"],["B13::NodeEnds::a3"]], want [[null],["B13::NodeEnds::a3"]]
 - B13-035 [opensysml-dotnet-props] fail: endReferences B13::NodeEnds: got [null,["B13::NodeEnds::a3"]], want [[null],["B13::NodeEnds::a3"]]
 - B13-035 [opensysml-dotnet] fail: endReferences B13::NodeEnds: got [["B13::NodeEnds::@3"],["B13::NodeEnds::a3"]], want [[null],["B13::NodeEnds::a3"]]
-- B13-035 [opensysml-go-props] fail: endReferences B13::NodeEnds: got [null,["B13::NodeEnds::a3"]], want [[null],["B13::NodeEnds::a3"]]
 - B13-035 [opensysml-go] fail: endReferences B13::NodeEnds: got [["B13::NodeEnds::@3"],["B13::NodeEnds::a3"]], want [[null],["B13::NodeEnds::a3"]]
 - B13-035 [opensysml-java] fail: endReferences B13::NodeEnds: got [["B13::NodeEnds::@3"],["B13::NodeEnds::a3"]], want [[null],["B13::NodeEnds::a3"]]
-- B13-035 [opensysml-py-props] fail: endReferences B13::NodeEnds: got [None, ['B13::NodeEnds::a3']], want [[None], ['B13::NodeEnds::a3']]
 - B13-035 [opensysml-py] fail: endReferences B13::NodeEnds: got [['B13::NodeEnds::@3'], ['B13::NodeEnds::a3']], want [[None], ['B13::NodeEnds::a3']]
 - B13-035 [opensysml-rs] fail: endReferences B13::NodeEnds: got [["B13::NodeEnds::@3"],["B13::NodeEnds::a3"]], want [[null],["B13::NodeEnds::a3"]]
 - B13-035 [opensysml-ts-wasm] fail: endReferences B13::NodeEnds: got [["B13::NodeEnds::@3"],["B13::NodeEnds::a3"]], want [[null],["B13::NodeEnds::a3"]]
 - B13-035 [opensysml-ts] fail: endReferences B13::NodeEnds: got [["B13::NodeEnds::@3"],["B13::NodeEnds::a3"]], want [[null],["B13::NodeEnds::a3"]]
 - B13-036 [opensysml-dotnet-props] fail: endReferences B13::NodeEnds: got [null,["B13::NodeEnds::a3"]], want [[null],["B13::NodeEnds::a3"]]
 - B13-036 [opensysml-dotnet] fail: endReferences B13::NodeEnds: got [["B13::NodeEnds::@3"],["B13::NodeEnds::a3"]], want [[null],["B13::NodeEnds::a3"]]
-- B13-036 [opensysml-go-props] fail: endReferences B13::NodeEnds: got [null,["B13::NodeEnds::a3"]], want [[null],["B13::NodeEnds::a3"]]
 - B13-036 [opensysml-go] fail: endReferences B13::NodeEnds: got [["B13::NodeEnds::@3"],["B13::NodeEnds::a3"]], want [[null],["B13::NodeEnds::a3"]]
 - B13-036 [opensysml-java] fail: endReferences B13::NodeEnds: got [["B13::NodeEnds::@3"],["B13::NodeEnds::a3"]], want [[null],["B13::NodeEnds::a3"]]
-- B13-036 [opensysml-py-props] fail: endReferences B13::NodeEnds: got [None, ['B13::NodeEnds::a3']], want [[None], ['B13::NodeEnds::a3']]
 - B13-036 [opensysml-py] fail: endReferences B13::NodeEnds: got [['B13::NodeEnds::@3'], ['B13::NodeEnds::a3']], want [[None], ['B13::NodeEnds::a3']]
 - B13-036 [opensysml-rs] fail: endReferences B13::NodeEnds: got [["B13::NodeEnds::@3"],["B13::NodeEnds::a3"]], want [[null],["B13::NodeEnds::a3"]]
 - B13-036 [opensysml-ts-wasm] fail: endReferences B13::NodeEnds: got [["B13::NodeEnds::@3"],["B13::NodeEnds::a3"]], want [[null],["B13::NodeEnds::a3"]]
 - B13-036 [opensysml-ts] fail: endReferences B13::NodeEnds: got [["B13::NodeEnds::@3"],["B13::NodeEnds::a3"]], want [[null],["B13::NodeEnds::a3"]]
 - B13-037 [opensysml-dotnet-props] fail: endReferences B13::Guarded::g: got [null,["B13::Guarded::a1"]], want [["B13::Guarded::d"],["B13::Guarded::a1"]]
-- B13-037 [opensysml-go-props] fail: endReferences B13::Guarded::g: got [null,["B13::Guarded::a1"]], want [["B13::Guarded::d"],["B13::Guarded::a1"]]
-- B13-037 [opensysml-py-props] fail: endReferences B13::Guarded::g: got [None, ['B13::Guarded::a1']], want [['B13::Guarded::d'], ['B13::Guarded::a1']]
 - B13-037 [opensysml-ts-wasm] fail: endReferences B13::Guarded::g: got "<unnamed SuccessionAsUsage #0 of B13::Guarded::g not listed>", want [["B13::Guarded::d"],["B13::Guarded::a1"]]
 - B13-038 [opensysml-dotnet-props] fail: endReferences B13::Guarded::g: got [null,["B13::Guarded::a1"]], want [["B13::Guarded::d"],["B13::Guarded::a1"]]
 - B13-038 [opensysml-dotnet] fail: endReferences B13::Guarded::g: got "\u003Cunnamed SuccessionAsUsage #0 of B13::Guarded::g not listed\u003E", want [["B13::Guarded::d"],["B13::Guarded::a1"]]
-- B13-038 [opensysml-go-props] fail: endReferences B13::Guarded::g: got [null,["B13::Guarded::a1"]], want [["B13::Guarded::d"],["B13::Guarded::a1"]]
 - B13-038 [opensysml-go] fail: endReferences B13::Guarded::g: got "\u003cunnamed SuccessionAsUsage #0 of B13::Guarded::g not listed\u003e", want [["B13::Guarded::d"],["B13::Guarded::a1"]]
 - B13-038 [opensysml-java] fail: endReferences B13::Guarded::g: got "<unnamed SuccessionAsUsage #0 of B13::Guarded::g not listed>", want [["B13::Guarded::d"],["B13::Guarded::a1"]]
-- B13-038 [opensysml-py-props] fail: endReferences B13::Guarded::g: got [None, ['B13::Guarded::a1']], want [['B13::Guarded::d'], ['B13::Guarded::a1']]
 - B13-038 [opensysml-py] fail: endReferences B13::Guarded::g: got '<unnamed SuccessionAsUsage #0 of B13::Guarded::g not listed>', want [['B13::Guarded::d'], ['B13::Guarded::a1']]
 - B13-038 [opensysml-rs] fail: endReferences B13::Guarded::g: got "<unnamed SuccessionAsUsage #0 of B13::Guarded::g not listed>", want [["B13::Guarded::d"],["B13::Guarded::a1"]]
 - B13-038 [opensysml-ts-wasm] fail: endReferences B13::Guarded::g: got "<unnamed SuccessionAsUsage #0 of B13::Guarded::g not listed>", want [["B13::Guarded::d"],["B13::Guarded::a1"]]
 - B13-038 [opensysml-ts] fail: endReferences B13::Guarded::g: got "<unnamed SuccessionAsUsage #0 of B13::Guarded::g not listed>", want [["B13::Guarded::d"],["B13::Guarded::a1"]]
 - B13-039 [opensysml-dotnet-props] fail: endReferences B13::Guarded::g: got [null,["B13::Guarded::a1"]], want [["B13::Guarded::d"],["B13::Guarded::a1"]]
 - B13-039 [opensysml-dotnet] fail: endReferences B13::Guarded::g: got "\u003Cunnamed SuccessionAsUsage #0 of B13::Guarded::g not listed\u003E", want [["B13::Guarded::d"],["B13::Guarded::a1"]]
-- B13-039 [opensysml-go-props] fail: endReferences B13::Guarded::g: got [null,["B13::Guarded::a1"]], want [["B13::Guarded::d"],["B13::Guarded::a1"]]
 - B13-039 [opensysml-go] fail: endReferences B13::Guarded::g: got "\u003cunnamed SuccessionAsUsage #0 of B13::Guarded::g not listed\u003e", want [["B13::Guarded::d"],["B13::Guarded::a1"]]
 - B13-039 [opensysml-java] fail: endReferences B13::Guarded::g: got "<unnamed SuccessionAsUsage #0 of B13::Guarded::g not listed>", want [["B13::Guarded::d"],["B13::Guarded::a1"]]
-- B13-039 [opensysml-py-props] fail: endReferences B13::Guarded::g: got [None, ['B13::Guarded::a1']], want [['B13::Guarded::d'], ['B13::Guarded::a1']]
 - B13-039 [opensysml-py] fail: endReferences B13::Guarded::g: got '<unnamed SuccessionAsUsage #0 of B13::Guarded::g not listed>', want [['B13::Guarded::d'], ['B13::Guarded::a1']]
 - B13-039 [opensysml-rs] fail: endReferences B13::Guarded::g: got "<unnamed SuccessionAsUsage #0 of B13::Guarded::g not listed>", want [["B13::Guarded::d"],["B13::Guarded::a1"]]
 - B13-039 [opensysml-ts-wasm] fail: endReferences B13::Guarded::g: got "<unnamed SuccessionAsUsage #0 of B13::Guarded::g not listed>", want [["B13::Guarded::d"],["B13::Guarded::a1"]]
 - B13-039 [opensysml-ts] fail: endReferences B13::Guarded::g: got "<unnamed SuccessionAsUsage #0 of B13::Guarded::g not listed>", want [["B13::Guarded::d"],["B13::Guarded::a1"]]
 - B13-040 [opensysml-dotnet-props] fail: endReferences B13::Machine::t: got [null,["B13::Machine::s2"]], want [["B13::Machine::s1"],["B13::Machine::s2"]]
-- B13-040 [opensysml-go-props] fail: endReferences B13::Machine::t: got [null,["B13::Machine::s2"]], want [["B13::Machine::s1"],["B13::Machine::s2"]]
-- B13-040 [opensysml-py-props] fail: endReferences B13::Machine::t: got [None, ['B13::Machine::s2']], want [['B13::Machine::s1'], ['B13::Machine::s2']]
 - B13-040 [opensysml-ts-wasm] fail: endReferences B13::Machine::t: got "<unnamed SuccessionAsUsage #0 of B13::Machine::t not listed>", want [["B13::Machine::s1"],["B13::Machine::s2"]]
 - B13-041 [opensysml-dotnet-props] fail: endReferences B13::Machine::t: got [null,["B13::Machine::s2"]], want [["B13::Machine::s1"],["B13::Machine::s2"]]
 - B13-041 [opensysml-dotnet] fail: endReferences B13::Machine::t: got "\u003Cunnamed SuccessionAsUsage #0 of B13::Machine::t not listed\u003E", want [["B13::Machine::s1"],["B13::Machine::s2"]]
-- B13-041 [opensysml-go-props] fail: endReferences B13::Machine::t: got [null,["B13::Machine::s2"]], want [["B13::Machine::s1"],["B13::Machine::s2"]]
 - B13-041 [opensysml-go] fail: endReferences B13::Machine::t: got "\u003cunnamed SuccessionAsUsage #0 of B13::Machine::t not listed\u003e", want [["B13::Machine::s1"],["B13::Machine::s2"]]
 - B13-041 [opensysml-java] fail: endReferences B13::Machine::t: got "<unnamed SuccessionAsUsage #0 of B13::Machine::t not listed>", want [["B13::Machine::s1"],["B13::Machine::s2"]]
-- B13-041 [opensysml-py-props] fail: endReferences B13::Machine::t: got [None, ['B13::Machine::s2']], want [['B13::Machine::s1'], ['B13::Machine::s2']]
 - B13-041 [opensysml-py] fail: endReferences B13::Machine::t: got '<unnamed SuccessionAsUsage #0 of B13::Machine::t not listed>', want [['B13::Machine::s1'], ['B13::Machine::s2']]
 - B13-041 [opensysml-rs] fail: endReferences B13::Machine::t: got "<unnamed SuccessionAsUsage #0 of B13::Machine::t not listed>", want [["B13::Machine::s1"],["B13::Machine::s2"]]
 - B13-041 [opensysml-ts-wasm] fail: endReferences B13::Machine::t: got "<unnamed SuccessionAsUsage #0 of B13::Machine::t not listed>", want [["B13::Machine::s1"],["B13::Machine::s2"]]
 - B13-041 [opensysml-ts] fail: endReferences B13::Machine::t: got "<unnamed SuccessionAsUsage #0 of B13::Machine::t not listed>", want [["B13::Machine::s1"],["B13::Machine::s2"]]
 - B13-042 [opensysml-dotnet-props] fail: endReferences B13::Machine::t: got [null,["B13::Machine::s2"]], want [["B13::Machine::s1"],["B13::Machine::s2"]]
 - B13-042 [opensysml-dotnet] fail: endReferences B13::Machine::t: got "\u003Cunnamed SuccessionAsUsage #0 of B13::Machine::t not listed\u003E", want [["B13::Machine::s1"],["B13::Machine::s2"]]
-- B13-042 [opensysml-go-props] fail: endReferences B13::Machine::t: got [null,["B13::Machine::s2"]], want [["B13::Machine::s1"],["B13::Machine::s2"]]
 - B13-042 [opensysml-go] fail: endReferences B13::Machine::t: got "\u003cunnamed SuccessionAsUsage #0 of B13::Machine::t not listed\u003e", want [["B13::Machine::s1"],["B13::Machine::s2"]]
 - B13-042 [opensysml-java] fail: endReferences B13::Machine::t: got "<unnamed SuccessionAsUsage #0 of B13::Machine::t not listed>", want [["B13::Machine::s1"],["B13::Machine::s2"]]
-- B13-042 [opensysml-py-props] fail: endReferences B13::Machine::t: got [None, ['B13::Machine::s2']], want [['B13::Machine::s1'], ['B13::Machine::s2']]
 - B13-042 [opensysml-py] fail: endReferences B13::Machine::t: got '<unnamed SuccessionAsUsage #0 of B13::Machine::t not listed>', want [['B13::Machine::s1'], ['B13::Machine::s2']]
 - B13-042 [opensysml-rs] fail: endReferences B13::Machine::t: got "<unnamed SuccessionAsUsage #0 of B13::Machine::t not listed>", want [["B13::Machine::s1"],["B13::Machine::s2"]]
 - B13-042 [opensysml-ts-wasm] fail: endReferences B13::Machine::t: got "<unnamed SuccessionAsUsage #0 of B13::Machine::t not listed>", want [["B13::Machine::s1"],["B13::Machine::s2"]]
