@@ -3216,6 +3216,40 @@ reply on sysml-toolkit #44 either.
 Census. Unchanged apart from its version lines: the same element counts and
 the same answers in all three runs.
 
+## Step 64: OpenSysML at 9af2a84d18 (Symbol API connector ends); Symbol suites +34
+OpenSysML develop moved from `1b4266551e` to `9af2a84d18` (536 commits, 22
+merged PRs). The ones that matter here: #2850 (the Symbol API lists succession,
+transition and flow ends and what each end references; the succession kind is
+now `successionAsUsage`, which no adapter reads), #2848 (`GetElementProperties`
+gains an opt-in `include_implied`), #2830 (an accept payload reads `inout`,
+after the spec, where the Pilot exports `in`), #2785 (inheritance through a
+semantic metadata `baseType`), #2846 (OpenSysML's own pin of this suite moved to
+`a478b97`), and #2843, #2771, #2841, #2844, #2854. sysml-toolkit v0.13.0 and the
+Pilot `82d26f18a7` are unchanged; no suite needed a change to build.
+
+Suites. No case regressed in any of the 13 suites. Each gRPC Symbol suite
+(opensysml-py, -go, -rs, -ts, -java, -dotnet) passes 34 more cases:
+B13-004..016, 019, 025..030, 037, 040 and B20-025..036 (fail 75 -> 41 in py and
+go, 85 -> 51 in the others). opensysml-ts-wasm passes 30 of them (85 -> 55): it
+misses B13-016, 019, 037 and 040, where the transition's or guarded succession's
+own `SuccessionAsUsage` is "not listed". `sysml-wasm` serves through
+`internal/frontend/core`, whose symbol context sets no `ElementForm` (only the
+gRPC cache does, `internal/frontend/grpc/cache.go`), so `ownedMembers` falls back
+to the scope's members for a transition. The remaining Symbol failures in B13/B20
+are the 41 #2850 lists as left on purpose (body-declared ends' kind, ids through
+a typing usage, `NodeEnds` positional reference, message ends).
+
+The props suites stay at 18: #2848's `include_implied` is opt-in and our readers
+do not set it, so the B13 first-end cases (#2068) still fail. #2848 measured an
+opt-in on every read as +16 / -77; an opt-in only for the succession-end reads
+would be the way to take it. #2830 moved no case.
+
+Census. Small gains for OpenSysML (props): `Type::output` 4012 -> 4078 (272 -> 282 in one
+per-metaclass row; #2830), `Element::name` and
+`OwningMembership::ownedMemberName` 9573 -> 9614 (payload and receiver named),
+`Type::inheritedFeature`/`inheritedMembership` +2 (#2785), `Type::input`,
+`Usage::directedUsage`, `Usage::usage` +2 to +5. Nothing fell.
+
 ## Plan status
 All matrices of the Step 3 plan are written: 21 matrices, 1558 cases (A01,
 A02, A03, A10, A20, A30, A40, A50, A60, B10, B11, B12, B20, C01, C10, C20,
@@ -3287,3 +3321,4 @@ Step 60 took OpenSysML at 8e95d5fd87 (#2711 implied binding connectors); no case
 Step 61 took OpenSysML at eb22d9bbdc (#2720): props +18, C21 passes in full; census unanswered 32 -> 21.
 Step 62 added the OpenSysML .NET client as suites opensysml-dotnet and opensysml-dotnet-props: 13 suites.
 Step 63 took OpenSysML at 1b4266551e (alias and import resolution); no case moved.
+Step 64 took OpenSysML at 9af2a84d18 (#2850): Symbol suites +34 (ts-wasm +30); props unchanged.
