@@ -11,7 +11,7 @@ The suite grows over time: a release adds cases, and new cases may fail at first
 So the count can rise without any MDK changing. Release tags mark the last snapshot
 each release contains; [DISCUSSIONS.md](../DISCUSSIONS.md) explains every step.
 
-Latest: 2128 cases, OpenSysML `9af2a84d18`, sysml-toolkit `v0.13.0`, Pilot `82d26f18a7`.
+Latest: 2128 cases, OpenSysML `533687675d`, sysml-toolkit `v0.13.0`, Pilot `82d26f18a7`.
 
 ## Charts
 
@@ -56,7 +56,8 @@ Newest first. The suite columns give fail + error; – means the suite did not e
 
 |date|snapshot|release|cases|OpenSysML|sysml-toolkit|Pilot|py-props|go-props|py|go|rs|ts|ts-wasm|java|dotnet-props|dotnet|toolkit|toolkit-checked|Pilot|what changed|
 |--|--|--|--:|--|--|--|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--|
-|2026-12-03|working tree||2128|`9af2a84d18`|`v0.13.0`|`82d26f18a7`|18|18|41|41|51|51|55|51|18|51|95|180|0|this snapshot (written with it, not yet committed)|
+|2026-12-03|working tree||2128|`533687675d`|`v0.13.0`|`82d26f18a7`|18|18|41|41|51|51|55|51|18|51|95|180|0|this snapshot (written with it, not yet committed)|
+|2026-12-03|[`845daf5`](https://github.com/hideo67/sysmlv2-tests/commit/845daf56851829df96834577772f55239ef6c808)||2128|`9af2a84d18`|`v0.13.0`|`82d26f18a7`|18|18|41|41|51|51|55|51|18|51|95|180|0|OpenSysML at 9af2a84d18 (Symbol API connector ends); Symbol suites +34.|
 |2026-12-02|[`63117db`](https://github.com/hideo67/sysmlv2-tests/commit/63117db929fadf95346356c3b048d51912f3da72)||2128|`1b4266551e`|`v0.13.0`|`82d26f18a7`|18|18|75|75|85|85|85|85|18|85|95|180|0|OpenSysML at 1b4266551e (alias and import resolution); no case moved.|
 |2026-11-30|[`b90a5c7`](https://github.com/hideo67/sysmlv2-tests/commit/b90a5c79a983206a96d4f4be82715e9f6d1d5f4e)|[v1.6.0](https://github.com/hideo67/sysmlv2-tests/releases/tag/v1.6.0)|2128|`eb22d9bbdc`|`v0.13.0`|`82d26f18a7`|18|18|75|75|85|85|85|85|18|85|95|180|0|13 suites (opensysml-dotnet, opensysml-dotnet-props added); no MDK change.|
 |2026-11-30|[`036ec32`](https://github.com/hideo67/sysmlv2-tests/commit/036ec32208269b4524c515d2a85a6bb728ac3a00)||2128|`eb22d9bbdc`|`v0.13.0`|`82d26f18a7`|18|18|75|75|85|85|85|85|–|–|95|180|0|OpenSysML at eb22d9bbdc (#2720; props +18, C21 passes in full; census unanswered 32 -> 21).|
