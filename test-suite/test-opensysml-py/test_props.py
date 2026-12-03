@@ -46,11 +46,22 @@ def need_id(e):
 class Api:
     """Property reads of one model, each (element id, property) read once."""
 
-    def __init__(self, model):
+    def __init__(self, model, include_implied=False):
         self.model = model
+        self.include_implied = include_implied
         self._props = {}
         self._found = {}
         self._trees = {}
+        self._with_implied = None
+
+    def implied_view(self):
+        """The same model read with its implied relationships included (KerML 8.3.2.1),
+        a view of its own with its own cache."""
+        if self.include_implied:
+            return self
+        if self._with_implied is None:
+            self._with_implied = Api(self.model, include_implied=True)
+        return self._with_implied
 
     def find(self, qn):
         """The element a qualified name (or positional or form id) names, or None."""
@@ -70,7 +81,8 @@ class Api:
         need_id(e)
         missing = [n for n in names if (e.id, n) not in self._props]
         if missing:
-            for p in self.model.element_properties(e.id, *missing):
+            for p in self.model.element_properties(e.id, *missing,
+                                                   include_implied=self.include_implied):
                 self._props[(e.id, p.name)] = p
         out = []
         for n in names:
@@ -408,10 +420,13 @@ def do_check(model, case):
         ends = api.elements(e, "endFeature" if e.metaclass.endswith("Definition") else "connectorEnd")
         return len(ends) if check == "endCount" else [api.name(x) for x in ends]
     if check == "endReferences":
+        # an unwritten end's ReferenceSubsetting is an implied relationship (#2068, #2848):
+        # only the end's own reference is read with implied relationships included
+        ia = api.implied_view()
         out = []
         for end in api.elements(e, "connectorEnd"):
-            rs = api.element(end, "ownedReferenceSubsetting")
-            f = api.element(rs, "referencedFeature") if rs else None
+            rs = ia.element(end, "ownedReferenceSubsetting")
+            f = ia.element(rs, "referencedFeature") if rs else None
             out.append(api.chain_form(f) if f else None)
         return out
     if check == "sourceFeature":

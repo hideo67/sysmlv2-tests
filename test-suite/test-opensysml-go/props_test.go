@@ -62,6 +62,22 @@ type propsAPI struct {
 	props map[propKey]*opensysml.ElementProperty
 	found map[string]*opensysml.ElementRef
 	trees map[string][]opensysml.ElementRef
+	// withImplied reads the model with its implied relationships included (include_implied),
+	// a view of its own with its own cache; nil until first asked, and on that view itself.
+	withImplied *propsAPI
+	isImplied   bool
+}
+
+// impliedView is the same model read with its implied relationships included (KerML 8.3.2.1).
+func (a *propsAPI) impliedView() *propsAPI {
+	if a.isImplied {
+		return a
+	}
+	if a.withImplied == nil {
+		a.withImplied = &propsAPI{ctx: a.ctx, cl: a.cl, m: a.m, props: map[propKey]*opensysml.ElementProperty{},
+			found: map[string]*opensysml.ElementRef{}, trees: map[string][]opensysml.ElementRef{}, isImplied: true}
+	}
+	return a.withImplied
 }
 
 var propsAPIs = map[string]*propsAPI{}
@@ -78,7 +94,11 @@ func propsAPIOf(ctx context.Context, cl opensysml.Client, m *opensysml.Model) *p
 
 // call is one GetElementProperties; a failure the service answers is not found or unreadable.
 func (a *propsAPI) call(element string, names ...string) (*opensysml.ElementProperties, error) {
-	r, err := a.cl.ElementProperties(a.ctx, a.m, element, names...)
+	get := a.cl.ElementProperties
+	if a.isImplied {
+		get = a.cl.ElementPropertiesIncludingImplied
+	}
+	r, err := get(a.ctx, a.m, element, names...)
 	var fe *opensysml.FailureError
 	if errors.As(err, &fe) {
 		return nil, &unreadableError{fe.Message}
@@ -1112,15 +1132,18 @@ func propsRead(a *propsAPI, c caseSpec, e opensysml.ElementRef, owner *opensysml
 		if err != nil {
 			return nil, err
 		}
+		// an unwritten end's ReferenceSubsetting is an implied relationship (#2068, #2848):
+		// only the end's own reference is read with implied relationships included
+		ia := a.impliedView()
 		out := []any{}
 		for _, end := range ends {
-			rs, err := a.element(end, "ownedReferenceSubsetting")
+			rs, err := ia.element(end, "ownedReferenceSubsetting")
 			if err != nil {
 				return nil, err
 			}
 			var f *opensysml.ElementRef
 			if rs != nil {
-				if f, err = a.element(*rs, "referencedFeature"); err != nil {
+				if f, err = ia.element(*rs, "referencedFeature"); err != nil {
 					return nil, err
 				}
 			}
