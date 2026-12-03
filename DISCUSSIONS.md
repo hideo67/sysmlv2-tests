@@ -3266,6 +3266,31 @@ the B13 first-end references (#2068, not yet opted in to #2848's
 
 Census. Unchanged apart from its version lines.
 
+## Step 66: props adapters opt in to implied relationships for end references; go-props and py-props +15
+OpenSysML PR #2864 (open: conflicting, CI failing at the time) says it fixes
+#2068. It completes `connectorEnd`, `relatedFeature`, `sourceFeature` and
+`targetFeature` in the api-json export for connectors whose ends are declared in
+the body, and adds the `include_implied` option of `GetElementProperties` (#2848)
+to the Node, .NET, Rust, Java, Julia and MATLAB clients. It does not state the
+first end of a shorthand, action-node, guarded or transition succession in the
+default reads: that end's `ReferenceSubsetting` is an implied relationship, and
+readers are to ask for it. The Go and Python clients already have the option.
+
+Adapters (no MDK change; OpenSysML still `533687675d`). In opensysml-go-props
+and opensysml-py-props, the `endReferences` check reads each end's
+`ownedReferenceSubsetting` and its `referencedFeature` in a second view of the
+model with implied relationships included, with its own cache. `connectorEnd`
+and every other read stay on the default view. A first version that also read
+`connectorEnd` in the implied view regressed B20-067..069: for
+`message msg of Sig from tank to engine;` the implied view refuses
+`connectorEnd` ("not derived ... Type::endFeature has unresolved specialization
+references") while the default view answers it. Not reported upstream yet.
+
+Suites. go-props and py-props pass B13-028..042 (+15 each, 18 -> 3 failures);
+the 3 left are C20-139..141 (`while` without `until`). No other case moved.
+dotnet-props still fails the 15 until #2864 adds the .NET binding. Census
+unchanged. Released as v1.6.1 (adapter change, no case change).
+
 ## Plan status
 All matrices of the Step 3 plan are written: 21 matrices, 1558 cases (A01,
 A02, A03, A10, A20, A30, A40, A50, A60, B10, B11, B12, B20, C01, C10, C20,
