@@ -3250,6 +3250,22 @@ per-metaclass row; #2830), `Element::name` and
 `Type::inheritedFeature`/`inheritedMembership` +2 (#2785), `Type::input`,
 `Usage::directedUsage`, `Usage::usage` +2 to +5. Nothing fell.
 
+## Step 65: OpenSysML at 533687675d (.NET packaging, case diagrams); no case moved
+OpenSysML develop moved from `9af2a84d18` to `533687675d` (129 commits, 7 merged
+PRs): #2827 (dragging case diagram nodes in VS Code), #2819 (runtime: a send
+routed via a connection a package declares), #2852 (the .NET client and
+sysml-grpc published to NuGet), #2856 (CI file permissions for the .NET tests),
+#2858 (extension-library pin) and two dependabot bumps. sysml-toolkit v0.13.0
+and the Pilot `82d26f18a7` are unchanged; every suite built as before, the .NET
+ones included after #2852.
+
+Suites. No case moved in any of the 13 suites. opensysml-ts-wasm still misses
+B13-016, 019, 037 and 040 (#2859, no reply yet); the props suites still fail
+the B13 first-end references (#2068, not yet opted in to #2848's
+`include_implied`) and C20 `while`.
+
+Census. Unchanged apart from its version lines.
+
 ## Plan status
 All matrices of the Step 3 plan are written: 21 matrices, 1558 cases (A01,
 A02, A03, A10, A20, A30, A40, A50, A60, B10, B11, B12, B20, C01, C10, C20,
@@ -3322,3 +3338,4 @@ Step 61 took OpenSysML at eb22d9bbdc (#2720): props +18, C21 passes in full; cen
 Step 62 added the OpenSysML .NET client as suites opensysml-dotnet and opensysml-dotnet-props: 13 suites.
 Step 63 took OpenSysML at 1b4266551e (alias and import resolution); no case moved.
 Step 64 took OpenSysML at 9af2a84d18 (#2850): Symbol suites +34 (ts-wasm +30); props unchanged.
+Step 65 took OpenSysML at 533687675d (.NET NuGet packaging, case diagrams); no case moved.
