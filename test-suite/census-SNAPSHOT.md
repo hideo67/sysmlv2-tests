@@ -1,14 +1,14 @@
 # SysML v2 derived-property census
 
-Test suite commit: `a5c514346d6b` (with uncommitted changes)
+Test suite commit: `a478b979b6f5`
 
 ## Versions tested
 
 |suite|MDK|version (git describe)|commit|commit date|standard library|API exercised|toolchain|run at (UTC)|
 |--|--|--|--|--|--|--|--|--|
-|pilot-java|SysML v2 Pilot Implementation|`2026-09.1-16-g82d26f18a` (master)|[`82d26f18a7`](https://github.com/Systems-Modeling/SysML-v2-Pilot-Implementation/commit/82d26f18a72569263f1971e1156c0f5f100e0b05)|2026-11-16|sysml.library of the tested commit (0.64.0-SNAPSHOT)|EMF model (org.omg.sysml.lang.sysml) via SysMLInteractive, build 0.64.0-SNAPSHOT|openjdk version "21.0.13.1" 2026-11-17|2026-12-01 23:52:27|
-|sysml-toolkit-rs|sysml-toolkit|`v0.13.0` (HEAD)|[`c8d256bdf6`](https://github.com/Open-MBEE/sysml-toolkit/commit/c8d256bdf6638d3f867e61850df332da43a0f9e9)|2026-11-19|SysML-v2-Release 2026-05 (de1070ae8), submodule spec-refs/SysML-v2-Release|Rust crate sysmlv2-parser, ResolvedModel compatibility reader (element_properties, derived), closure policy with implied heritage|rustc 1.99.1 (58cf8f9c3 2026-10-13)|2026-12-01 23:52:37|
-|opensysml-go-props|OpenSysML|`nightly-20261130-eb22d9bbdc-474-g1b4266551e` (develop)|[`1b4266551e`](https://github.com/Open-MBEE/OpenSysML/commit/1b4266551e729de9c63fd069f6e218550ab6f678)|2026-12-01|embedded; SysML-v2-Release 2026-09.1 (9546486f4), per scripts/pilot-pin.sh|Go API (client/opensysml) in process, element properties API (GetElementProperties)|go version go1.27.3 linux/amd64|2026-12-01 23:53:10|
+|pilot-java|SysML v2 Pilot Implementation|`2026-09.1-16-g82d26f18a` (master)|[`82d26f18a7`](https://github.com/Systems-Modeling/SysML-v2-Pilot-Implementation/commit/82d26f18a72569263f1971e1156c0f5f100e0b05)|2026-11-16|sysml.library of the tested commit (0.64.0-SNAPSHOT)|EMF model (org.omg.sysml.lang.sysml) via SysMLInteractive, build 0.64.0-SNAPSHOT|openjdk version "21.0.13.1" 2026-11-17|2026-12-03 02:44:46|
+|sysml-toolkit-rs|sysml-toolkit|`v0.13.0` (HEAD)|[`c8d256bdf6`](https://github.com/Open-MBEE/sysml-toolkit/commit/c8d256bdf6638d3f867e61850df332da43a0f9e9)|2026-11-19|SysML-v2-Release 2026-05 (de1070ae8), submodule spec-refs/SysML-v2-Release|Rust crate sysmlv2-parser, ResolvedModel compatibility reader (element_properties, derived), closure policy with implied heritage|rustc 1.99.1 (58cf8f9c3 2026-10-13)|2026-12-03 02:44:56|
+|opensysml-go-props|OpenSysML|`nightly-20261130-eb22d9bbdc-1010-g9af2a84d18` (develop)|[`9af2a84d18`](https://github.com/Open-MBEE/OpenSysML/commit/9af2a84d18c7f00173c001c8c3c13d44231b9852)|2026-12-02|embedded; SysML-v2-Release 2026-09.1 (9546486f4), per scripts/pilot-pin.sh|Go API (client/opensysml) in process, element properties API (GetElementProperties)|go version go1.27.3 linux/amd64|2026-12-03 02:45:27|
 
 Local changes at run time (tracked files only):
 
@@ -223,8 +223,8 @@ Properties, of those carried by some element of the corpus: answered with values
 |`Step::parameter`|fills less|65% vs 94% (2621/4008 vs 5037/5377)||
 |`Type::feature`|fills less|74% vs 100% (11149/15134 vs 21329/21408)|Type::feature is not derived for this element: depends-on-unsupported Type::inheritedFeature|
 |`Type::featureMembership`|fills less|74% vs 100% (11149/15134 vs 21329/21408)|Type::featureMembership is not derived for this element: unresolved-reference Type::featureMembership has unresolved specialization references|
-|`Type::inheritedFeature`|fills less|73% vs 100% (11076/15134 vs 21408/21408)|Type::inheritedFeature is not derived for this element: unresolved-reference Type::inheritedFeature has unresolved specialization references|
-|`Type::inheritedMembership`|fills less|73% vs 100% (11076/15134 vs 21408/21408)|Type::inheritedMembership is not derived for this element: unresolved-reference Type::inheritedMembership has unresolved specialization references|
+|`Type::inheritedFeature`|fills less|73% vs 100% (11078/15134 vs 21408/21408)|Type::inheritedFeature is not derived for this element: unresolved-reference Type::inheritedFeature has unresolved specialization references|
+|`Type::inheritedMembership`|fills less|73% vs 100% (11078/15134 vs 21408/21408)|Type::inheritedMembership is not derived for this element: unresolved-reference Type::inheritedMembership has unresolved specialization references|
 |`Type::ownedSpecialization`|fills less|24% vs 100% (3595/15142 vs 21329/21408)||
 |`ActionDefinition::action`|fills more|100% vs 0% (124/124 vs 0/164)||
 |`Annotation::owningAnnotatedElement`|fills more|100% vs 14% (16/16 vs 3/22)||
@@ -367,7 +367,7 @@ Elements per metaclass where the MDKs differ by more than 10% (largest differenc
 |`Documentation::documentedElement`|3/3|3/3|3/3|
 |`Element::documentation`|3/4222|3/3926|3/4152|
 |`Element::isLibraryElement`|4222/4222|3926/3926|4152/4152|
-|`Element::name`|1174/4222|943/3926|1157/4152|
+|`Element::name`|1174/4222|943/3926|1160/4152|
 |`Element::ownedAnnotation`|0/4222|0/3926|7/4152|
 |`Element::ownedElement`|1259/4222|910/3926|901/4152|
 |`Element::owner`|1756/4222|1612/3926|4126/4152|
@@ -449,7 +449,7 @@ Elements per metaclass where the MDKs differ by more than 10% (largest differenc
 |`OccurrenceUsage::occurrenceDefinition`|377/377|234/375|369/377|
 |`OwningMembership::ownedMemberElement`|1718/1718|1574/1574|1681/1681|
 |`OwningMembership::ownedMemberElementId`|1718/1718|1574/1574|1681/1681|
-|`OwningMembership::ownedMemberName`|1174/1718|943/1574|1157/1681|
+|`OwningMembership::ownedMemberName`|1174/1718|943/1574|1160/1681|
 |`OwningMembership::ownedMemberShortName`|30/1718|30/1574|30/1681|
 |`Package::filterCondition`|0/39|0/39|0/39|
 |`ParameterMembership::ownedMemberParameter`|316/316|188/188|305/305|
@@ -513,7 +513,7 @@ Elements per metaclass where the MDKs differ by more than 10% (largest differenc
 |`Type::intersectingType`|0/1705|0/1561|0/1668|
 |`Type::isConjugated`|1705/1705|1561/1561|1668/1668|
 |`Type::multiplicity`|271/1705|281/1561|247/1668|
-|`Type::output`|273/1705|267/1561|272/1668|
+|`Type::output`|273/1705|267/1561|282/1668|
 |`Type::ownedConjugator`|14/1705|14/1561|14/1668|
 |`Type::ownedDifferencing`|0/1705|0/1561|0/1668|
 |`Type::ownedDisjoining`|0/1705|0/1561|0/1668|
@@ -662,7 +662,7 @@ Not carried by any element of this corpus: `ActorMembership::ownedActorParameter
 |`Documentation::documentedElement`|121/121|120/120|100/100|
 |`Element::documentation`|120/52706|119/45728|99/37754|
 |`Element::isLibraryElement`|52706/52706|45728/45728|37754/37754|
-|`Element::name`|13179/52706|7990/45728|9573/37754|
+|`Element::name`|13179/52706|7990/45728|9614/37754|
 |`Element::ownedAnnotation`|3/52706|0/45728|13/37754|
 |`Element::ownedElement`|15884/52706|12294/45728|9088/37754|
 |`Element::owner`|22022/52706|18578/45728|37563/37754|
@@ -750,7 +750,7 @@ Not carried by any element of this corpus: `ActorMembership::ownedActorParameter
 |`OccurrenceUsage::occurrenceDefinition`|3148/3148|1734/3098|2136/2163 (38 unanswered)|
 |`OwningMembership::ownedMemberElement`|21481/21481|18071/18071|15208/15208|
 |`OwningMembership::ownedMemberElementId`|21481/21481|18071/18071|15208/15208|
-|`OwningMembership::ownedMemberName`|13179/21481|7990/18071|9573/15208|
+|`OwningMembership::ownedMemberName`|13179/21481|7990/18071|9614/15208|
 |`OwningMembership::ownedMemberShortName`|63/21481|61/18071|45/15134 (74 unanswered)|
 |`Package::filterCondition`|10/378|10/378|6/261|
 |`ParameterMembership::ownedMemberParameter`|6068/6068|3054/3054|4478/4478|
@@ -818,13 +818,13 @@ Not carried by any element of this corpus: `ActorMembership::ownedActorParameter
 |`Type::endFeature`|785/21425|694/17983|574/15134 (8 unanswered)|
 |`Type::feature`|21346/21425|11370/17983|11149/15134 (8 unanswered)|
 |`Type::featureMembership`|21346/21425|11370/17983|11149/15134 (8 unanswered)|
-|`Type::inheritedFeature`|21425/21425|8220/17983|11076/15134 (8 unanswered)|
-|`Type::inheritedMembership`|21425/21425|8220/17983|11076/15134 (8 unanswered)|
-|`Type::input`|3241/21425|2760/17983|2315/15134 (8 unanswered)|
+|`Type::inheritedFeature`|21425/21425|8220/17983|11078/15134 (8 unanswered)|
+|`Type::inheritedMembership`|21425/21425|8220/17983|11078/15134 (8 unanswered)|
+|`Type::input`|3241/21425|2760/17983|2317/15134 (8 unanswered)|
 |`Type::intersectingType`|0/21425|0/17983|0/15142|
 |`Type::isConjugated`|21425/21425|17983/17983|15142/15142|
 |`Type::multiplicity`|2615/21425|2605/17983|1369/15142|
-|`Type::output`|5476/21425|5083/17983|4012/15134 (8 unanswered)|
+|`Type::output`|5476/21425|5083/17983|4078/15134 (8 unanswered)|
 |`Type::ownedConjugator`|79/21425|79/17983|39/15142|
 |`Type::ownedDifferencing`|0/21425|0/17983|0/15142|
 |`Type::ownedDisjoining`|0/21425|0/17983|0/15142|
@@ -836,7 +836,7 @@ Not carried by any element of this corpus: `ActorMembership::ownedActorParameter
 |`Type::ownedUnioning`|0/21425|0/17983|0/15142|
 |`Type::unioningType`|0/21425|0/17983|0/15142|
 |`Usage::definition`|6993/6993|3845/6977|4978/5154 (46 unanswered)|
-|`Usage::directedUsage`|1221/6993|1103/6977|860/5192 (8 unanswered)|
+|`Usage::directedUsage`|1221/6993|1103/6977|862/5192 (8 unanswered)|
 |`Usage::isReference`|6993/6993|6776/6977|5200/5200|
 |`Usage::mayTimeVary`|6993/6993|unanswered|5200/5200|
 |`Usage::nestedAction`|305/6993|305/6977|226/5200|
@@ -868,7 +868,7 @@ Not carried by any element of this corpus: `ActorMembership::ownedActorParameter
 |`Usage::nestedViewpoint`|0/6993|0/6977|0/5200|
 |`Usage::owningDefinition`|1526/6993|1526/6977|1192/5200|
 |`Usage::owningUsage`|4474/6993|4408/6977|3204/5200|
-|`Usage::usage`|5891/6993|5140/6977|3818/5192 (8 unanswered)|
+|`Usage::usage`|5891/6993|5140/6977|3823/5192 (8 unanswered)|
 |`Usage::variant`|13/6993|13/6977|9/5200|
 |`Usage::variantMembership`|13/6993|13/6977|9/5200|
 |`UseCaseDefinition::includedUseCase`|2/9|2/9|1/6|
