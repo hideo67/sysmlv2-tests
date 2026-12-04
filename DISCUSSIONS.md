@@ -3291,6 +3291,31 @@ the 3 left are C20-139..141 (`while` without `until`). No other case moved.
 dotnet-props still fails the 15 until #2864 adds the .NET binding. Census
 unchanged. Released as v1.6.1 (adapter change, no case change).
 
+## Step 67: OpenSysML at 166b4f905a (#2877 wasm transition members); ts-wasm +4
+OpenSysML develop moved from `533687675d` to `166b4f905a` (278 commits, 20
+merged PRs). The ones that matter here: #2877 (`sysml-wasm` and `sysml-core`
+list a transition's and a guarded succession's owned members under the gRPC
+ids; it fixes our #2859), #2865 (a specialization cycle is a warning, no longer
+a rejection), #2820 (a flow payload declaration accepts a subsetting or
+redefinition), #2870 (a user-keyword usage that begins with a short name),
+#2863 (a named import below a wildcard import), #2887 (the type of an index or
+select result), #2803 (api-json read back from the element form) and #2874.
+The rest are tooling, CI, docs and editor fixes. sysml-toolkit v0.13.0 and the
+Pilot `82d26f18a7` are unchanged; every suite built with no change.
+
+Suites. opensysml-ts-wasm passes B13-016, 019, 037 and 040 (55 -> 51), so it
+now matches the gRPC Symbol suites. Its B20-067 and 068 still fail, but now as
+theirs do: the message ends reference `tank` and `engine` where the Pilot has
+none (before, wasm listed no end references). No other case moved in any of the
+13 suites. The props suites still fail C20-139..141 (`while` without `until`),
+and dotnet-props still fails the 15 B13 first-end cases. #2864 is still open
+(conflicting), and it is what adds the .NET binding of `include_implied`.
+
+Census. opensysml-go-props now reads PartTest.sysml, which it rejected before
+for a specialization cycle (#2865): pilot-examples 37754 -> 37918 elements. The
+fill counts grow with it (e.g. `Type::feature` 11149/15134 -> 11212/15198);
+no property changes its category.
+
 ## Plan status
 All matrices of the Step 3 plan are written: 21 matrices, 1558 cases (A01,
 A02, A03, A10, A20, A30, A40, A50, A60, B10, B11, B12, B20, C01, C10, C20,
@@ -3364,3 +3389,5 @@ Step 62 added the OpenSysML .NET client as suites opensysml-dotnet and opensysml
 Step 63 took OpenSysML at 1b4266551e (alias and import resolution); no case moved.
 Step 64 took OpenSysML at 9af2a84d18 (#2850): Symbol suites +34 (ts-wasm +30); props unchanged.
 Step 65 took OpenSysML at 533687675d (.NET NuGet packaging, case diagrams); no case moved.
+Step 66 opted the Go and Python props adapters in to implied relationships for end references: +15 each; v1.6.1.
+Step 67 took OpenSysML at 166b4f905a (#2877): ts-wasm +4; census reads PartTest.sysml (#2865).
