@@ -3333,6 +3333,30 @@ conflicting, so dotnet-props still fails the 15 B13 first-end cases.
 
 Census. Unchanged: the same element counts and the same fill counts.
 
+## Step 69: OpenSysML at 6844cce409 (#2872 export implied member names); no case moved
+OpenSysML develop moved from `db1565ebf4` to `6844cce409` (18 commits, one
+merged PR). #2872 is about export: the interchange form now gives names to
+implied redefining features, names the head arguments of sends and triggers,
+and reads an import's filter brackets back. Some of it also reaches the
+semantic model that the suites read. The parser keeps one filter condition
+per bracket. A send head with no message and no `via` or `to` has no payload
+parameter. An invocation's function comes before its library base, so its
+parameter is the first one redefined. A sequence nests as binary operators.
+sysml-toolkit v0.13.0 and the Pilot `82d26f18a7` are unchanged; every suite
+built with no change.
+
+Suites. No case moved in any of the 13 suites; the failure sets are the ones
+of Step 68. #2864 is still open, so dotnet-props still fails the 15 B13
+first-end cases.
+
+Census. No property changes its category. opensysml-go-props builds more
+elements: matrix-models 4152 -> 4164, pilot-examples 37918 -> 38224. The
+growth is from the sequence nesting: in pilot-examples, OperatorExpression
+603 -> 654, ReturnParameterMembership 2306 -> 2358, FeatureValue 2570 -> 2621
+and Feature 4456 -> 4559. Every one of these counts moves toward the Pilot's.
+The fill counts grow with them (e.g. `InvocationExpression::operand`
+1042/1051 -> 1093/1102, `Type::feature` 11212/15198 -> 11262/15351).
+
 ## Plan status
 All matrices of the Step 3 plan are written: 21 matrices, 1558 cases (A01,
 A02, A03, A10, A20, A30, A40, A50, A60, B10, B11, B12, B20, C01, C10, C20,
@@ -3409,3 +3433,4 @@ Step 65 took OpenSysML at 533687675d (.NET NuGet packaging, case diagrams); no c
 Step 66 opted the Go and Python props adapters in to implied relationships for end references: +15 each; v1.6.1.
 Step 67 took OpenSysML at 166b4f905a (#2877): ts-wasm +4; census reads PartTest.sysml (#2865).
 Step 68 took OpenSysML at db1565ebf4 (#2869, #2873, #2914); no case moved.
+Step 69 took OpenSysML at 6844cce409 (#2872); no case moved; census elements grow (sequence nesting).
