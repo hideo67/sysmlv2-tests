@@ -1,22 +1,24 @@
 # SysML v2 MDK test results
 
+Test suite commit: `f73a59dec167`
+
 ## Versions tested
 
 |suite|MDK|version (git describe)|commit|commit date|standard library|API exercised|toolchain|run at (UTC)|
 |--|--|--|--|--|--|--|--|--|
-|opensysml-dotnet-props|OpenSysML|`nightly-20261205-533221fb5b-146-g73048ef662` (develop)|[`73048ef662`](https://github.com/Open-MBEE/OpenSysML/commit/73048ef6621600940adde8586d683c359a0ff8b3)|2026-12-06|embedded; SysML-v2-Release 2026-09.1 (9546486f4), per scripts/pilot-pin.sh|.NET client (client/dotnet, a ProjectReference to this commit), element properties API (GetElementProperties), over sysml-grpc built from this commit|.NET SDK 10.0.402|2026-12-06 11:30:39|
-|opensysml-dotnet|OpenSysML|`nightly-20261205-533221fb5b-146-g73048ef662` (develop)|[`73048ef662`](https://github.com/Open-MBEE/OpenSysML/commit/73048ef6621600940adde8586d683c359a0ff8b3)|2026-12-06|embedded; SysML-v2-Release 2026-09.1 (9546486f4), per scripts/pilot-pin.sh|.NET client (client/dotnet, a ProjectReference to this commit), Symbol API, over sysml-grpc built from this commit|.NET SDK 10.0.402|2026-12-06 11:30:09|
-|opensysml-go-props|OpenSysML|`nightly-20261205-533221fb5b-146-g73048ef662` (develop)|[`73048ef662`](https://github.com/Open-MBEE/OpenSysML/commit/73048ef6621600940adde8586d683c359a0ff8b3)|2026-12-06|embedded; SysML-v2-Release 2026-09.1 (9546486f4), per scripts/pilot-pin.sh|Go API (client/opensysml) in process, element properties API (GetElementProperties)|go version go1.27.3 linux/amd64|2026-12-06 11:28:55|
-|opensysml-go|OpenSysML|`nightly-20261205-533221fb5b-146-g73048ef662` (develop)|[`73048ef662`](https://github.com/Open-MBEE/OpenSysML/commit/73048ef6621600940adde8586d683c359a0ff8b3)|2026-12-06|embedded; SysML-v2-Release 2026-09.1 (9546486f4), per scripts/pilot-pin.sh|Go API (client/opensysml) in process, Symbol API|go version go1.27.3 linux/amd64|2026-12-06 11:28:28|
-|opensysml-java|OpenSysML|`nightly-20261205-533221fb5b-146-g73048ef662` (develop)|[`73048ef662`](https://github.com/Open-MBEE/OpenSysML/commit/73048ef6621600940adde8586d683c359a0ff8b3)|2026-12-06|embedded; SysML-v2-Release 2026-09.1 (9546486f4), per scripts/pilot-pin.sh|Java client (client/java, installed from this commit), Symbol API, over sysml-grpc built from this commit|openjdk version "21.0.13.1" 2026-11-17|2026-12-06 11:29:59|
-|opensysml-py-props|OpenSysML|`nightly-20261205-533221fb5b-146-g73048ef662` (develop)|[`73048ef662`](https://github.com/Open-MBEE/OpenSysML/commit/73048ef6621600940adde8586d683c359a0ff8b3)|2026-12-06|embedded; SysML-v2-Release 2026-09.1 (9546486f4), per scripts/pilot-pin.sh|Python client (client/python), element properties API (GetElementProperties), over sysml-grpc built from this commit|Python 3.14.4|2026-12-06 11:28:24|
-|opensysml-py|OpenSysML|`nightly-20261205-533221fb5b-146-g73048ef662` (develop)|[`73048ef662`](https://github.com/Open-MBEE/OpenSysML/commit/73048ef6621600940adde8586d683c359a0ff8b3)|2026-12-06|embedded; SysML-v2-Release 2026-09.1 (9546486f4), per scripts/pilot-pin.sh|Python client (client/python), Symbol API, over sysml-grpc built from this commit|Python 3.14.4|2026-12-06 11:27:54|
-|opensysml-rs|OpenSysML|`nightly-20261205-533221fb5b-146-g73048ef662` (develop)|[`73048ef662`](https://github.com/Open-MBEE/OpenSysML/commit/73048ef6621600940adde8586d683c359a0ff8b3)|2026-12-06|embedded; SysML-v2-Release 2026-09.1 (9546486f4), per scripts/pilot-pin.sh|Rust client (client/rust), Symbol API, over sysml-grpc built from this commit|rustc 1.99.1 (58cf8f9c3 2026-10-13)|2026-12-06 11:29:14|
-|opensysml-ts-wasm|OpenSysML|`nightly-20261205-533221fb5b-146-g73048ef662` (develop)|[`73048ef662`](https://github.com/Open-MBEE/OpenSysML/commit/73048ef6621600940adde8586d683c359a0ff8b3)|2026-12-06|embedded; SysML-v2-Release 2026-09.1 (9546486f4), per scripts/pilot-pin.sh|TypeScript client (client/node), Symbol API, over the sysml-wasm WebAssembly module built from this commit (connectWasm)|Node.js v24.22.2|2026-12-06 11:29:46|
-|opensysml-ts|OpenSysML|`nightly-20261205-533221fb5b-146-g73048ef662` (develop)|[`73048ef662`](https://github.com/Open-MBEE/OpenSysML/commit/73048ef6621600940adde8586d683c359a0ff8b3)|2026-12-06|embedded; SysML-v2-Release 2026-09.1 (9546486f4), per scripts/pilot-pin.sh|TypeScript client (client/node), Symbol API, over sysml-grpc built from this commit|Node.js v24.22.2|2026-12-06 11:29:27|
-|pilot-java|SysML v2 Pilot Implementation|`2026-09.1-16-g82d26f18a` (master)|[`82d26f18a7`](https://github.com/Systems-Modeling/SysML-v2-Pilot-Implementation/commit/82d26f18a72569263f1971e1156c0f5f100e0b05)|2026-11-16|sysml.library of the tested commit (0.64.0-SNAPSHOT)|EMF model (org.omg.sysml.lang.sysml) via SysMLInteractive, build 0.64.0-SNAPSHOT|openjdk version "21.0.13.1" 2026-11-17|2026-12-06 02:15:58|
-|sysml-toolkit-rs-checked|sysml-toolkit|`v0.13.0` (HEAD)|[`c8d256bdf6`](https://github.com/Open-MBEE/sysml-toolkit/commit/c8d256bdf6638d3f867e61850df332da43a0f9e9)|2026-11-19|SysML-v2-Release 2026-05 (de1070ae8), submodule spec-refs/SysML-v2-Release|Rust crate sysmlv2-parser, ResolvedModel checked reader (property), closure policy with implied heritage|rustc 1.99.1 (58cf8f9c3 2026-10-13)|2026-12-06 02:15:45|
-|sysml-toolkit-rs|sysml-toolkit|`v0.13.0` (HEAD)|[`c8d256bdf6`](https://github.com/Open-MBEE/sysml-toolkit/commit/c8d256bdf6638d3f867e61850df332da43a0f9e9)|2026-11-19|SysML-v2-Release 2026-05 (de1070ae8), submodule spec-refs/SysML-v2-Release|Rust crate sysmlv2-parser, ResolvedModel compatibility reader (element_properties, derived), closure policy with implied heritage|rustc 1.99.1 (58cf8f9c3 2026-10-13)|2026-12-06 02:15:42|
+|opensysml-dotnet-props|OpenSysML|`nightly-20261205-533221fb5b-146-g73048ef662` (develop)|[`73048ef662`](https://github.com/Open-MBEE/OpenSysML/commit/73048ef6621600940adde8586d683c359a0ff8b3)|2026-12-06|embedded; SysML-v2-Release 2026-09.1 (9546486f4), per scripts/pilot-pin.sh|.NET client (client/dotnet, a ProjectReference to this commit), element properties API (GetElementProperties), over sysml-grpc built from this commit|.NET SDK 10.0.402|2026-12-06 12:11:22|
+|opensysml-dotnet|OpenSysML|`nightly-20261205-533221fb5b-146-g73048ef662` (develop)|[`73048ef662`](https://github.com/Open-MBEE/OpenSysML/commit/73048ef6621600940adde8586d683c359a0ff8b3)|2026-12-06|embedded; SysML-v2-Release 2026-09.1 (9546486f4), per scripts/pilot-pin.sh|.NET client (client/dotnet, a ProjectReference to this commit), Symbol API, over sysml-grpc built from this commit|.NET SDK 10.0.402|2026-12-06 12:10:52|
+|opensysml-go-props|OpenSysML|`nightly-20261205-533221fb5b-146-g73048ef662` (develop)|[`73048ef662`](https://github.com/Open-MBEE/OpenSysML/commit/73048ef6621600940adde8586d683c359a0ff8b3)|2026-12-06|embedded; SysML-v2-Release 2026-09.1 (9546486f4), per scripts/pilot-pin.sh|Go API (client/opensysml) in process, element properties API (GetElementProperties)|go version go1.27.3 linux/amd64|2026-12-06 12:09:34|
+|opensysml-go|OpenSysML|`nightly-20261205-533221fb5b-146-g73048ef662` (develop)|[`73048ef662`](https://github.com/Open-MBEE/OpenSysML/commit/73048ef6621600940adde8586d683c359a0ff8b3)|2026-12-06|embedded; SysML-v2-Release 2026-09.1 (9546486f4), per scripts/pilot-pin.sh|Go API (client/opensysml) in process, Symbol API|go version go1.27.3 linux/amd64|2026-12-06 12:09:08|
+|opensysml-java|OpenSysML|`nightly-20261205-533221fb5b-146-g73048ef662` (develop)|[`73048ef662`](https://github.com/Open-MBEE/OpenSysML/commit/73048ef6621600940adde8586d683c359a0ff8b3)|2026-12-06|embedded; SysML-v2-Release 2026-09.1 (9546486f4), per scripts/pilot-pin.sh|Java client (client/java, installed from this commit), Symbol API, over sysml-grpc built from this commit|openjdk version "21.0.13.1" 2026-11-17|2026-12-06 12:10:40|
+|opensysml-py-props|OpenSysML|`nightly-20261205-533221fb5b-146-g73048ef662` (develop)|[`73048ef662`](https://github.com/Open-MBEE/OpenSysML/commit/73048ef6621600940adde8586d683c359a0ff8b3)|2026-12-06|embedded; SysML-v2-Release 2026-09.1 (9546486f4), per scripts/pilot-pin.sh|Python client (client/python), element properties API (GetElementProperties), over sysml-grpc built from this commit|Python 3.14.4|2026-12-06 12:09:04|
+|opensysml-py|OpenSysML|`nightly-20261205-533221fb5b-146-g73048ef662` (develop)|[`73048ef662`](https://github.com/Open-MBEE/OpenSysML/commit/73048ef6621600940adde8586d683c359a0ff8b3)|2026-12-06|embedded; SysML-v2-Release 2026-09.1 (9546486f4), per scripts/pilot-pin.sh|Python client (client/python), Symbol API, over sysml-grpc built from this commit|Python 3.14.4|2026-12-06 12:08:35|
+|opensysml-rs|OpenSysML|`nightly-20261205-533221fb5b-146-g73048ef662` (develop)|[`73048ef662`](https://github.com/Open-MBEE/OpenSysML/commit/73048ef6621600940adde8586d683c359a0ff8b3)|2026-12-06|embedded; SysML-v2-Release 2026-09.1 (9546486f4), per scripts/pilot-pin.sh|Rust client (client/rust), Symbol API, over sysml-grpc built from this commit|rustc 1.99.1 (58cf8f9c3 2026-10-13)|2026-12-06 12:09:54|
+|opensysml-ts-wasm|OpenSysML|`nightly-20261205-533221fb5b-146-g73048ef662` (develop)|[`73048ef662`](https://github.com/Open-MBEE/OpenSysML/commit/73048ef6621600940adde8586d683c359a0ff8b3)|2026-12-06|embedded; SysML-v2-Release 2026-09.1 (9546486f4), per scripts/pilot-pin.sh|TypeScript client (client/node), Symbol API, over the sysml-wasm WebAssembly module built from this commit (connectWasm)|Node.js v24.22.2|2026-12-06 12:10:27|
+|opensysml-ts|OpenSysML|`nightly-20261205-533221fb5b-146-g73048ef662` (develop)|[`73048ef662`](https://github.com/Open-MBEE/OpenSysML/commit/73048ef6621600940adde8586d683c359a0ff8b3)|2026-12-06|embedded; SysML-v2-Release 2026-09.1 (9546486f4), per scripts/pilot-pin.sh|TypeScript client (client/node), Symbol API, over sysml-grpc built from this commit|Node.js v24.22.2|2026-12-06 12:10:07|
+|pilot-java|SysML v2 Pilot Implementation|`2026-09.1-16-g82d26f18a` (master)|[`82d26f18a7`](https://github.com/Systems-Modeling/SysML-v2-Pilot-Implementation/commit/82d26f18a72569263f1971e1156c0f5f100e0b05)|2026-11-16|sysml.library of the tested commit (0.64.0-SNAPSHOT)|EMF model (org.omg.sysml.lang.sysml) via SysMLInteractive, build 0.64.0-SNAPSHOT|openjdk version "21.0.13.1" 2026-11-17|2026-12-06 12:11:38|
+|sysml-toolkit-rs-checked|sysml-toolkit|`v0.13.0` (HEAD)|[`c8d256bdf6`](https://github.com/Open-MBEE/sysml-toolkit/commit/c8d256bdf6638d3f867e61850df332da43a0f9e9)|2026-11-19|SysML-v2-Release 2026-05 (de1070ae8), submodule spec-refs/SysML-v2-Release|Rust crate sysmlv2-parser, ResolvedModel checked reader (property), closure policy with implied heritage|rustc 1.99.1 (58cf8f9c3 2026-10-13)|2026-12-06 12:11:24|
+|sysml-toolkit-rs|sysml-toolkit|`v0.13.0` (HEAD)|[`c8d256bdf6`](https://github.com/Open-MBEE/sysml-toolkit/commit/c8d256bdf6638d3f867e61850df332da43a0f9e9)|2026-11-19|SysML-v2-Release 2026-05 (de1070ae8), submodule spec-refs/SysML-v2-Release|Rust crate sysmlv2-parser, ResolvedModel compatibility reader (element_properties, derived), closure policy with implied heritage|rustc 1.99.1 (58cf8f9c3 2026-10-13)|2026-12-06 12:11:24|
 
 Local changes at run time (tracked files only):
 
@@ -39,7 +41,7 @@ Local changes at run time (tracked files only):
 |B11|90|90 / 0 / 0 / 0|36 / 0 / 54 / 0|90 / 0 / 0 / 0|36 / 0 / 54 / 0|36 / 0 / 54 / 0|90 / 0 / 0 / 0|36 / 0 / 54 / 0|36 / 0 / 54 / 0|36 / 0 / 54 / 0|36 / 0 / 54 / 0|90 / 0 / 0 / 0|90 / 0 / 0 / 0|90 / 0 / 0 / 0|
 |B12|108|108 / 0 / 0 / 0|54 / 0 / 54 / 0|108 / 0 / 0 / 0|54 / 0 / 54 / 0|54 / 0 / 54 / 0|108 / 0 / 0 / 0|54 / 0 / 54 / 0|54 / 0 / 54 / 0|54 / 0 / 54 / 0|54 / 0 / 54 / 0|108 / 0 / 0 / 0|108 / 0 / 0 / 0|108 / 0 / 0 / 0|
 |B13|165|165 / 0 / 0 / 0|28 / 38 / 99 / 0|165 / 0 / 0 / 0|28 / 38 / 99 / 0|28 / 38 / 99 / 0|165 / 0 / 0 / 0|28 / 38 / 99 / 0|28 / 38 / 99 / 0|28 / 38 / 99 / 0|28 / 38 / 99 / 0|165 / 0 / 0 / 0|147 / 18 / 0 / 0|147 / 18 / 0 / 0|
-|B20|90|87 / 0 / 3 / 0|27 / 3 / 60 / 0|87 / 0 / 3 / 0|27 / 3 / 60 / 0|27 / 3 / 60 / 0|87 / 0 / 3 / 0|27 / 3 / 60 / 0|27 / 3 / 60 / 0|27 / 3 / 60 / 0|27 / 3 / 60 / 0|90 / 0 / 0 / 0|60 / 0 / 0 / 30|84 / 6 / 0 / 0|
+|B20|105|99 / 3 / 3 / 0|27 / 18 / 60 / 0|99 / 3 / 3 / 0|27 / 18 / 60 / 0|27 / 18 / 60 / 0|99 / 3 / 3 / 0|27 / 18 / 60 / 0|27 / 18 / 60 / 0|27 / 18 / 60 / 0|27 / 18 / 60 / 0|105 / 0 / 0 / 0|72 / 3 / 0 / 30|96 / 9 / 0 / 0|
 |C01|114|114 / 0 / 0 / 0|76 / 0 / 38 / 0|114 / 0 / 0 / 0|76 / 0 / 38 / 0|76 / 0 / 38 / 0|114 / 0 / 0 / 0|76 / 0 / 38 / 0|76 / 0 / 38 / 0|76 / 0 / 38 / 0|76 / 0 / 38 / 0|114 / 0 / 0 / 0|80 / 0 / 0 / 34|114 / 0 / 0 / 0|
 |C10|116|96 / 0 / 20 / 0|36 / 0 / 80 / 0|96 / 0 / 20 / 0|36 / 0 / 80 / 0|36 / 0 / 80 / 0|96 / 0 / 20 / 0|36 / 0 / 80 / 0|36 / 0 / 80 / 0|36 / 0 / 80 / 0|36 / 0 / 80 / 0|96 / 0 / 20 / 0|96 / 0 / 20 / 0|96 / 0 / 20 / 0|
 |C20|168|162 / 3 / 3 / 0|24 / 0 / 144 / 0|162 / 3 / 3 / 0|24 / 0 / 144 / 0|24 / 0 / 144 / 0|162 / 3 / 3 / 0|24 / 0 / 144 / 0|24 / 0 / 144 / 0|24 / 0 / 144 / 0|24 / 0 / 144 / 0|168 / 0 / 0 / 0|165 / 0 / 0 / 3|165 / 3 / 0 / 0|
@@ -50,7 +52,7 @@ Local changes at run time (tracked files only):
 |D20|48|48 / 0 / 0 / 0|0 / 0 / 48 / 0|48 / 0 / 0 / 0|0 / 0 / 48 / 0|0 / 0 / 48 / 0|48 / 0 / 0 / 0|0 / 0 / 48 / 0|0 / 0 / 48 / 0|0 / 0 / 48 / 0|0 / 0 / 48 / 0|48 / 0 / 0 / 0|48 / 0 / 0 / 0|48 / 0 / 0 / 0|
 |E10|48|48 / 0 / 0 / 0|48 / 0 / 0 / 0|48 / 0 / 0 / 0|48 / 0 / 0 / 0|48 / 0 / 0 / 0|48 / 0 / 0 / 0|48 / 0 / 0 / 0|48 / 0 / 0 / 0|48 / 0 / 0 / 0|48 / 0 / 0 / 0|48 / 0 / 0 / 0|48 / 0 / 0 / 0|48 / 0 / 0 / 0|
 |F10|30|30 / 0 / 0 / 0|30 / 0 / 0 / 0|30 / 0 / 0 / 0|30 / 0 / 0 / 0|30 / 0 / 0 / 0|30 / 0 / 0 / 0|30 / 0 / 0 / 0|24 / 0 / 6 / 0|24 / 0 / 6 / 0|30 / 0 / 0 / 0|0 / 0 / 30 / 0|0 / 0 / 30 / 0|0 / 0 / 30 / 0|
-|**all**|2128|2089 / 3 / 36 / 0|931 / 51 / 1146 / 0|2089 / 3 / 36 / 0|941 / 41 / 1146 / 0|931 / 51 / 1146 / 0|2089 / 3 / 36 / 0|941 / 41 / 1146 / 0|925 / 51 / 1152 / 0|925 / 51 / 1152 / 0|931 / 51 / 1146 / 0|2078 / 0 / 50 / 0|1898 / 18 / 50 / 162|1983 / 95 / 50 / 0|
+|**all**|2143|2101 / 6 / 36 / 0|931 / 66 / 1146 / 0|2101 / 6 / 36 / 0|941 / 56 / 1146 / 0|931 / 66 / 1146 / 0|2101 / 6 / 36 / 0|941 / 56 / 1146 / 0|925 / 66 / 1152 / 0|925 / 66 / 1152 / 0|931 / 66 / 1146 / 0|2093 / 0 / 50 / 0|1910 / 21 / 50 / 162|1995 / 98 / 50 / 0|
 
 ## Results
 
@@ -1213,6 +1215,21 @@ Local changes at run time (tracked files only):
 |B20-088|UNSUP|UNSUP|UNSUP|UNSUP|UNSUP|UNSUP|UNSUP|UNSUP|UNSUP|UNSUP|PASS|PASS|PASS|
 |B20-089|UNSUP|UNSUP|UNSUP|UNSUP|UNSUP|UNSUP|UNSUP|UNSUP|UNSUP|UNSUP|PASS|PASS|PASS|
 |B20-090|UNSUP|UNSUP|UNSUP|UNSUP|UNSUP|UNSUP|UNSUP|UNSUP|UNSUP|UNSUP|PASS|PASS|PASS|
+|B20-091|PASS|FAIL|PASS|FAIL|FAIL|PASS|FAIL|FAIL|FAIL|FAIL|PASS|PASS|PASS|
+|B20-092|PASS|FAIL|PASS|FAIL|FAIL|PASS|FAIL|FAIL|FAIL|FAIL|PASS|PASS|PASS|
+|B20-093|PASS|FAIL|PASS|FAIL|FAIL|PASS|FAIL|FAIL|FAIL|FAIL|PASS|PASS|PASS|
+|B20-094|PASS|FAIL|PASS|FAIL|FAIL|PASS|FAIL|FAIL|FAIL|FAIL|PASS|PASS|PASS|
+|B20-095|PASS|FAIL|PASS|FAIL|FAIL|PASS|FAIL|FAIL|FAIL|FAIL|PASS|PASS|PASS|
+|B20-096|PASS|FAIL|PASS|FAIL|FAIL|PASS|FAIL|FAIL|FAIL|FAIL|PASS|PASS|PASS|
+|B20-097|PASS|FAIL|PASS|FAIL|FAIL|PASS|FAIL|FAIL|FAIL|FAIL|PASS|PASS|PASS|
+|B20-098|PASS|FAIL|PASS|FAIL|FAIL|PASS|FAIL|FAIL|FAIL|FAIL|PASS|PASS|PASS|
+|B20-099|PASS|FAIL|PASS|FAIL|FAIL|PASS|FAIL|FAIL|FAIL|FAIL|PASS|PASS|PASS|
+|B20-100|PASS|FAIL|PASS|FAIL|FAIL|PASS|FAIL|FAIL|FAIL|FAIL|PASS|PASS|PASS|
+|B20-101|PASS|FAIL|PASS|FAIL|FAIL|PASS|FAIL|FAIL|FAIL|FAIL|PASS|PASS|PASS|
+|B20-102|PASS|FAIL|PASS|FAIL|FAIL|PASS|FAIL|FAIL|FAIL|FAIL|PASS|PASS|PASS|
+|B20-103|FAIL|FAIL|FAIL|FAIL|FAIL|FAIL|FAIL|FAIL|FAIL|FAIL|PASS|FAIL|FAIL|
+|B20-104|FAIL|FAIL|FAIL|FAIL|FAIL|FAIL|FAIL|FAIL|FAIL|FAIL|PASS|FAIL|FAIL|
+|B20-105|FAIL|FAIL|FAIL|FAIL|FAIL|FAIL|FAIL|FAIL|FAIL|FAIL|PASS|FAIL|FAIL|
 |C01-001|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|
 |C01-002|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|
 |C01-003|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|
@@ -5848,6 +5865,126 @@ Local changes at run time (tracked files only):
 - B20-090 [opensysml-rs] unsupported: no Symbol field for relatedFeature; available through the standard query API (relatedFeature)
 - B20-090 [opensysml-ts-wasm] unsupported: no Symbol field for relatedFeature; the standard query API is not served by this backend (sysml-wasm has no Query)
 - B20-090 [opensysml-ts] unsupported: no Symbol field for relatedFeature; available through the standard query API (relatedFeature)
+- B20-091 [opensysml-dotnet] fail: ownedFeatureNames B20::Vehicle::f1: got ["source","target"], want ["payload","source","target"]
+- B20-091 [opensysml-go] fail: ownedFeatureNames B20::Vehicle::f1: got ["source","target"], want ["payload","source","target"]
+- B20-091 [opensysml-java] fail: ownedFeatureNames B20::Vehicle::f1: got ["source","target"], want ["payload","source","target"]
+- B20-091 [opensysml-py] fail: ownedFeatureNames B20::Vehicle::f1: got ['source', 'target'], want ['payload', 'source', 'target']
+- B20-091 [opensysml-rs] fail: ownedFeatureNames B20::Vehicle::f1: got ["source","target"], want ["payload","source","target"]
+- B20-091 [opensysml-ts-wasm] fail: ownedFeatureNames B20::Vehicle::f1: got ["source","target"], want ["payload","source","target"]
+- B20-091 [opensysml-ts] fail: ownedFeatureNames B20::Vehicle::f1: got ["source","target"], want ["payload","source","target"]
+- B20-092 [opensysml-dotnet] fail: ownedFeatureNames B20::Vehicle::f1: got ["source","target"], want ["payload","source","target"]
+- B20-092 [opensysml-go] fail: ownedFeatureNames B20::Vehicle::f1: got ["source","target"], want ["payload","source","target"]
+- B20-092 [opensysml-java] fail: ownedFeatureNames B20::Vehicle::f1: got ["source","target"], want ["payload","source","target"]
+- B20-092 [opensysml-py] fail: ownedFeatureNames B20::Vehicle::f1: got ['source', 'target'], want ['payload', 'source', 'target']
+- B20-092 [opensysml-rs] fail: ownedFeatureNames B20::Vehicle::f1: got ["source","target"], want ["payload","source","target"]
+- B20-092 [opensysml-ts-wasm] fail: ownedFeatureNames B20::Vehicle::f1: got ["source","target"], want ["payload","source","target"]
+- B20-092 [opensysml-ts] fail: ownedFeatureNames B20::Vehicle::f1: got ["source","target"], want ["payload","source","target"]
+- B20-093 [opensysml-dotnet] fail: ownedFeatureNames B20::Vehicle::f1: got ["source","target"], want ["payload","source","target"]
+- B20-093 [opensysml-go] fail: ownedFeatureNames B20::Vehicle::f1: got ["source","target"], want ["payload","source","target"]
+- B20-093 [opensysml-java] fail: ownedFeatureNames B20::Vehicle::f1: got ["source","target"], want ["payload","source","target"]
+- B20-093 [opensysml-py] fail: ownedFeatureNames B20::Vehicle::f1: got ['source', 'target'], want ['payload', 'source', 'target']
+- B20-093 [opensysml-rs] fail: ownedFeatureNames B20::Vehicle::f1: got ["source","target"], want ["payload","source","target"]
+- B20-093 [opensysml-ts-wasm] fail: ownedFeatureNames B20::Vehicle::f1: got ["source","target"], want ["payload","source","target"]
+- B20-093 [opensysml-ts] fail: ownedFeatureNames B20::Vehicle::f1: got ["source","target"], want ["payload","source","target"]
+- B20-094 [opensysml-dotnet] fail: ownedFeatureNames B20::Vehicle::f2: got ["source","target"], want ["payload","source","target"]
+- B20-094 [opensysml-go] fail: ownedFeatureNames B20::Vehicle::f2: got ["source","target"], want ["payload","source","target"]
+- B20-094 [opensysml-java] fail: ownedFeatureNames B20::Vehicle::f2: got ["source","target"], want ["payload","source","target"]
+- B20-094 [opensysml-py] fail: ownedFeatureNames B20::Vehicle::f2: got ['source', 'target'], want ['payload', 'source', 'target']
+- B20-094 [opensysml-rs] fail: ownedFeatureNames B20::Vehicle::f2: got ["source","target"], want ["payload","source","target"]
+- B20-094 [opensysml-ts-wasm] fail: ownedFeatureNames B20::Vehicle::f2: got ["source","target"], want ["payload","source","target"]
+- B20-094 [opensysml-ts] fail: ownedFeatureNames B20::Vehicle::f2: got ["source","target"], want ["payload","source","target"]
+- B20-095 [opensysml-dotnet] fail: ownedFeatureNames B20::Vehicle::f2: got ["source","target"], want ["payload","source","target"]
+- B20-095 [opensysml-go] fail: ownedFeatureNames B20::Vehicle::f2: got ["source","target"], want ["payload","source","target"]
+- B20-095 [opensysml-java] fail: ownedFeatureNames B20::Vehicle::f2: got ["source","target"], want ["payload","source","target"]
+- B20-095 [opensysml-py] fail: ownedFeatureNames B20::Vehicle::f2: got ['source', 'target'], want ['payload', 'source', 'target']
+- B20-095 [opensysml-rs] fail: ownedFeatureNames B20::Vehicle::f2: got ["source","target"], want ["payload","source","target"]
+- B20-095 [opensysml-ts-wasm] fail: ownedFeatureNames B20::Vehicle::f2: got ["source","target"], want ["payload","source","target"]
+- B20-095 [opensysml-ts] fail: ownedFeatureNames B20::Vehicle::f2: got ["source","target"], want ["payload","source","target"]
+- B20-096 [opensysml-dotnet] fail: ownedFeatureNames B20::Vehicle::f2: got ["source","target"], want ["payload","source","target"]
+- B20-096 [opensysml-go] fail: ownedFeatureNames B20::Vehicle::f2: got ["source","target"], want ["payload","source","target"]
+- B20-096 [opensysml-java] fail: ownedFeatureNames B20::Vehicle::f2: got ["source","target"], want ["payload","source","target"]
+- B20-096 [opensysml-py] fail: ownedFeatureNames B20::Vehicle::f2: got ['source', 'target'], want ['payload', 'source', 'target']
+- B20-096 [opensysml-rs] fail: ownedFeatureNames B20::Vehicle::f2: got ["source","target"], want ["payload","source","target"]
+- B20-096 [opensysml-ts-wasm] fail: ownedFeatureNames B20::Vehicle::f2: got ["source","target"], want ["payload","source","target"]
+- B20-096 [opensysml-ts] fail: ownedFeatureNames B20::Vehicle::f2: got ["source","target"], want ["payload","source","target"]
+- B20-097 [opensysml-dotnet] fail: ownedFeatureNames B20::Vehicle::s1: got ["source","target"], want ["payload","source","target"]
+- B20-097 [opensysml-go] fail: ownedFeatureNames B20::Vehicle::s1: got ["source","target"], want ["payload","source","target"]
+- B20-097 [opensysml-java] fail: ownedFeatureNames B20::Vehicle::s1: got ["source","target"], want ["payload","source","target"]
+- B20-097 [opensysml-py] fail: ownedFeatureNames B20::Vehicle::s1: got ['source', 'target'], want ['payload', 'source', 'target']
+- B20-097 [opensysml-rs] fail: ownedFeatureNames B20::Vehicle::s1: got ["source","target"], want ["payload","source","target"]
+- B20-097 [opensysml-ts-wasm] fail: ownedFeatureNames B20::Vehicle::s1: got ["source","target"], want ["payload","source","target"]
+- B20-097 [opensysml-ts] fail: ownedFeatureNames B20::Vehicle::s1: got ["source","target"], want ["payload","source","target"]
+- B20-098 [opensysml-dotnet] fail: ownedFeatureNames B20::Vehicle::s1: got ["source","target"], want ["payload","source","target"]
+- B20-098 [opensysml-go] fail: ownedFeatureNames B20::Vehicle::s1: got ["source","target"], want ["payload","source","target"]
+- B20-098 [opensysml-java] fail: ownedFeatureNames B20::Vehicle::s1: got ["source","target"], want ["payload","source","target"]
+- B20-098 [opensysml-py] fail: ownedFeatureNames B20::Vehicle::s1: got ['source', 'target'], want ['payload', 'source', 'target']
+- B20-098 [opensysml-rs] fail: ownedFeatureNames B20::Vehicle::s1: got ["source","target"], want ["payload","source","target"]
+- B20-098 [opensysml-ts-wasm] fail: ownedFeatureNames B20::Vehicle::s1: got ["source","target"], want ["payload","source","target"]
+- B20-098 [opensysml-ts] fail: ownedFeatureNames B20::Vehicle::s1: got ["source","target"], want ["payload","source","target"]
+- B20-099 [opensysml-dotnet] fail: ownedFeatureNames B20::Vehicle::s1: got ["source","target"], want ["payload","source","target"]
+- B20-099 [opensysml-go] fail: ownedFeatureNames B20::Vehicle::s1: got ["source","target"], want ["payload","source","target"]
+- B20-099 [opensysml-java] fail: ownedFeatureNames B20::Vehicle::s1: got ["source","target"], want ["payload","source","target"]
+- B20-099 [opensysml-py] fail: ownedFeatureNames B20::Vehicle::s1: got ['source', 'target'], want ['payload', 'source', 'target']
+- B20-099 [opensysml-rs] fail: ownedFeatureNames B20::Vehicle::s1: got ["source","target"], want ["payload","source","target"]
+- B20-099 [opensysml-ts-wasm] fail: ownedFeatureNames B20::Vehicle::s1: got ["source","target"], want ["payload","source","target"]
+- B20-099 [opensysml-ts] fail: ownedFeatureNames B20::Vehicle::s1: got ["source","target"], want ["payload","source","target"]
+- B20-100 [opensysml-dotnet] fail: ownedFeatureNames B20::Vehicle::s2: got ["source","target"], want ["payload","source","target"]
+- B20-100 [opensysml-go] fail: ownedFeatureNames B20::Vehicle::s2: got ["source","target"], want ["payload","source","target"]
+- B20-100 [opensysml-java] fail: ownedFeatureNames B20::Vehicle::s2: got ["source","target"], want ["payload","source","target"]
+- B20-100 [opensysml-py] fail: ownedFeatureNames B20::Vehicle::s2: got ['source', 'target'], want ['payload', 'source', 'target']
+- B20-100 [opensysml-rs] fail: ownedFeatureNames B20::Vehicle::s2: got ["source","target"], want ["payload","source","target"]
+- B20-100 [opensysml-ts-wasm] fail: ownedFeatureNames B20::Vehicle::s2: got ["source","target"], want ["payload","source","target"]
+- B20-100 [opensysml-ts] fail: ownedFeatureNames B20::Vehicle::s2: got ["source","target"], want ["payload","source","target"]
+- B20-101 [opensysml-dotnet] fail: ownedFeatureNames B20::Vehicle::s2: got ["source","target"], want ["payload","source","target"]
+- B20-101 [opensysml-go] fail: ownedFeatureNames B20::Vehicle::s2: got ["source","target"], want ["payload","source","target"]
+- B20-101 [opensysml-java] fail: ownedFeatureNames B20::Vehicle::s2: got ["source","target"], want ["payload","source","target"]
+- B20-101 [opensysml-py] fail: ownedFeatureNames B20::Vehicle::s2: got ['source', 'target'], want ['payload', 'source', 'target']
+- B20-101 [opensysml-rs] fail: ownedFeatureNames B20::Vehicle::s2: got ["source","target"], want ["payload","source","target"]
+- B20-101 [opensysml-ts-wasm] fail: ownedFeatureNames B20::Vehicle::s2: got ["source","target"], want ["payload","source","target"]
+- B20-101 [opensysml-ts] fail: ownedFeatureNames B20::Vehicle::s2: got ["source","target"], want ["payload","source","target"]
+- B20-102 [opensysml-dotnet] fail: ownedFeatureNames B20::Vehicle::s2: got ["source","target"], want ["payload","source","target"]
+- B20-102 [opensysml-go] fail: ownedFeatureNames B20::Vehicle::s2: got ["source","target"], want ["payload","source","target"]
+- B20-102 [opensysml-java] fail: ownedFeatureNames B20::Vehicle::s2: got ["source","target"], want ["payload","source","target"]
+- B20-102 [opensysml-py] fail: ownedFeatureNames B20::Vehicle::s2: got ['source', 'target'], want ['payload', 'source', 'target']
+- B20-102 [opensysml-rs] fail: ownedFeatureNames B20::Vehicle::s2: got ["source","target"], want ["payload","source","target"]
+- B20-102 [opensysml-ts-wasm] fail: ownedFeatureNames B20::Vehicle::s2: got ["source","target"], want ["payload","source","target"]
+- B20-102 [opensysml-ts] fail: ownedFeatureNames B20::Vehicle::s2: got ["source","target"], want ["payload","source","target"]
+- B20-103 [opensysml-dotnet-props] fail: ownedFeatureNames B20::Vehicle::msg: got ["","","payload"], want ["payload","sourceEvent","targetEvent"]
+- B20-103 [opensysml-dotnet] fail: ownedFeatureNames B20::Vehicle::msg: got ["",""], want ["payload","sourceEvent","targetEvent"]
+- B20-103 [opensysml-go-props] fail: ownedFeatureNames B20::Vehicle::msg: got ["","","payload"], want ["payload","sourceEvent","targetEvent"]
+- B20-103 [opensysml-go] fail: ownedFeatureNames B20::Vehicle::msg: got ["",""], want ["payload","sourceEvent","targetEvent"]
+- B20-103 [opensysml-java] fail: ownedFeatureNames B20::Vehicle::msg: got ["",""], want ["payload","sourceEvent","targetEvent"]
+- B20-103 [opensysml-py-props] fail: ownedFeatureNames B20::Vehicle::msg: got ['', '', 'payload'], want ['payload', 'sourceEvent', 'targetEvent']
+- B20-103 [opensysml-py] fail: ownedFeatureNames B20::Vehicle::msg: got ['', ''], want ['payload', 'sourceEvent', 'targetEvent']
+- B20-103 [opensysml-rs] fail: ownedFeatureNames B20::Vehicle::msg: got ["",""], want ["payload","sourceEvent","targetEvent"]
+- B20-103 [opensysml-ts-wasm] fail: ownedFeatureNames B20::Vehicle::msg: got ["",""], want ["payload","sourceEvent","targetEvent"]
+- B20-103 [opensysml-ts] fail: ownedFeatureNames B20::Vehicle::msg: got ["",""], want ["payload","sourceEvent","targetEvent"]
+- B20-103 [sysml-toolkit-rs-checked] fail: ownedFeatureNames B20::Vehicle::msg: got ["payload","source","target"], want ["payload","sourceEvent","targetEvent"]
+- B20-103 [sysml-toolkit-rs] fail: ownedFeatureNames B20::Vehicle::msg: got ["payload","source","target"], want ["payload","sourceEvent","targetEvent"]
+- B20-104 [opensysml-dotnet-props] fail: ownedFeatureNames B20::Vehicle::msg: got ["","","payload"], want ["payload","sourceEvent","targetEvent"]
+- B20-104 [opensysml-dotnet] fail: ownedFeatureNames B20::Vehicle::msg: got ["",""], want ["payload","sourceEvent","targetEvent"]
+- B20-104 [opensysml-go-props] fail: ownedFeatureNames B20::Vehicle::msg: got ["","","payload"], want ["payload","sourceEvent","targetEvent"]
+- B20-104 [opensysml-go] fail: ownedFeatureNames B20::Vehicle::msg: got ["",""], want ["payload","sourceEvent","targetEvent"]
+- B20-104 [opensysml-java] fail: ownedFeatureNames B20::Vehicle::msg: got ["",""], want ["payload","sourceEvent","targetEvent"]
+- B20-104 [opensysml-py-props] fail: ownedFeatureNames B20::Vehicle::msg: got ['', '', 'payload'], want ['payload', 'sourceEvent', 'targetEvent']
+- B20-104 [opensysml-py] fail: ownedFeatureNames B20::Vehicle::msg: got ['', ''], want ['payload', 'sourceEvent', 'targetEvent']
+- B20-104 [opensysml-rs] fail: ownedFeatureNames B20::Vehicle::msg: got ["",""], want ["payload","sourceEvent","targetEvent"]
+- B20-104 [opensysml-ts-wasm] fail: ownedFeatureNames B20::Vehicle::msg: got ["",""], want ["payload","sourceEvent","targetEvent"]
+- B20-104 [opensysml-ts] fail: ownedFeatureNames B20::Vehicle::msg: got ["",""], want ["payload","sourceEvent","targetEvent"]
+- B20-104 [sysml-toolkit-rs-checked] fail: ownedFeatureNames B20::Vehicle::msg: got ["payload","source","target"], want ["payload","sourceEvent","targetEvent"]
+- B20-104 [sysml-toolkit-rs] fail: ownedFeatureNames B20::Vehicle::msg: got ["payload","source","target"], want ["payload","sourceEvent","targetEvent"]
+- B20-105 [opensysml-dotnet-props] fail: ownedFeatureNames B20::Vehicle::msg: got ["","","payload"], want ["payload","sourceEvent","targetEvent"]
+- B20-105 [opensysml-dotnet] fail: ownedFeatureNames B20::Vehicle::msg: got ["",""], want ["payload","sourceEvent","targetEvent"]
+- B20-105 [opensysml-go-props] fail: ownedFeatureNames B20::Vehicle::msg: got ["","","payload"], want ["payload","sourceEvent","targetEvent"]
+- B20-105 [opensysml-go] fail: ownedFeatureNames B20::Vehicle::msg: got ["",""], want ["payload","sourceEvent","targetEvent"]
+- B20-105 [opensysml-java] fail: ownedFeatureNames B20::Vehicle::msg: got ["",""], want ["payload","sourceEvent","targetEvent"]
+- B20-105 [opensysml-py-props] fail: ownedFeatureNames B20::Vehicle::msg: got ['', '', 'payload'], want ['payload', 'sourceEvent', 'targetEvent']
+- B20-105 [opensysml-py] fail: ownedFeatureNames B20::Vehicle::msg: got ['', ''], want ['payload', 'sourceEvent', 'targetEvent']
+- B20-105 [opensysml-rs] fail: ownedFeatureNames B20::Vehicle::msg: got ["",""], want ["payload","sourceEvent","targetEvent"]
+- B20-105 [opensysml-ts-wasm] fail: ownedFeatureNames B20::Vehicle::msg: got ["",""], want ["payload","sourceEvent","targetEvent"]
+- B20-105 [opensysml-ts] fail: ownedFeatureNames B20::Vehicle::msg: got ["",""], want ["payload","sourceEvent","targetEvent"]
+- B20-105 [sysml-toolkit-rs-checked] fail: ownedFeatureNames B20::Vehicle::msg: got ["payload","source","target"], want ["payload","sourceEvent","targetEvent"]
+- B20-105 [sysml-toolkit-rs] fail: ownedFeatureNames B20::Vehicle::msg: got ["payload","source","target"], want ["payload","sourceEvent","targetEvent"]
 - C01-049 [sysml-toolkit-rs-checked] error: directedFeature refused by the checked reader: property has an incomplete derivation
 - C01-050 [sysml-toolkit-rs-checked] error: directedFeature refused by the checked reader: property has an incomplete derivation
 - C01-051 [sysml-toolkit-rs-checked] error: directedFeature refused by the checked reader: property has an incomplete derivation
