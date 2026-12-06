@@ -3418,6 +3418,82 @@ sysml-toolkit-rs and -checked fail B20-103..105: they name the events
 
 Census. Unchanged apart from its version lines.
 
+## Step 72: census phase 2, every element's values compared with the Pilot's
+Phase 1 (Step 13) counts how many elements get a value for each derived
+property. Phase 2 compares the values themselves. It catches answers that
+are partly wrong, or right in number but wrong in content, which a fill
+rate cannot show.
+
+Design.
+- Dumps. Each census harness (Pilot `CensusTest.java`, sysml-toolkit
+  `tests/census.rs`, OpenSysML `census_test.go`) also writes
+  `results/census-values-<suite>.json` for the corpora `CENSUS_VALUES` names
+  (default `matrix-models`; the Pilot examples would make dumps of hundreds
+  of MB). For each walked element: metaclass, declared name, id, children
+  as walked (non-implied owned relationships, then a relationship's owned
+  related elements), and every derived property's value or the reason it
+  is unanswered. An element of the walked set is written as its index;
+  another element of the corpus (implied, or added by resolution) as
+  `#+Metaclass`; a library element as `#` and its qualified name, or
+  `#?Metaclass` when it has none.
+- Matching (`census_values.py`). Roots are paired by their top-level names.
+  Below a matched pair the two child lists are aligned in order: on
+  metaclass and name first, then on metaclass in the gaps left, then on
+  name. Matching by position alone would shift every later sibling when an
+  MDK adds or leaves out an element.
+- Comparison. For each matched pair and each property both answer: equal,
+  equal but for order, or different. As written, like the element set: the
+  `#+` items are left out of both values, so the Pilot's implied
+  relationships after `transformAll` do not count against MDKs that serve
+  the model as written. `...ElementId` values are read as references to the
+  elements with those ids. Library names compare unquoted (`'.'` and `.`
+  alike).
+- The phase 1 counts are unchanged by the harness changes.
+
+Results on `matrix-models` (OpenSysML `73048ef662`, sysml-toolkit `v0.13.0`,
+Pilot `82d26f18a7`):
+
+| | OpenSysML (go-props) | sysml-toolkit |
+|--|--:|--:|
+| elements matched / Pilot's 4222 | 4116 | 3798 |
+| values compared | 167049 | 154025 |
+| equal | 156305 | 143419 |
+| equal but for order | 538 | 685 |
+| different | 10206 | 9921 |
+| properties equal wherever both answer | 195 | 195 |
+
+What the different values are, by the items most often on one side only
+(`census-values-SNAPSHOT.md` has every property, with examples):
+- Both MDKs: the Pilot's inherited memberships and features include the
+  library's unnamed members: multiplicities, documentation, invariants,
+  connectors, binding connectors. Neither MDK lists them
+  (`Namespace::membership`, `member`, `Type::inheritedMembership`,
+  `feature`, `inheritedFeature`; about 1450 elements in OpenSysML and about
+  980 in sysml-toolkit). Each MDK adds a few of its own:
+  `Base::Anything::self` (OpenSysML, 69) and `Occurrences::Occurrence::localClock`
+  (sysml-toolkit, 127).
+- Both: `Feature::featuringType` differs on about 770 (OpenSysML) and 570
+  (sysml-toolkit) features. The Pilot's featuring type of a nested feature is
+  often an implied feature (`#+`, left out), where the MDKs answer the
+  owning type.
+- OpenSysML: `Element::owner` of a relationship owned by an element (2387).
+  The Pilot answers it empty, as KerML derives it (the
+  `owningRelatedElement` of the `owningRelationship`). OpenSysML answers
+  the owning element.
+- OpenSysML: `Step::parameter` (104) leaves out inherited library
+  parameters (`LiteralIntegerEvaluation::result`,
+  `SendPerformance::receiver`). `Feature::type` and `Usage::definition`
+  (82, 60) give `Occurrences::Occurrence` or `Base::Anything` where the
+  Pilot has `Actions::Action`, `States::StateAction` or `Parts::Part`.
+- sysml-toolkit: `Feature::type` (778), `Usage::definition` (268),
+  `Step::behavior` (230) and `Expression::function` (135) leave out the
+  implied library types: `ScalarValues::Natural`, `Performances::Evaluation`,
+  `Actions::Action`.
+
+None of these is reported upstream yet. Each needs a look at the
+specification before it is called a defect, since the Pilot is a reference,
+not the truth. Some may be choices about the library's unnamed members.
+
 ## Plan status
 All matrices of the Step 3 plan are written: 21 matrices, 1558 cases (A01,
 A02, A03, A10, A20, A30, A40, A50, A60, B10, B11, B12, B20, C01, C10, C20,
@@ -3497,3 +3573,4 @@ Step 68 took OpenSysML at db1565ebf4 (#2869, #2873, #2914); no case moved.
 Step 69 took OpenSysML at 6844cce409 (#2872); no case moved; census elements grow (sequence nesting).
 Step 70 took OpenSysML at 73048ef662 (#2864, #2068 closed); dotnet-props opted in to implied end references: +15.
 Step 71 added B20 ownedFeatureNames (+15): 24 matrices, 2143 cases; filed OpenSysML #2927, #2928 (message ends and events).
+Step 72 added census phase 2: every element's values compared with the Pilot's (census-values-SNAPSHOT.md).

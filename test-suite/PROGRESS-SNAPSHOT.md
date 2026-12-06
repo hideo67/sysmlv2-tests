@@ -56,7 +56,7 @@ Newest first. The suite columns give fail + error; – means the suite did not e
 
 |date|snapshot|release|cases|OpenSysML|sysml-toolkit|Pilot|py-props|go-props|py|go|rs|ts|ts-wasm|java|dotnet-props|dotnet|toolkit|toolkit-checked|Pilot|what changed|
 |--|--|--|--:|--|--|--|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--|
-|2026-12-06|working tree||2143|`73048ef662`|`v0.13.0`|`82d26f18a7`|6|6|56|56|66|66|66|66|6|66|98|183|0|this snapshot (written with it, not yet committed)|
+|2026-12-06|[`57bcee3`](https://github.com/hideo67/sysmlv2-tests/commit/57bcee3e0a25a9e4f9ebb36cb5605273d481a63a)||2143|`73048ef662`|`v0.13.0`|`82d26f18a7`|6|6|56|56|66|66|66|66|6|66|98|183|0|B20 ownedFeatureNames (+15, 2143 cases); the message's events fail in every OpenSysML suite.|
 |2026-12-06|[`a614779`](https://github.com/hideo67/sysmlv2-tests/commit/a614779edc3473f467a7d7cdfbad3aab04acb8d4)|[v1.6.2](https://github.com/hideo67/sysmlv2-tests/releases/tag/v1.6.2)|2128|`73048ef662`|`v0.13.0`|`82d26f18a7`|3|3|41|41|51|51|51|51|3|51|95|180|0|OpenSysML at 73048ef662 (#2864, #2915); dotnet-props +15 (B13 first ends).|
 |2026-12-06|[`245b7c7`](https://github.com/hideo67/sysmlv2-tests/commit/245b7c70c1dc73c36cad7b84b83c3ff85811a776)||2128|`6844cce409`|`v0.13.0`|`82d26f18a7`|3|3|41|41|51|51|51|51|18|51|95|180|0|OpenSysML at 6844cce409 (#2872 export implied member names); no case moved, census elements grow.|
 |2026-12-05|[`e7c0bbd`](https://github.com/hideo67/sysmlv2-tests/commit/e7c0bbd728cd33d6db2350e96cd4cb4daf73aa20)||2128|`db1565ebf4`|`v0.13.0`|`82d26f18a7`|3|3|41|41|51|51|51|51|18|51|95|180|0|OpenSysML at db1565ebf4 (#2869 calc members, #2914 quoted positional ids); no case moved.|
