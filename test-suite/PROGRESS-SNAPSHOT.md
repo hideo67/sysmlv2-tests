@@ -11,7 +11,7 @@ The suite grows over time: a release adds cases, and new cases may fail at first
 So the count can rise without any MDK changing. Release tags mark the last snapshot
 each release contains; [DISCUSSIONS.md](../DISCUSSIONS.md) explains every step.
 
-Latest: 2128 cases, OpenSysML `6844cce409`, sysml-toolkit `v0.13.0`, Pilot `82d26f18a7`.
+Latest: 2128 cases, OpenSysML `73048ef662`, sysml-toolkit `v0.13.0`, Pilot `82d26f18a7`.
 
 ## Charts
 
@@ -56,7 +56,8 @@ Newest first. The suite columns give fail + error; – means the suite did not e
 
 |date|snapshot|release|cases|OpenSysML|sysml-toolkit|Pilot|py-props|go-props|py|go|rs|ts|ts-wasm|java|dotnet-props|dotnet|toolkit|toolkit-checked|Pilot|what changed|
 |--|--|--|--:|--|--|--|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--|
-|2026-12-06|working tree||2128|`6844cce409`|`v0.13.0`|`82d26f18a7`|3|3|41|41|51|51|51|51|18|51|95|180|0|this snapshot (written with it, not yet committed)|
+|2026-12-06|working tree||2128|`73048ef662`|`v0.13.0`|`82d26f18a7`|3|3|41|41|51|51|51|51|3|51|95|180|0|this snapshot (written with it, not yet committed)|
+|2026-12-06|[`245b7c7`](https://github.com/hideo67/sysmlv2-tests/commit/245b7c70c1dc73c36cad7b84b83c3ff85811a776)||2128|`6844cce409`|`v0.13.0`|`82d26f18a7`|3|3|41|41|51|51|51|51|18|51|95|180|0|OpenSysML at 6844cce409 (#2872 export implied member names); no case moved, census elements grow.|
 |2026-12-05|[`e7c0bbd`](https://github.com/hideo67/sysmlv2-tests/commit/e7c0bbd728cd33d6db2350e96cd4cb4daf73aa20)||2128|`db1565ebf4`|`v0.13.0`|`82d26f18a7`|3|3|41|41|51|51|51|51|18|51|95|180|0|OpenSysML at db1565ebf4 (#2869 calc members, #2914 quoted positional ids); no case moved.|
 |2026-12-04|[`a7fad82`](https://github.com/hideo67/sysmlv2-tests/commit/a7fad82fd63bc46537171c69052946e841ac2355)||2128|`166b4f905a`|`v0.13.0`|`82d26f18a7`|3|3|41|41|51|51|51|51|18|51|95|180|0|OpenSysML at 166b4f905a (#2877 wasm transition members, #2865 specialization cycle warning); ts-wasm +4.|
 |2026-12-04|[`f47d35b`](https://github.com/hideo67/sysmlv2-tests/commit/f47d35b0125cfe96e695950f637eae3078ba6c83)|[v1.6.1](https://github.com/hideo67/sysmlv2-tests/releases/tag/v1.6.1)|2128|`533687675d`|`v0.13.0`|`82d26f18a7`|3|3|41|41|51|51|55|51|18|51|95|180|0|props adapters read succession end references with implied relationships (OpenSysML 533687675d); go-props and py-props +15.|
