@@ -3357,6 +3357,31 @@ and Feature 4456 -> 4559. Every one of these counts moves toward the Pilot's.
 The fill counts grow with them (e.g. `InvocationExpression::operand`
 1042/1051 -> 1093/1102, `Type::feature` 11212/15198 -> 11262/15351).
 
+## Step 70: OpenSysML at 73048ef662 (#2864 merged, #2068 closed); dotnet-props +15
+OpenSysML develop moved from `6844cce409` to `73048ef662` (113 commits, seven
+merged PRs). #2864 is the one that matters here: it completes the api-json
+export of body-declared connector ends and adds `include_implied` to the
+Node, .NET, Rust, Java, Julia and MATLAB clients. With it, #2068 is closed.
+#2915 applies unnamed calc input overrides at run time, and #2895 lets gRPC
+fetch an object that an Instantiate graph leaves out, by id or path. The rest
+(#2919, #2920, #2921, #2910) is refactoring, views, LSP folding and draw.io
+import. sysml-toolkit v0.13.0 and the Pilot `82d26f18a7` are unchanged; every
+suite built with no change.
+
+Adapter. opensysml-dotnet-props now opts in as the Go and Python props
+adapters did in Step 66. Its `endReferences` check reads each end's
+`ownedReferenceSubsetting` and `referencedFeature` in a second view with
+implied relationships included (`ElementPropertiesAsync(..., includeImplied:
+true)`), and that view keeps its own cache. Every other read stays on the
+default view.
+
+Suites. dotnet-props passes B13-028..042 (+15, 18 -> 3 failures) and now
+matches go-props and py-props. All three still fail C20-139..141 (`while`
+without `until`). No case moved in the other suites; #2915 and #2895 move no
+E10 or F10 case.
+
+Census. Unchanged apart from its version lines.
+
 ## Plan status
 All matrices of the Step 3 plan are written: 21 matrices, 1558 cases (A01,
 A02, A03, A10, A20, A30, A40, A50, A60, B10, B11, B12, B20, C01, C10, C20,
@@ -3434,3 +3459,4 @@ Step 66 opted the Go and Python props adapters in to implied relationships for e
 Step 67 took OpenSysML at 166b4f905a (#2877): ts-wasm +4; census reads PartTest.sysml (#2865).
 Step 68 took OpenSysML at db1565ebf4 (#2869, #2873, #2914); no case moved.
 Step 69 took OpenSysML at 6844cce409 (#2872); no case moved; census elements grow (sequence nesting).
+Step 70 took OpenSysML at 73048ef662 (#2864, #2068 closed); dotnet-props opted in to implied end references: +15.
