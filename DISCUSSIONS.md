@@ -3382,6 +3382,42 @@ E10 or F10 case.
 
 Census. Unchanged apart from its version lines.
 
+## Step 71: B20 ownedFeatureNames (+15, 2143 cases); OpenSysML #2927 and #2928 filed
+Two message findings, both on `message msg of Sig from tank to engine;` at
+OpenSysML `73048ef662` and the Pilot `82d26f18a7`.
+
+#2927. With `include_implied`, `msg` refuses `connectorEnd`, `endFeature` and
+`inheritedFeature` ("has unresolved specialization references"). This is the
+Step 66 observation, never reported until now. `message bare of Sig;` (no
+`from`/`to`) answers them, and so does `msg` read without `include_implied`.
+No case fails: the props adapters read `connectorEnd` in the default view.
+
+#2928 picks up the two message points from our #2199 comment of 2026-11-23,
+which got no reply, checked on the Pilot today. (1) OpenSysML inherits a
+message's ends from `Flows::flows` (`flows::source`, `flows::target`), where
+the Pilot inherits them from `Flows::messages`. OpenSysML's own implied
+Subsetting is to `messages`. (2) The `from`/`to` events have no
+Redefinition of `Message::sourceEvent`/`targetEvent`, so they are unnamed;
+the Pilot's implied Redefinitions name them `sourceEvent` and `targetEvent`.
+The `relatedFeature` point is left out: OpenSysML reports it as not derived
+while serving its inputs (B20-088..090 unsupported), so it is the client's
+to derive.
+
+Cases. B20 gains `ownedFeatureNames` for each of its five connectors at its
+three locations, B20-091..105, appended after `relatedFeature`. Expected
+values are the Pilot's: `payload`, `source`, `target` for a flow;
+`payload`, `sourceEvent`, `targetEvent` for the message. 24 matrices, 2143
+cases.
+
+Suites. pilot-java passes all 15. The props suites pass 12 and fail
+B20-103..105 with `["", "", "payload"]` (#2928, point 2). The seven Symbol
+API suites fail all 15. Their connector children have no `payload` (a flow
+lists `source`, `target`; the message two unnamed events), not reported yet.
+sysml-toolkit-rs and -checked fail B20-103..105: they name the events
+`source` and `target`, not reported yet. No other case moved.
+
+Census. Unchanged apart from its version lines.
+
 ## Plan status
 All matrices of the Step 3 plan are written: 21 matrices, 1558 cases (A01,
 A02, A03, A10, A20, A30, A40, A50, A60, B10, B11, B12, B20, C01, C10, C20,
@@ -3460,3 +3496,4 @@ Step 67 took OpenSysML at 166b4f905a (#2877): ts-wasm +4; census reads PartTest.
 Step 68 took OpenSysML at db1565ebf4 (#2869, #2873, #2914); no case moved.
 Step 69 took OpenSysML at 6844cce409 (#2872); no case moved; census elements grow (sequence nesting).
 Step 70 took OpenSysML at 73048ef662 (#2864, #2068 closed); dotnet-props opted in to implied end references: +15.
+Step 71 added B20 ownedFeatureNames (+15): 24 matrices, 2143 cases; filed OpenSysML #2927, #2928 (message ends and events).
