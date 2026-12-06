@@ -2,7 +2,7 @@
  "matrix": "B20",
  "model": "models/B20.sysml",
  "notes": {
-  "reads": "kind           the metaclass (FlowUsage, SuccessionFlowUsage)\n  payloadTypes   sorted qualified names of Flow::payloadType\n  endReferences  for each connector end, its ReferenceSubsetting's referencedFeature in chain\n                 form (B10)\n  sourceOutput   the feature redefined by Flow::sourceOutputFeature (what the flow draws from);\n                 null when the flow has none (a message)\n  targetInput    the feature redefined by Flow::targetInputFeature\n  relatedFeature Connector::relatedFeature in chain form (B10); empty for a message, whose ends\n                 reference nothing. Appended after the original reads to keep their IDs.",
+  "reads": "kind           the metaclass (FlowUsage, SuccessionFlowUsage)\n  payloadTypes   sorted qualified names of Flow::payloadType\n  endReferences  for each connector end, its ReferenceSubsetting's referencedFeature in chain\n                 form (B10)\n  sourceOutput   the feature redefined by Flow::sourceOutputFeature (what the flow draws from);\n                 null when the flow has none (a message)\n  targetInput    the feature redefined by Flow::targetInputFeature\n  relatedFeature Connector::relatedFeature in chain form (B10); empty for a message, whose ends\n                 reference nothing. Appended after the original reads to keep their IDs.\n  ownedFeatureNames sorted names of Type::ownedFeature (A02): the payload and the two ends of a\n                 flow; for a message, the payload and its from/to events, which redefine\n                 Message::sourceEvent and Message::targetEvent. Appended after relatedFeature.",
   "through": "a path: each element is read as a member visible in the previous one"
  },
  "cases": [
@@ -982,6 +982,191 @@
    "check": "relatedFeature",
    "element": "B20::Vehicle::msg",
    "expect": [],
+   "through": [
+    "B20::fleet",
+    "B20::Fleet::v"
+   ]
+  },
+  {
+   "id": "B20-091",
+   "check": "ownedFeatureNames",
+   "element": "B20::Vehicle::f1",
+   "expect": [
+    "payload",
+    "source",
+    "target"
+   ]
+  },
+  {
+   "id": "B20-092",
+   "check": "ownedFeatureNames",
+   "element": "B20::Vehicle::f1",
+   "expect": [
+    "payload",
+    "source",
+    "target"
+   ],
+   "through": [
+    "B20::vehicle"
+   ]
+  },
+  {
+   "id": "B20-093",
+   "check": "ownedFeatureNames",
+   "element": "B20::Vehicle::f1",
+   "expect": [
+    "payload",
+    "source",
+    "target"
+   ],
+   "through": [
+    "B20::fleet",
+    "B20::Fleet::v"
+   ]
+  },
+  {
+   "id": "B20-094",
+   "check": "ownedFeatureNames",
+   "element": "B20::Vehicle::f2",
+   "expect": [
+    "payload",
+    "source",
+    "target"
+   ]
+  },
+  {
+   "id": "B20-095",
+   "check": "ownedFeatureNames",
+   "element": "B20::Vehicle::f2",
+   "expect": [
+    "payload",
+    "source",
+    "target"
+   ],
+   "through": [
+    "B20::vehicle"
+   ]
+  },
+  {
+   "id": "B20-096",
+   "check": "ownedFeatureNames",
+   "element": "B20::Vehicle::f2",
+   "expect": [
+    "payload",
+    "source",
+    "target"
+   ],
+   "through": [
+    "B20::fleet",
+    "B20::Fleet::v"
+   ]
+  },
+  {
+   "id": "B20-097",
+   "check": "ownedFeatureNames",
+   "element": "B20::Vehicle::s1",
+   "expect": [
+    "payload",
+    "source",
+    "target"
+   ]
+  },
+  {
+   "id": "B20-098",
+   "check": "ownedFeatureNames",
+   "element": "B20::Vehicle::s1",
+   "expect": [
+    "payload",
+    "source",
+    "target"
+   ],
+   "through": [
+    "B20::vehicle"
+   ]
+  },
+  {
+   "id": "B20-099",
+   "check": "ownedFeatureNames",
+   "element": "B20::Vehicle::s1",
+   "expect": [
+    "payload",
+    "source",
+    "target"
+   ],
+   "through": [
+    "B20::fleet",
+    "B20::Fleet::v"
+   ]
+  },
+  {
+   "id": "B20-100",
+   "check": "ownedFeatureNames",
+   "element": "B20::Vehicle::s2",
+   "expect": [
+    "payload",
+    "source",
+    "target"
+   ]
+  },
+  {
+   "id": "B20-101",
+   "check": "ownedFeatureNames",
+   "element": "B20::Vehicle::s2",
+   "expect": [
+    "payload",
+    "source",
+    "target"
+   ],
+   "through": [
+    "B20::vehicle"
+   ]
+  },
+  {
+   "id": "B20-102",
+   "check": "ownedFeatureNames",
+   "element": "B20::Vehicle::s2",
+   "expect": [
+    "payload",
+    "source",
+    "target"
+   ],
+   "through": [
+    "B20::fleet",
+    "B20::Fleet::v"
+   ]
+  },
+  {
+   "id": "B20-103",
+   "check": "ownedFeatureNames",
+   "element": "B20::Vehicle::msg",
+   "expect": [
+    "payload",
+    "sourceEvent",
+    "targetEvent"
+   ]
+  },
+  {
+   "id": "B20-104",
+   "check": "ownedFeatureNames",
+   "element": "B20::Vehicle::msg",
+   "expect": [
+    "payload",
+    "sourceEvent",
+    "targetEvent"
+   ],
+   "through": [
+    "B20::vehicle"
+   ]
+  },
+  {
+   "id": "B20-105",
+   "check": "ownedFeatureNames",
+   "element": "B20::Vehicle::msg",
+   "expect": [
+    "payload",
+    "sourceEvent",
+    "targetEvent"
+   ],
    "through": [
     "B20::fleet",
     "B20::Fleet::v"
