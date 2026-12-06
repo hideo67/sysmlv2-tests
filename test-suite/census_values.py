@@ -154,7 +154,7 @@ RELATIONSHIPS = {
     "Differencing", "Intersecting", "Unioning", "FeatureChaining", "FeatureInverting",
     "TypeFeaturing", "Featuring", "Import", "MembershipImport", "NamespaceImport",
     "Annotation", "Dependency", "Association", "Connector", "Succession", "BindingConnector",
-    "ConjugatedPortTyping", "Expose", "MembershipExpose", "NamespaceExpose",
+    "ConjugatedPortTyping", "Expose", "MembershipExpose", "NamespaceExpose", "FeatureValue",
 }
 
 

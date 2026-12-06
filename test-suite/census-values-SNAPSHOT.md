@@ -38,12 +38,12 @@ Values compared: 167049: equal 156305, equal but for order 538, different 10206;
 |FeatureMembership|25|6|
 |OwningMembership|24|2|
 |Multiplicity|24|0|
-|ReturnParameterMembership|2|7|
 |Membership|0|9|
+|ReturnParameterMembership|2|7|
 |FeatureReferenceExpression|0|7|
 |ReferenceUsage|0|6|
-|PortConjugation|2|2|
 |ConjugatedPortDefinition|2|2|
+|PortConjugation|2|2|
 |LiteralRational|2|0|
 
 |matched with another metaclass (Pilot → opensysml-go-props)|count|
