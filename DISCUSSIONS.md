@@ -3494,6 +3494,35 @@ None of these is reported upstream yet. Each needs a look at the
 specification before it is called a defect, since the Pilot is a reference,
 not the truth. Some may be choices about the library's unnamed members.
 
+## Step 73: OpenSysML at 8d9b21b907 (#2849, #2927 fixed); no case moved
+OpenSysML develop moved from `73048ef662` to `8d9b21b907` (71 commits, six
+merged PRs). #2849 fixes #2927. With implied relationships included, an
+implied Subsetting or Redefinition to a library feature no longer stops the
+chain reads, so `msg` now answers `connectorEnd`, `endFeature` and
+`inheritedFeature` under `include_implied`, as `bare` does. Rechecked with
+the issue's reproduction. The ends are still `Flows::flows::source` and
+`::target` (#2928, point 1). #2924 reads library elements beside a model
+package of the same name, #2902 fixes the api-json about-form ids, #2925 is
+LSP completion and checks, #2930 an export speed-up, #2926 a .NET test fix.
+sysml-toolkit v0.13.0 and the Pilot `82d26f18a7` are unchanged.
+
+Issues. The maintainers confirmed #2928 and #2929 on 2026-12-06, and fixes
+for both are in progress. For #2928 they will add the implied Redefinitions
+of `sourceEvent`/`targetEvent` and the `in` direction, and derive a
+message's ends from `Flows::messages`. For #2929 they will drop the
+relationship branch from `structureOwner`.
+
+Suites. No case moved in any suite. The props adapters still read
+`connectorEnd` in the default view; reading it under `include_implied`
+would now give the same values.
+
+Census. On pilot-examples, OpenSysML's unanswered elements go from 8 to 6;
+`Type::inheritedFeature`, `Type::feature` and the properties derived from
+them answer 2 more elements each. Phase 2 on matrix-models is unchanged.
+`census_values.py` now breaks ties by metaclass in the table of elements
+without counterpart; their order followed Python's set order and changed
+from run to run.
+
 ## Plan status
 All matrices of the Step 3 plan are written: 21 matrices, 1558 cases (A01,
 A02, A03, A10, A20, A30, A40, A50, A60, B10, B11, B12, B20, C01, C10, C20,
@@ -3574,3 +3603,4 @@ Step 69 took OpenSysML at 6844cce409 (#2872); no case moved; census elements gro
 Step 70 took OpenSysML at 73048ef662 (#2864, #2068 closed); dotnet-props opted in to implied end references: +15.
 Step 71 added B20 ownedFeatureNames (+15): 24 matrices, 2143 cases; filed OpenSysML #2927, #2928 (message ends and events).
 Step 72 added census phase 2: every element's values compared with the Pilot's (census-values-SNAPSHOT.md).
+Step 73 took OpenSysML at 8d9b21b907 (#2849 fixes #2927); no case moved; census unanswered 8 -> 6.
