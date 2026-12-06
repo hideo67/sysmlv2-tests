@@ -40,12 +40,14 @@ siblings of the test-suite are cloned project repositories of the MDKs to be tes
 
 - [Test result snapshot](test-suite/report-all-SNAPSHOT.md)
 - [Derived-property census snapshot](test-suite/census-SNAPSHOT.md)
+- [Census phase 2 snapshot: values compared with the Pilot](test-suite/census-values-SNAPSHOT.md)
 - [Progress across snapshots](test-suite/PROGRESS-SNAPSHOT.md): failures per suite over
   time, with release tags, built from the history of the test result snapshot
 
 To update them, run `test-suite/update-snapshots.sh --run`. It runs every
-suite and census, then writes both snapshots from `results/`, and the progress
-page from their git history (`test-suite/progress.py`). Without `--run`,
+suite and census, then writes the result and census snapshots (phase 2
+included) from `results/`, and the progress page from their git history
+(`test-suite/progress.py`). Without `--run`,
 it writes them from the results already there. Before writing, it checks that
 every suite recorded every case and that all suites of one MDK ran against the
 same commit. If a check fails, it writes nothing (`--force` overrides). It
@@ -287,6 +289,21 @@ python3 data/gen_census.py            # regenerate the property list and corpora
 | `results/census-report.md` | The MDK versions, the corpora, per-MDK counts, the properties that differ from the Pilot's, the element sets, and every property's counts |
 | `results/census-<suite>.json` | Counts per property and metaclass: carriers, non-empty, empty, unanswered, error |
 | `results/census-<suite>.version.json` | As for the matrices |
+| `results/census-values-<suite>.json` | Phase 2: every element's values, for the corpora `CENSUS_VALUES` names (default `matrix-models`) |
+
+Phase 2 compares the values themselves, not only whether there are any.
+`./census_values.py` matches each MDK's elements with the Pilot's, from the
+document roots down by metaclass and name, and compares every property both
+answer: equal, equal but for order, or different. It compares the model as
+written, as the census walks it: elements an MDK adds outside that set
+(implied relationships, elements added by resolution) are left out of both
+values. Its report is `census-values-SNAPSHOT.md`. For each property it lists
+how often the values differ, and which items most often appear on only one side.
+
+```sh
+./census_values.py > /tmp/values.md           # from the results of ./run-census.sh
+CENSUS_VALUES=matrix-models,pilot-examples ./run-census.sh   # also the Pilot examples (large dumps)
+```
 
 The adapters are `CensusTest.java`, `tests/census.rs` and `census_test.go` in
 the suites' directories; each runs only when `CENSUS` is set, so `run-all.sh`

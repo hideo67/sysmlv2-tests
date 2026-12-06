@@ -6,6 +6,9 @@
 # The property list and corpora: data/census/derived-properties.json (data/gen_census.py).
 # Results: results/census-<suite>.json and .version.json; raw output: results/logs/census-<suite>.log;
 # the report: results/census-report.md. results/ is git-ignored.
+# Phase 2: each census also writes every element's values, results/census-values-<suite>.json, for the
+# corpora CENSUS_VALUES names (comma-separated; default matrix-models); ./census_values.py compares
+# them with the Pilot's.
 # Prerequisites: those of run-all.sh (see "Building and running" in ../README.md).
 cd "$(dirname "$0")" || exit 2
 export RESULTS_DIR="$PWD/results"

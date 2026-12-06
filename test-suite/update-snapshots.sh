@@ -2,6 +2,7 @@
 # Update the committed SNAPSHOT reports from results/:
 #   report-all-SNAPSHOT.md   ./report.py --details   (every suite of run-all.sh)
 #   census-SNAPSHOT.md       ./census_report.py      (every census of run-census.sh)
+#   census-values-SNAPSHOT.md ./census_values.py     (census phase 2: values against the Pilot's)
 #   PROGRESS-SNAPSHOT.md     ./progress.py           (every committed report snapshot, plus this one)
 #
 #   ./update-snapshots.sh                  both, from the results already in results/
@@ -88,8 +89,16 @@ for k in "${which[@]}"; do
   else
     rm -f "$tmp"; echo "== $k: ${gen[*]} failed; $out left as it was"; rc=1
   fi
+  if [[ $k == census ]]; then
+    tmp=$(mktemp)
+    if ./census_values.py > "$tmp"; then
+      mv "$tmp" census-values-SNAPSHOT.md; echo "== $k: wrote census-values-SNAPSHOT.md"
+    else
+      rm -f "$tmp"; echo "== $k: ./census_values.py failed; census-values-SNAPSHOT.md left as it was"; rc=1
+    fi
+  fi
 done
 echo "== progress: ./progress.py"
 ./progress.py || rc=1
-git diff --stat -- report-all-SNAPSHOT.md census-SNAPSHOT.md PROGRESS-SNAPSHOT.md
+git diff --stat -- report-all-SNAPSHOT.md census-SNAPSHOT.md census-values-SNAPSHOT.md PROGRESS-SNAPSHOT.md
 exit $rc
