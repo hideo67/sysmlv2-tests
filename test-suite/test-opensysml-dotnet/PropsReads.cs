@@ -28,13 +28,19 @@ public static class PropsReads
     static string NeedId(ElementRef e) =>
         e.Id.Length > 0 ? e.Id : throw new NoIdException($"{e.Metaclass} {(e.QualifiedName.Length > 0 ? e.QualifiedName : "(unnamed)")}");
 
-    /// <summary>Property reads of one model, each (element id, property) read once.</summary>
-    sealed class Api(Model model)
+    /// <summary>Property reads of one model, each (element id, property) read once. With `implied`,
+    /// the model is read with its implied relationships included (includeImplied, KerML 8.3.2.1).</summary>
+    sealed class Api(Model model, bool implied = false)
     {
         public Model Model { get; } = model;
+        Api? withImplied;
         readonly Dictionary<(string, string), ElementProperty> props = [];
         readonly Dictionary<string, ElementRef?> found = [];
         readonly Dictionary<string, List<ElementRef>> trees = [];
+
+        /// <summary>The same model read with its implied relationships included: a view of its own with its
+        /// own cache, created when first asked.</summary>
+        public Api ImpliedView => implied ? this : withImplied ??= new Api(Model, true);
 
         /// <summary>The element a qualified name (or positional or form id) names, or null.</summary>
         public async Task<ElementRef?> FindAsync(string qn)
@@ -46,7 +52,7 @@ public static class PropsReads
                 {
                     try
                     {
-                        e = (await Model.ElementPropertiesAsync(name, ["name"])).Element;
+                        e = (await Model.ElementPropertiesAsync(name, ["name"], includeImplied: implied)).Element;
                         break;
                     }
                     catch (SymbolNotFoundException)
@@ -65,7 +71,7 @@ public static class PropsReads
             var missing = names.Where(n => !props.ContainsKey((id, n))).ToList();
             if (missing.Count > 0)
             {
-                foreach (var p in (await Model.ElementPropertiesAsync(id, missing)).Properties) props[(id, p.Name)] = p;
+                foreach (var p in (await Model.ElementPropertiesAsync(id, missing, includeImplied: implied)).Properties) props[(id, p.Name)] = p;
             }
             var out_ = new List<ElementProperty>();
             foreach (var n in names)
@@ -556,11 +562,14 @@ public static class PropsReads
             }
             case "endReferences":
             {
+                // an unwritten end's ReferenceSubsetting is an implied relationship (#2068, #2848):
+                // only the end's own reference is read with implied relationships included
+                var ia = api.ImpliedView;
                 var out_ = new List<List<string?>?>();
                 foreach (var end in await api.ElementsAsync(e, "connectorEnd"))
                 {
-                    var rs = await api.ElementAsync(end, "ownedReferenceSubsetting");
-                    var f = await api.ElementAsync(rs, "referencedFeature");
+                    var rs = await ia.ElementAsync(end, "ownedReferenceSubsetting");
+                    var f = await ia.ElementAsync(rs, "referencedFeature");
                     out_.Add(f is null ? null : await api.ChainFormAsync(f));
                 }
                 return out_;
