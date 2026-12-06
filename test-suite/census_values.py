@@ -294,7 +294,7 @@ def main():
                 out += ["<details><summary>Elements without counterpart, by metaclass</summary>", "",
                         "|metaclass|Pilot only|" + suite + " only|", "|--|--:|--:|"]
                 for mc in sorted(set(unmatched_ref) | set(unmatched_other),
-                                 key=lambda k: -(unmatched_ref[k] + unmatched_other[k])):
+                                 key=lambda k: (-(unmatched_ref[k] + unmatched_other[k]), k)):
                     out.append(f"|{mc}|{unmatched_ref[mc]}|{unmatched_other[mc]}|")
                 if meta_diff:
                     out += ["", "|matched with another metaclass (Pilot → " + suite + ")|count|", "|--|--:|"]
