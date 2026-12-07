@@ -3523,6 +3523,30 @@ them answer 2 more elements each. Phase 2 on matrix-models is unchanged.
 without counterpart; their order followed Python's set order and changed
 from run to run.
 
+## Step 74: OpenSysML at 62a38fdd54 (#2804, #2923); no case moved
+OpenSysML develop moved from `8d9b21b907` to `62a38fdd54` (272 commits, six
+merged PRs). #2804 reads standalone `featuring` declarations as featuring
+types, in the checker, the reflective and gRPC reads and the export. #2923
+adds a unit system that evaluation, calc, action and analysis results can
+be reported in; without one, results are reported as computed, as before.
+#2918 records the provenance of implied relationships in an export (out of
+scope here). #2916 imports draw.io diagrams, #2933 draws a usage's
+declared ports on its border, #2935 adds MCP lookup of other releases.
+The fixes for #2928 and #2929 have not merged yet. sysml-toolkit v0.13.0
+and the Pilot `82d26f18a7` are unchanged.
+
+Adapter. #2923 added `unit_system` to the Rust client's `EvalOptions`, so
+`test-opensysml-rs` no longer compiled. The E10 adapter now fills the
+struct with `..Default::default()`, which leaves the unit system unset.
+
+Suites. No case moved in any suite; every failure detail is as before.
+All suites were re-run at the test suite's HEAD, the Pilot and
+sysml-toolkit ones too, with the same results.
+
+Census. Phase 1 and phase 2 are unchanged. The `Feature::featuringType`
+difference of Step 72 (about 770 features) stays: it concerns nested
+features, and neither corpus has a standalone featuring declaration.
+
 ## Plan status
 All matrices of the Step 3 plan are written: 21 matrices, 1558 cases (A01,
 A02, A03, A10, A20, A30, A40, A50, A60, B10, B11, B12, B20, C01, C10, C20,
@@ -3604,3 +3628,4 @@ Step 70 took OpenSysML at 73048ef662 (#2864, #2068 closed); dotnet-props opted i
 Step 71 added B20 ownedFeatureNames (+15): 24 matrices, 2143 cases; filed OpenSysML #2927, #2928 (message ends and events).
 Step 72 added census phase 2: every element's values compared with the Pilot's (census-values-SNAPSHOT.md).
 Step 73 took OpenSysML at 8d9b21b907 (#2849 fixes #2927); no case moved; census unanswered 8 -> 6.
+Step 74 took OpenSysML at 62a38fdd54 (#2804, #2923); no case moved; Rust adapter fills EvalOptions by Default.
