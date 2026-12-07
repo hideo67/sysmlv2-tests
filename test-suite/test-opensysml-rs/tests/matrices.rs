@@ -240,8 +240,8 @@ fn sorted<T: Ord>(mut v: Vec<T>) -> Vec<T> {
 /// or with the usage as subject.
 fn evaluate(m: &Model, check: &str, element: &str, subject: Option<&str>) -> Value {
     let options = match subject {
-        Some(s) => EvalOptions { context: None, subject: Some(s.into()) },
-        None => EvalOptions { context: Some(parent(element).into()), subject: None },
+        Some(s) => EvalOptions { context: None, subject: Some(s.into()), ..Default::default() },
+        None => EvalOptions { context: Some(parent(element).into()), subject: None, ..Default::default() },
     };
     match m.evaluate(last(element), &options) {
         Err(e) => json!(format!("<evaluation failed: {e}>")),
