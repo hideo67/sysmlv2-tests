@@ -16,10 +16,11 @@ import org.openmbee.opensysml.*;
  * the locally built sysml-grpc.
  *
  * <p>Only the Symbol API is used: it is OpenSysML's element API, the counterpart of the
- * Pilot's EMF model and sysml-toolkit's ResolvedModel (DISCUSSIONS.md, Step 5 decision). When
- * the Symbol API has no field for a read, the result is unsupported, and the detail says
- * whether the standard SysML v2 API &amp; Services query API offers the property; the query API
- * is consulted for that note only, never for a value.
+ * Pilot's EMF model and sysml-toolkit's ResolvedModel (DISCUSSIONS.md, Step 5 decision). An
+ * element is found through the Symbol API's own lookups and listings. What a declaration writes of
+ * itself is read from the Symbol's written facts, and a derived property from the properties
+ * GetSymbol derives when the request names them (SymbolOptions.withProperties, OpenSysML #2913;
+ * DISCUSSIONS.md, Step 76), read as the element-properties readers read them (DerivedReads).
  *
  * <p>A Java Symbol has the shape of the TypeScript client's ModelSymbol (child ids and the
  * attribute facts the service sends, no member enumeration), so the reads follow the
@@ -268,18 +269,22 @@ class MatricesTest {
         return Character.toUpperCase(kind.charAt(0)) + kind.substring(1);
     }
 
-    /** Unsupported: the Symbol API has no field for `what`; notes whether the query API offers `prop`. */
-    static void noSymbolField(Model m, String element, String prop, String what) {
-        String note = "the standard query API does not offer it either";
-        try {
-            List<QueryElement> rows = m.query(Query.all().withScope(List.of(element)).withSelect(List.of(prop)));
-            if (rows.stream().anyMatch(r -> r.properties().containsKey(prop))) {
-                note = "available through the standard query API (" + prop + ")";
+    static final Map<String, List<Symbol>> trees = new HashMap<>();
+
+    /** Every symbol a root package owns, directly or not, through its child ids. */
+    static List<Symbol> tree(Model m, String root) {
+        return trees.computeIfAbsent(m.hash() + " " + root, k -> {
+            List<Symbol> out = new ArrayList<>();
+            Set<String> seen = new HashSet<>();
+            Deque<Symbol> todo = new ArrayDeque<>(List.of(sym(m, root)));
+            while (!todo.isEmpty()) {
+                Symbol cur = todo.pop();
+                if (!seen.add(cur.id())) continue;
+                out.add(cur);
+                children(m, cur).forEach(todo::push);
             }
-        } catch (OpenSysMLException e) {
-            // not offered
-        }
-        abort("UNSUPPORTED: no Symbol field for " + what + "; " + note);
+            return out;
+        });
     }
 
     /** A scalar value as JSON; anything else as a text no expectation matches. */
@@ -418,51 +423,8 @@ class MatricesTest {
             case "resolve":
                 // the client's name lookup: Model.findSymbol(qualified name)
                 return lookup(m, element).map(Symbol::id).orElse(null);
-            case "entryKind", "doKind", "exitKind", "isParallel", "source", "target", "triggerPayload",
-                 "guardKind", "effectKind": {
-                String prop = Map.of("entryKind", "entryAction", "doKind", "doAction", "exitKind", "exitAction",
-                    "triggerPayload", "triggerAction", "guardKind", "guardExpression", "effectKind", "effectAction")
-                    .getOrDefault(check, check);
-                noSymbolField(m, element, prop, prop);
-            }
-            case "payloadTypes", "sourceOutput", "targetInput": {
-                String prop = Map.of("payloadTypes", "payloadType", "sourceOutput", "sourceOutputFeature",
-                    "targetInput", "targetInputFeature").get(check);
-                noSymbolField(m, element, prop, "the flow's " + prop);
-            }
-            // reads the Symbol API has no field for: unsupported, before the element is even
-            // looked up (unsupported takes precedence over not being visible)
-            case "shortName": noSymbolField(m, norm(element), "shortName", "the short name");
-            case "owner": noSymbolField(m, norm(element), "owner", "the owner");
-            case "isIndividual": noSymbolField(m, norm(element), "isIndividual", "isIndividual");
-            case "result": noSymbolField(m, norm(element), "result", "the result parameter");
-            case "subject": noSymbolField(m, norm(element), "subjectParameter", "the subject parameter");
-            case "documentation", "comments", "textualRepresentation":
-                noSymbolField(m, norm(element), check.equals("comments") ? "comment" : check, check);
-            case "isComposite", "isReference":
-                noSymbolField(m, element, check, check);
-            case "sourceFeature", "targetFeature", "relatedFeature":
-                if (unnamed != null) {
-                    abort("UNSUPPORTED: no Symbol field for " + check + "; the query API cannot address an unnamed element");
-                }
-                noSymbolField(m, element, check, check);
-            case "allSupertypes":
-                abort("UNSUPPORTED: neither the Symbol nor the query API gives the closure of supertypes");
-            case "annotatedElement":
-                abort("UNSUPPORTED: neither the Symbol nor the query API reports what a metadata usage annotates");
-            case "payloadArgument", "senderArgument", "receiverArgument", "assignedFeature":
-                abort("UNSUPPORTED: the Symbol API reports no arguments of an action");
-            case "valueKind", "valueOperator", "valueReferences", "valueText":
-                abort("UNSUPPORTED: the Symbol API reports a value only as a folded constant, with no expression structure or text");
-            case "exprKind", "instantiatedType", "argumentCount", "argumentReferences", "hasResult", "resultType", "exprFunction":
-                abort("UNSUPPORTED: the Symbol API reports neither the arguments of an action nor expression structure, "
-                    + "so no constructor expression is reachable");
-            case "loopVariable":
-                abort("UNSUPPORTED: the Symbol API has no ForLoopActionUsage::loopVariable, nor the loop's owned features in order");
-            case "inputCount":
-                abort("UNSUPPORTED: the Symbol API has no Type::input (the owned and inherited features with direction in or inout)");
-            case "isDefault":
-                abort("UNSUPPORTED: neither Symbol nor its attribute facts tell a default from a bound value");
+            case "valueText":
+                abort("UNSUPPORTED: no Symbol field nor derived property holds an expression's source text");
             case "unnamedPartCount": {
                 // unnamed part usages declared in the element, among the children the Symbol lists
                 Symbol o = sym(m, norm(through.isEmpty() ? element : through.get(through.size() - 1)));
@@ -494,20 +456,73 @@ class MatricesTest {
         if (unnamed != null) {
             // the index-th unnamed member of the metaclass declared in the element
             Symbol o = sym(m, norm(through.isEmpty() ? element : through.get(through.size() - 1)));
-            String meta = unnamed.get("metaclass").getAsString().toLowerCase(Locale.ROOT);
+            String meta = unnamed.get("metaclass").getAsString();
             int index = unnamed.get("index").getAsInt();
             String prefix = norm(element) + "::";
+            // matched on the written metaclass (the Symbol kind of an unnamed transition is actionUsage),
+            // and declared in the element: its owner as written (an unnamed element's id need not start
+            // with its owner's name, as a transition's succession's does not)
             List<Symbol> found = scopeSymbols(m, o, !through.isEmpty()).stream()
-                .filter(ch -> ch.name().isEmpty() && ch.kind().toLowerCase(Locale.ROOT).contains(meta)
-                    && (through.isEmpty() || norm(ch.id()).startsWith(prefix))).toList();
+                .filter(ch -> ch.name().isEmpty() && ch.writtenFacts().metaclass().contains(meta)
+                    && (through.isEmpty() || ch.writtenFacts().ownerId().equals(norm(element))
+                        || norm(ch.id()).startsWith(prefix))).toList();
             if (found.size() <= index) {
                 return "<unnamed " + unnamed.get("metaclass").getAsString() + " #" + index + " of " + element + " not listed>";
             }
             id = found.get(index).id();
         }
         Symbol s = sym(m, id);
+        Symbol.WrittenFacts w = s.writtenFacts();
+        boolean isDef = s.kind().toLowerCase(Locale.ROOT).endsWith("def");
+        if (DerivedReads.CHECKS.contains(check) || ((check.equals("endCount") || check.equals("endNames")) && isDef)) {
+            // a definition's end features include inherited ones (Type::endFeature); an end's reference
+            // is its ownedReferenceSubsetting (with implied relationships, #2068)
+            ElementRef ownerRef = !through.isEmpty() || unnamed != null
+                ? lookup(m, owner).map(DerivedReads::ref).orElse(null) : null;
+            return DerivedReads.of(m).check(DerivedReads.ref(s), ownerRef, c);
+        }
 
         switch (check) {
+            // written facts (Symbol fields every GetSymbol answer carries)
+            case "shortName":
+                return w.shortName().isEmpty() ? null : w.shortName();
+            case "owner":
+                return w.ownerId().isEmpty() ? null : w.ownerId();
+            case "isIndividual":
+                return w.individual().orElse(null);
+            case "isComposite":
+                return w.composite().orElse(null);
+            case "isReference":
+                return w.reference().orElse(null);
+            case "isDefault":
+                return w.value().map(v -> (Object) v.isDefault()).orElse(null);
+            case "documentation":
+                return sorted(w.documentation().stream().map(d -> d.body().strip()));
+            case "textualRepresentation":
+                return sortPairs(w.textualRepresentations().stream().map(r -> List.of(r.language(), r.body().strip())));
+            case "comments": {
+                // the comments it owns, and the ones written elsewhere `about` it: an about comment is a
+                // member of the namespace it is written in, so its annotated element ids are read. A
+                // Comment's Symbol carries no body field: its `body` is read as a derived property.
+                Map<String, String> bodies = new LinkedHashMap<>();
+                for (Symbol.Annotation a : w.comments()) bodies.put(a.id(), a.body().strip());
+                DerivedReads reads = DerivedReads.of(m);
+                for (Symbol x : tree(m, s.id().split("::")[0])) {
+                    if (x.kind().equals("comment") && x.writtenFacts().annotatedElementIds().contains(s.id())) {
+                        Object body = reads.scalar(DerivedReads.ref(x), "body");
+                        bodies.put(x.id(), body == null ? "" : body.toString().strip());
+                    }
+                }
+                return sorted(bodies.values().stream());
+            }
+            case "annotatedElement": {
+                if (s.annotatingMetadataIds().isEmpty()) return "<no annotation of " + s.id() + " readable as a Symbol>";
+                Symbol a = m.symbol(s.annotatingMetadataIds().get(0), SymbolOptions.defaults().lookup(Lookup.ELEMENT_ID));
+                return new ArrayList<>(a.writtenFacts().annotatedElementIds());
+            }
+            case "allSupertypes":
+                return sorted(m.symbol(s.id(), SymbolOptions.defaults().lookup(Lookup.ELEMENT_ID).withAllSupertypes(true))
+                    .allSupertypes().stream().map(Symbol.TypeRef::id));
             case "name":
                 return s.name();
             case "type":
@@ -575,9 +590,9 @@ class MatricesTest {
                 return metaclassOf(s.kind());
             // SysML derives both as the reference subsetting's feature, or else the usage itself
             case "performedAction", "exhibitedState": {
-                if (s.kind().equals("stateUsage"))
-                    abort("UNSUPPORTED: the Symbol API kinds an ExhibitStateUsage as stateUsage, so an exhibited state cannot be told from a state usage");
-                if (!s.kind().equals("performActionUsage") || check.equals("exhibitedState")) return null;
+                // the written metaclass tells an exhibited state from a state usage
+                if (!List.of("PerformActionUsage", "ExhibitStateUsage", "IncludeUseCaseUsage").contains(w.metaclass())
+                    || (check.equals("exhibitedState") && !w.metaclass().equals("ExhibitStateUsage"))) return null;
                 return s.specializations().stream().filter(sp -> sp.kind().equals("references"))
                     .map(sp -> (Object) sp.targetId().orElse("")).findFirst().orElse(s.id());
             }
@@ -610,18 +625,13 @@ class MatricesTest {
             case "direction":
                 // the member's direction as the Symbol reports it when listed through the port
                 return s.metadata().get("direction");
-            case "endCount", "endNames", "endReferences": {
-                if (s.kind().toLowerCase(Locale.ROOT).endsWith("def") || s.kind().endsWith("Definition")) {
-                    abort("UNSUPPORTED: the Symbol API does not mark the end features of a definition");
-                }
+            case "endCount", "endNames": {
+                // an end is marked by its written isEnd whatever its kind (an end declared in a connection
+                // body keeps its written kind)
                 List<Symbol> ends = children(m, s).stream()
-                    .filter(ch -> ch.kind().equalsIgnoreCase("connectorEnd")).toList();
+                    .filter(ch -> ch.kind().equalsIgnoreCase("connectorEnd") || ch.writtenFacts().end().orElse(false)).toList();
                 if (check.equals("endCount")) return ends.size();
-                if (check.equals("endNames")) return ends.stream().map(Symbol::name).toList();
-                // an end's reference is reported, if at all, as a subsets/references specialization
-                return ends.stream().map(e -> e.specializations().stream()
-                    .filter(sp -> sp.kind().equals("subsets") || sp.kind().equals("references"))
-                    .map(sp -> sp.targetId().orElse("")).toList()).toList();
+                return ends.stream().map(Symbol::name).toList();
             }
             case "multiplicity": {
                 if (s.multiplicity().isEmpty()) return null;
