@@ -265,6 +265,15 @@ def do_check(model, case):
                 return f"<{step} not visible through {api.qn(cur)}>"
             owner, cur = cur, nxt
         e = cur
+    return read_check(api, e, owner, case)
+
+
+def read_check(api, e, owner, case):
+    """The value of `case`'s check for the resolved element `e` (its owner along the path
+    in `owner`), every value read through `api`. Shared with the Symbol suite, which
+    resolves the element through the Symbol API and reads the properties it derives on
+    request through an Api of its own (test_matrices.SymbolReads)."""
+    check, element = case["check"], case["element"]
 
     def qn_of(prop, x=e):
         return api.qn(api.element(x, prop))

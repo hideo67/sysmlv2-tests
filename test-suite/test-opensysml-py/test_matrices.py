@@ -2,9 +2,14 @@
 
 Only the Symbol API is used: it is OpenSysML's element API, the counterpart of the
 Pilot's EMF model and sysml-toolkit's ResolvedModel (DISCUSSIONS.md, Step 5 decision).
-When the Symbol API has no field for a read, the result is unsupported, and the detail
-says whether the standard SysML v2 API & Services query API offers the property; the
-query API is consulted for that note only, never for a value.
+An element is found through the Symbol API's own lookups and listings. What a
+declaration writes of itself is read from the Symbol's written facts, and a derived
+property from the properties GetSymbol derives when the request names them
+(OpenSysML #2913; DISCUSSIONS.md, Step 76): those reads take the same route through
+the abstract syntax as suite opensysml-py-props (test_props.read_check). When the
+Symbol API offers no read, the result is unsupported, and the detail says whether the
+standard SysML v2 API & Services query API offers the property; the query API is
+consulted for that note only, never for a value.
 """
 import json
 import os
@@ -40,6 +45,75 @@ def load(model_file):
     return m
 
 
+class SymbolReads:
+    """test_props.Api with every property read through GetSymbol: the properties a Symbol
+    request names are derived for it (Symbol.derived_properties), with implied
+    relationships included in implied_view(). Built on first use (test_props imports
+    this module)."""
+    _cls = None
+    _apis = {}
+
+    @classmethod
+    def of(cls, model):
+        if cls._cls is None:
+            import test_props
+
+            class Reads(test_props.Api):
+                def implied_view(self):
+                    if self.include_implied:
+                        return self
+                    if self._with_implied is None:
+                        self._with_implied = Reads(self.model, include_implied=True)
+                    return self._with_implied
+
+                def find(self, qn):
+                    if qn not in self._found:
+                        s = self.model.get(name=qn) or self.model.get(name=norm(qn))
+                        self._found[qn] = identity(s) if s else None
+                    return self._found[qn]
+
+                def read(self, e, *names):
+                    test_props.need_id(e)
+                    missing = [n for n in names if (e.id, n) not in self._props]
+                    if missing:
+                        s = self.model.get(id=e.id, properties=missing, include_implied=self.include_implied)
+                        if s is None:
+                            raise NoSymbol(e)
+                        for p in s.derived_properties:
+                            self._props[(e.id, p.name)] = p
+                    out = []
+                    for n in names:
+                        p = self._props[(e.id, n)]
+                        if p.unsupported and p.defining_class:
+                            raise Unsupported(f"{n} of {e.metaclass}: {p.unsupported}")
+                        out.append(p)
+                    return out
+            cls._cls = Reads
+        if model.hash not in cls._apis:
+            cls._apis[model.hash] = cls._cls(model)
+        return cls._apis[model.hash]
+
+
+class NoSymbol(Exception):
+    """GetSymbol answers no symbol for an id a derived read reported."""
+
+
+def identity(s):
+    """A Symbol as the element reference a derived read gives (ElementIdentity)."""
+    return opensysml.ElementIdentity(id=s.id, qualified_name=s.id if s.name else "", metaclass=s.metaclass)
+
+
+# checks read from the properties GetSymbol derives on request (test_props.read_check)
+DERIVED_CHECKS = {
+    "entryKind", "doKind", "exitKind", "isParallel", "source", "target", "triggerPayload", "guardKind",
+    "effectKind", "payloadTypes", "sourceOutput", "targetInput", "sourceFeature", "targetFeature",
+    "relatedFeature", "result", "subject", "inputCount", "loopVariable", "payloadArgument",
+    "senderArgument", "receiverArgument", "assignedFeature", "exprKind", "instantiatedType",
+    "argumentCount", "argumentReferences", "hasResult", "resultType", "exprFunction", "valueKind",
+    "valueOperator", "valueReferences",
+}
+
+
 def norm(qn):
     """Qualified names compared without quoting: OpenSysML spells `CmdPort::~CmdPort`
     where the textual notation quotes `CmdPort::'~CmdPort'`."""
@@ -50,6 +124,25 @@ def _sym(model, element):
     s = model.get(element) or model.get(norm(element))
     assert s is not None, f"no symbol {element}"
     return s
+
+
+_trees = {}
+
+
+def _tree(model, root):
+    """Every symbol a root package owns, directly or not, by children()."""
+    key = (model.hash, root)
+    if key not in _trees:
+        out, todo, seen = [], [_sym(model, root)], set()
+        while todo:
+            cur = todo.pop()
+            if cur.id in seen:
+                continue
+            seen.add(cur.id)
+            out.append(cur)
+            todo += cur.children()
+        _trees[key] = out
+    return _trees[key]
 
 
 def _visible(s):
@@ -70,11 +163,15 @@ def _resolve(model, element, through, unnamed=None):
             cur, _ = _resolve(model, path[-1], path[:-1] or None)
             if isinstance(cur, str):
                 return cur, None
-            listed = [c for c in _visible(cur).values() if c.id.startswith(norm(element) + "::")]
+            # declared in `element`: its owner as written (an unnamed element's id need not
+            # start with its owner's name, as a transition's succession's does not)
+            listed = [c for c in _visible(cur).values()
+                      if c.owner_id == norm(element) or c.id.startswith(norm(element) + "::")]
         else:
             cur = _sym(model, element)
             listed = cur.children()
-        found = [c for c in listed if not c.name and unnamed["metaclass"].lower() in c.kind.lower()]
+        # matched on the written metaclass: the Symbol kind of an unnamed transition is actionUsage
+        found = [c for c in listed if not c.name and unnamed["metaclass"] in c.metaclass]
         if len(found) <= unnamed["index"]:
             return f"<unnamed {unnamed['metaclass']} #{unnamed['index']} of {element} not listed>", None
         return found[unnamed["index"]], cur
@@ -105,11 +202,6 @@ def is_feature_kind(kind):
     return kind not in NON_FEATURE_KINDS and not kind.endswith("Def")
 
 
-# C31: a perform action is told by its kind; an exhibited state is not
-NO_EXHIBIT_KIND = ("the Symbol API kinds an ExhibitStateUsage as stateUsage, so an exhibited state "
-                   "cannot be told from a state usage")
-
-
 def metaclass_of(kind):
     """The Symbol kind spelled as the spec metaclass: lower camel case, with `Def` for
     `Definition` and the abbreviations of KIND_WORDS expanded (`calcDef` -> `CalculationDefinition`)."""
@@ -128,19 +220,6 @@ def _multiplicity(m):
         return None
     lower = m.lower if m.lower != "" else ("0" if m.upper == "*" else m.upper)
     return f"{lower}..{m.upper}"
-
-
-def no_symbol_field(model, element, prop, what):
-    """Unsupported: the Symbol API has no field for `what`. The detail notes whether the
-    standard query API offers `prop` (consulted for this note only)."""
-    try:
-        rows = model.query(scope=[element], select=[prop])
-        offered = any(prop in r.properties for r in rows)
-    except (opensysml.errors.InvalidRequestError, opensysml.errors.OpenSysMLError):
-        offered = False
-    note = (f"available through the standard query API ({prop})" if offered
-            else "the standard query API does not offer it either")
-    return Unsupported(f"no Symbol field for {what}; {note}")
 
 
 def evaluate(model, check, element, subject):
@@ -214,55 +293,13 @@ def do_check(model, check, element, through=None, unnamed=None, via=None, subjec
         # the Symbol API's one name lookup: get(qualified name)
         s = model.get(element) or model.get(norm(element))
         return s.id if s else None
-    if check in ("isComposite", "isReference"):
-        raise no_symbol_field(model, element, check, check)
-    if check in ('entryKind', 'doKind', 'exitKind', 'isParallel', 'source', 'target', 'triggerPayload', 'guardKind', 'effectKind'):
-        prop = {'entryKind': 'entryAction', 'doKind': 'doAction', 'exitKind': 'exitAction', 'isParallel': 'isParallel', 'source': 'source', 'target': 'target', 'triggerPayload': 'triggerAction', 'guardKind': 'guardExpression', 'effectKind': 'effectAction'}[check]
-        raise no_symbol_field(model, element, prop, prop)
-    # reads the Symbol API has no field for: unsupported, before the element is even looked up
-    # (unsupported takes precedence over not being visible)
-    NO_FIELD = {"shortName": ("shortName", "the short name"), "owner": ("owner", "the owner"),
-                "isIndividual": ("isIndividual", "isIndividual"), "result": ("result", "the result parameter"),
-                "subject": ("subjectParameter", "the subject parameter")}
-    if check in NO_FIELD:
-        raise no_symbol_field(model, element, *NO_FIELD[check])
-    if check in ("documentation", "comments", "textualRepresentation"):
-        prop = {"documentation": "documentation", "comments": "comment",
-                "textualRepresentation": "textualRepresentation"}[check]
-        raise no_symbol_field(model, element, prop, check)
+    if check == "valueText":
+        raise Unsupported("no Symbol field nor derived property holds an expression's source text")
     if check == "substates":
         s, _ = _resolve(model, element, through)
         if isinstance(s, str):
             return s
         return sorted(c.name for c in s.children() if c.kind == "stateUsage")
-    if check in ("payloadTypes", "sourceOutput", "targetInput"):
-        prop = {"payloadTypes": "payloadType", "sourceOutput": "sourceOutputFeature",
-                "targetInput": "targetInputFeature"}[check]
-        raise no_symbol_field(model, element, prop, f"the flow's {prop}")
-    if check in ("sourceFeature", "targetFeature", "relatedFeature"):
-        if unnamed:
-            raise Unsupported(f"no Symbol field for {check}; the query API cannot address an unnamed element")
-        raise no_symbol_field(model, element, check, check)
-    if check in ("endNames", "endCount") and not unnamed and _sym(model, element).kind.endswith("Def"):
-        raise Unsupported("the Symbol API does not mark the end features of a definition")
-    if check == "allSupertypes":
-        raise Unsupported("neither the Symbol nor the query API gives the closure of supertypes")
-    if check == "annotatedElement":
-        raise Unsupported("neither the Symbol nor the query API reports what a metadata usage annotates")
-    if check in ("payloadArgument", "senderArgument", "receiverArgument", "assignedFeature"):
-        raise Unsupported("the Symbol API reports no arguments of an action")
-    if check in ("valueKind", "valueOperator", "valueReferences", "valueText"):
-        raise Unsupported("the Symbol API reports a value only as a folded constant, with no expression structure or text")
-    if check in ("exprKind", "instantiatedType", "argumentCount", "argumentReferences", "hasResult", "resultType",
-                 "exprFunction"):
-        raise Unsupported("the Symbol API reports neither the arguments of an action nor expression structure, "
-                          "so no constructor expression is reachable")
-    if check == "loopVariable":
-        raise Unsupported("the Symbol API has no ForLoopActionUsage::loopVariable, nor the loop's owned features in order")
-    if check == "inputCount":
-        raise Unsupported("the Symbol API has no Type::input (the owned and inherited features with direction in or inout)")
-    if check == "isDefault":
-        raise Unsupported("neither Symbol nor AttributeFacts tells a default from a bound value")
     if check == "unnamedPartCount":
         # unnamed part usages declared in `element`, among the members the Symbol lists
         if through:
@@ -277,6 +314,43 @@ def do_check(model, check, element, through=None, unnamed=None, via=None, subjec
     s, owner = _resolve(model, element, through, unnamed)
     if isinstance(s, str):
         return s
+    if check in DERIVED_CHECKS or check == "endReferences" or (
+            check in ("endCount", "endNames") and s.kind.endswith("Def")):
+        # a definition's end features include inherited ones (Type::endFeature); an end's
+        # reference is its ownedReferenceSubsetting (with implied relationships, #2068)
+        import test_props
+        case = {"check": check, "element": element, "via": via}
+        return test_props.read_check(SymbolReads.of(model), identity(s), owner and identity(owner), case)
+    # written facts (Symbol fields every GetSymbol answer carries)
+    if check == "shortName":
+        return s.short_name or None
+    if check == "owner":
+        return s.owner_id or None
+    if check in ("isIndividual", "isComposite", "isReference"):
+        return {"isIndividual": s.is_individual, "isComposite": s.is_composite,
+                "isReference": s.is_reference}[check]
+    if check == "isDefault":
+        return s.value.is_default if s.value is not None else None
+    if check == "documentation":
+        return sorted(d.body.strip() for d in s.documentation)
+    if check == "comments":
+        # the comments it owns, and the ones written elsewhere `about` it: an about comment is
+        # a member of the namespace it is written in, so its annotated_element_ids are read
+        bodies = {c.id: c.body for c in s.comments}
+        # (a Comment's Symbol carries no body field: its `body` is read as a derived property)
+        api = SymbolReads.of(model)
+        bodies.update({c.id: api.body(identity(c)) for c in _tree(model, s.id.split("::")[0])
+                       if c.kind == "comment" and s.id in (c.annotated_element_ids or [])})
+        return sorted(b.strip() for b in bodies.values())
+    if check == "textualRepresentation":
+        return sorted(([r.language, r.body.strip()] for r in s.textual_representations), key=json.dumps)
+    if check == "annotatedElement":
+        symbols = s.annotating_metadata()
+        if not symbols:
+            return f"<no annotation of {s.id} readable as a Symbol>"
+        return list(symbols[0].annotated_element_ids or [])
+    if check == "allSupertypes":
+        return sorted(t.id for t in model.get(id=s.id, all_supertypes=True).all_supertypes)
     if check == "name":
         return s.name
     if check == "type":
@@ -325,9 +399,9 @@ def do_check(model, check, element, through=None, unnamed=None, via=None, subjec
         return metaclass_of(s.kind)
     if check in ("performedAction", "exhibitedState"):
         # SysML derives both as the reference subsetting's feature, or else the usage itself
-        if s.kind == "stateUsage":
-            raise Unsupported(NO_EXHIBIT_KIND)
-        if s.kind != "performActionUsage" or check == "exhibitedState":
+        # the written metaclass tells an exhibited state from a state usage
+        if s.metaclass not in ("PerformActionUsage", "ExhibitStateUsage", "IncludeUseCaseUsage") or (
+                check == "exhibitedState" and s.metaclass != "ExhibitStateUsage"):
             return None
         refs = [sp.target_id for sp in s.specializations if sp.kind == "references"]
         return refs[0] if refs else s.id
@@ -355,14 +429,13 @@ def do_check(model, check, element, through=None, unnamed=None, via=None, subjec
         return s.metadata.get("direction")
     if check == "multiplicity":
         return _multiplicity(s.multiplicity)
-    if check in ("endCount", "endNames", "endReferences"):
-        ends = [c for c in s.children() if c.kind == "connectorEnd"]
+    if check in ("endCount", "endNames"):
+        # an end is marked by is_end whatever its kind (an end declared in a connection
+        # body keeps its written kind)
+        ends = [c for c in s.children() if c.kind == "connectorEnd" or c.is_end]
         if check == "endCount":
             return len(ends)
-        if check == "endNames":
-            return [e.name for e in ends]
-        # an end's reference is reported, if at all, as a subsets/references specialization
-        return [[sp.target_id for sp in e.specializations if sp.kind in ("subsets", "references")] for e in ends]
+        return [e.name for e in ends]
     if check == "value":
         # a feature's value is reported by its owner's attribute_facts()
         owner = owner or _sym(model, element.rsplit("::", 1)[0])
@@ -380,5 +453,9 @@ def test_case(model_file, case):
                           case.get("via"), case.get("subject"), case.get("path"), case.get("path2"))
     except Unsupported as e:
         pytest.skip(f"UNSUPPORTED: {e}")
+    except opensysml.errors.ConversionError as e:
+        actual = f"<unreadable element: {e}>"
+    except NoSymbol as e:
+        actual = f"<GetSymbol answers no symbol for {e}>"
     ok = actual == case["expect"] or actual in case.get("accept", [])
     assert ok, f"{case['check']} {case['element']}: got {actual!r}, want {case['expect']!r}"
