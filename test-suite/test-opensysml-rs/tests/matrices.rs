@@ -3,16 +3,18 @@
 //!
 //! Only the Symbol API is used: it is OpenSysML's element API, the counterpart of the
 //! Pilot's EMF model and sysml-toolkit's ResolvedModel (DISCUSSIONS.md, Step 5 decision).
-//! When the Symbol API has no field for a read, the result is unsupported, and the detail
-//! says whether the standard SysML v2 API & Services query API offers the property; the
-//! query API is consulted for that note only, never for a value.
+//! An element is found through the Symbol API's own lookups and listings. What a
+//! declaration writes of itself is read from the Symbol's written facts, and a derived
+//! property from the properties GetSymbol derives when the request names them
+//! (`SymbolOptions::properties`, OpenSysML #2913; DISCUSSIONS.md, Step 76), read as the
+//! element-properties readers read them (`Derived`).
 //!
 //! The Rust client offers the same Symbol methods as the Python client (`Model::get`,
 //! `Symbol::children`, `parts`, `attributes`, `attribute_facts`), so each read takes the
 //! same route as in the Python suite; a different result is a difference of the client.
 use opensysml::{
-    Connection, EvalOptions, Instance, Instantiation, Lookup, Magnitude, Model, ParseOptions,
-    Query, Symbol, SymbolOptions, Value as OValue,
+    Connection, ElementIdentity, ElementProperty, EvalOptions, Instance, Instantiation, Lookup,
+    Magnitude, Model, ParseOptions, PropertyValue, Symbol, SymbolOptions, Value as OValue,
 };
 use serde_json::{json, Value};
 use std::collections::HashMap;
@@ -125,10 +127,12 @@ fn resolve(
         let (cur, listed) = if let Some((through, rest)) = path.split_last() {
             let (cur, _) = resolve(m, through, rest, None)?;
             let prefix = norm(element) + "::";
+            // declared in `element`: its owner as written (an unnamed element's id need not
+            // start with its owner's name, as a transition's succession's does not)
             let listed: Vec<Symbol> = visible(m, &cur)?
                 .into_iter()
                 .map(|(_, c)| c)
-                .filter(|c| c.id().starts_with(&prefix))
+                .filter(|c| c.owner_id() == norm(element) || c.id().starts_with(&prefix))
                 .collect();
             (cur, listed)
         } else {
@@ -138,9 +142,8 @@ fn resolve(
         };
         let found: Vec<Symbol> = listed
             .into_iter()
-            .filter(|c| {
-                c.name().is_empty() && c.kind().to_lowercase().contains(&metaclass.to_lowercase())
-            })
+            // matched on the written metaclass: the Symbol kind of an unnamed transition is actionUsage
+            .filter(|c| c.name().is_empty() && c.metaclass().contains(metaclass.as_str()))
             .collect();
         return match found.get(*index) {
             Some(s) => Ok((s.clone(), Some(cur))),
@@ -191,21 +194,6 @@ fn metaclass_of(kind: &str) -> String {
         Some(c) => c.to_uppercase().chain(chars).collect(),
         None => kind,
     }
-}
-
-/// Unsupported: the Symbol API has no field for `what`. The detail notes whether the
-/// standard query API offers `prop` (consulted for this note only).
-fn no_symbol_field(m: &Model, element: &str, prop: &str, what: &str) -> Stop {
-    let offered = m
-        .query(&Query::new().scope([element]).select([prop]))
-        .map(|rows| rows.iter().any(|r| r.properties.contains_key(prop)))
-        .unwrap_or(false);
-    let note = if offered {
-        format!("available through the standard query API ({prop})")
-    } else {
-        "the standard query API does not offer it either".into()
-    };
-    Unsupported(format!("no Symbol field for {what}; {note}"))
 }
 
 fn magnitude(m: &Magnitude) -> Value {
@@ -385,33 +373,6 @@ fn check(ctx: &mut Ctx, m: &Model, c: &Value) -> R<Value> {
                 Err(e) => Err(e.into()),
             };
         }
-        "isComposite" | "isReference" => return Err(no_symbol_field(m, element, check, check)),
-        "entryKind" | "doKind" | "exitKind" | "isParallel" | "source" | "target"
-        | "triggerPayload" | "guardKind" | "effectKind" => {
-            let prop = match check {
-                "entryKind" => "entryAction",
-                "doKind" => "doAction",
-                "exitKind" => "exitAction",
-                "triggerPayload" => "triggerAction",
-                "guardKind" => "guardExpression",
-                "effectKind" => "effectAction",
-                other => other,
-            };
-            return Err(no_symbol_field(m, element, prop, prop));
-        }
-        // reads the Symbol API has no field for: unsupported, before the element is even
-        // looked up (unsupported takes precedence over not being visible)
-        "shortName" => return Err(no_symbol_field(m, element, "shortName", "the short name")),
-        "owner" => return Err(no_symbol_field(m, element, "owner", "the owner")),
-        "isIndividual" => return Err(no_symbol_field(m, element, "isIndividual", "isIndividual")),
-        "result" => return Err(no_symbol_field(m, element, "result", "the result parameter")),
-        "subject" => {
-            return Err(no_symbol_field(m, element, "subjectParameter", "the subject parameter"))
-        }
-        "documentation" | "comments" | "textualRepresentation" => {
-            let prop = if check == "comments" { "comment" } else { check };
-            return Err(no_symbol_field(m, element, prop, check));
-        }
         "substates" => {
             let (s, _) = resolve(m, element, &path, None)?;
             let names = s
@@ -422,73 +383,9 @@ fn check(ctx: &mut Ctx, m: &Model, c: &Value) -> R<Value> {
                 .collect();
             return Ok(json!(sorted::<String>(names)));
         }
-        "payloadTypes" | "sourceOutput" | "targetInput" => {
-            let prop = match check {
-                "payloadTypes" => "payloadType",
-                "sourceOutput" => "sourceOutputFeature",
-                _ => "targetInputFeature",
-            };
-            return Err(no_symbol_field(m, element, prop, &format!("the flow's {prop}")));
-        }
-        "sourceFeature" | "targetFeature" | "relatedFeature" => {
-            if unnamed.is_some() {
-                return Err(Unsupported(format!(
-                    "no Symbol field for {check}; the query API cannot address an unnamed element"
-                )));
-            }
-            return Err(no_symbol_field(m, element, check, check));
-        }
-        "endNames" | "endCount" if unnamed.is_none() && sym(m, element)?.kind().ends_with("Def") => {
+        "valueText" => {
             return Err(Unsupported(
-                "the Symbol API does not mark the end features of a definition".into(),
-            ));
-        }
-        "allSupertypes" => {
-            return Err(Unsupported(
-                "neither the Symbol nor the query API gives the closure of supertypes".into(),
-            ))
-        }
-        "annotatedElement" => {
-            return Err(Unsupported(
-                "neither the Symbol nor the query API reports what a metadata usage annotates"
-                    .into(),
-            ))
-        }
-        "payloadArgument" | "senderArgument" | "receiverArgument" | "assignedFeature" => {
-            return Err(Unsupported("the Symbol API reports no arguments of an action".into()))
-        }
-        "valueKind" | "valueOperator" | "valueReferences" | "valueText" => {
-            return Err(Unsupported(
-                "the Symbol API reports a value only as a folded constant, with no expression \
-                 structure or text"
-                    .into(),
-            ))
-        }
-        "exprKind" | "instantiatedType" | "argumentCount" | "argumentReferences" | "hasResult"
-        | "resultType" | "exprFunction" => {
-            return Err(Unsupported(
-                "the Symbol API reports neither the arguments of an action nor expression \
-                 structure, so no constructor expression is reachable"
-                    .into(),
-            ))
-        }
-        "loopVariable" => {
-            return Err(Unsupported(
-                "the Symbol API has no ForLoopActionUsage::loopVariable, nor the loop's owned \
-                 features in order"
-                    .into(),
-            ))
-        }
-        "inputCount" => {
-            return Err(Unsupported(
-                "the Symbol API has no Type::input (the owned and inherited features with direction \
-                 in or inout)"
-                    .into(),
-            ))
-        }
-        "isDefault" => {
-            return Err(Unsupported(
-                "neither Symbol nor AttributeFacts tells a default from a bound value".into(),
+                "no Symbol field nor derived property holds an expression's source text".into(),
             ))
         }
         "unnamedPartCount" => {
@@ -516,10 +413,64 @@ fn check(ctx: &mut Ctx, m: &Model, c: &Value) -> R<Value> {
 
     let (s, owner) = resolve(m, element, &path, unnamed.as_ref())?;
     let meta = s.metadata();
+    if DERIVED_CHECKS.contains(&check)
+        || (matches!(check, "endCount" | "endNames") && s.kind().ends_with("Def"))
+    {
+        // a definition's end features include inherited ones (Type::endFeature); an end's
+        // reference is its ownedReferenceSubsetting (with implied relationships, #2068)
+        return Derived::new(m, false).check(check, &identity(&s));
+    }
+    let opt = |v: Option<bool>| v.map_or(Value::Null, |b| json!(b));
     let names = |v: Vec<Symbol>| -> Value {
         json!(sorted(v.iter().map(|c| c.name().to_string()).collect::<Vec<_>>()))
     };
     Ok(match check {
+        // written facts (Symbol fields every GetSymbol answer carries)
+        "shortName" => if s.short_name().is_empty() { Value::Null } else { json!(s.short_name()) },
+        "owner" => if s.owner_id().is_empty() { Value::Null } else { json!(s.owner_id()) },
+        "isIndividual" => opt(s.is_individual()),
+        "isComposite" => opt(s.is_composite()),
+        "isReference" => opt(s.is_reference()),
+        "isDefault" => s.declared_value().map_or(Value::Null, |v| json!(v.is_default)),
+        "documentation" => json!(sorted(
+            s.documentation().into_iter().map(|d| d.body.trim().to_string()).collect::<Vec<_>>()
+        )),
+        "textualRepresentation" => json!(sorted(
+            s.textual_representations()
+                .into_iter()
+                .map(|r| [r.language, r.body.trim().to_string()])
+                .collect::<Vec<_>>()
+        )),
+        "comments" => {
+            // the comments it owns, and the ones written elsewhere `about` it: an about comment
+            // is a member of the namespace it is written in, so its annotated element ids are
+            // read. A Comment's Symbol carries no body field: its `body` is read as a derived
+            // property.
+            let mut bodies: Vec<(String, String)> =
+                s.comments().into_iter().map(|c| (c.id, c.body.trim().to_string())).collect();
+            let root = s.id().split("::").next().unwrap_or("").to_string();
+            let mut d = Derived::new(m, false);
+            for x in tree(m, &root)? {
+                if x.kind() == "comment"
+                    && x.annotated_element_ids().iter().any(|a| a == s.id())
+                    && !bodies.iter().any(|(id, _)| id == x.id())
+                {
+                    let b = d.scalar(&identity(&x), "body")?;
+                    bodies.push((x.id().to_string(), b.as_str().unwrap_or("").trim().to_string()));
+                }
+            }
+            json!(sorted(bodies.into_iter().map(|(_, b)| b).collect::<Vec<_>>()))
+        }
+        "annotatedElement" => match s.annotating_metadata()?.first() {
+            None => json!(format!("<no annotation of {} readable as a Symbol>", s.id())),
+            Some(a) => json!(a.annotated_element_ids()),
+        },
+        "allSupertypes" => {
+            let opts = SymbolOptions { lookup: Lookup::ElementId, all_supertypes: true, ..Default::default() };
+            json!(sorted(
+                m.symbol_with(s.id(), &opts)?.all_supertypes().into_iter().map(|t| t.id).collect::<Vec<_>>()
+            ))
+        }
         "name" => json!(s.name()),
         "type" => match s.type_facts() {
             None => return Err(Unsupported("no type_facts".into())),
@@ -626,14 +577,11 @@ fn check(ctx: &mut Ctx, m: &Model, c: &Value) -> R<Value> {
         "kind" => json!(metaclass_of(s.kind())),
         // SysML derives both as the reference subsetting's feature, or else the usage itself
         "performedAction" | "exhibitedState" => {
-            if s.kind() == "stateUsage" {
-                return Err(Unsupported(
-                    "the Symbol API kinds an ExhibitStateUsage as stateUsage, so an exhibited state \
-                     cannot be told from a state usage"
-                        .into(),
-                ));
-            }
-            if s.kind() != "performActionUsage" || check == "exhibitedState" {
+            // the written metaclass tells an exhibited state from a state usage
+            let mc = s.metaclass();
+            if !matches!(mc, "PerformActionUsage" | "ExhibitStateUsage" | "IncludeUseCaseUsage")
+                || (check == "exhibitedState" && mc != "ExhibitStateUsage")
+            {
                 Value::Null
             } else {
                 match s.specializations().into_iter().find(|sp| sp.kind == "references") {
@@ -694,25 +642,17 @@ fn check(ctx: &mut Ctx, m: &Model, c: &Value) -> R<Value> {
                 json!(format!("{lower}..{}", mu.upper))
             }
         },
-        "endCount" | "endNames" | "endReferences" => {
+        "endCount" | "endNames" => {
+            // an end is marked by is_end whatever its kind (an end declared in a connection
+            // body keeps its written kind)
             let ends: Vec<Symbol> = s
                 .children()?
                 .into_iter()
-                .filter(|c| c.kind() == "connectorEnd")
+                .filter(|c| c.kind() == "connectorEnd" || c.is_end() == Some(true))
                 .collect();
             match check {
                 "endCount" => json!(ends.len()),
-                "endNames" => json!(ends.iter().map(|e| e.name()).collect::<Vec<_>>()),
-                // an end's reference is reported, if at all, as a subsets/references specialization
-                _ => json!(ends
-                    .iter()
-                    .map(|e| e
-                        .specializations()
-                        .into_iter()
-                        .filter(|sp| sp.kind == "subsets" || sp.kind == "references")
-                        .map(|sp| sp.target_id)
-                        .collect::<Vec<_>>())
-                    .collect::<Vec<_>>()),
+                _ => json!(ends.iter().map(|e| e.name()).collect::<Vec<_>>()),
             }
         }
         "value" => {
@@ -837,4 +777,311 @@ fn write_csv(rows: &[[String; 5]]) {
         out.push('\n');
     }
     fs::write(dir.join(format!("{SUITE}.csv")), out).unwrap();
+}
+
+/// The derived properties GetSymbol answers when the request names them
+/// (`SymbolOptions::properties`, OpenSysML #2913), read for the checks no Symbol field answers.
+/// Each read takes the same route through the abstract syntax as the element-properties
+/// readers (test-opensysml-py/test_props.py, read_check); only those checks are ported here.
+struct Derived<'m> {
+    m: &'m Model,
+    implied: bool,
+    props: HashMap<(String, String), ElementProperty>,
+}
+
+/// The checks read from derived properties.
+const DERIVED_CHECKS: [&str; 34] = ["entryKind", "doKind", "exitKind", "isParallel", "source",
+    "target", "triggerPayload", "guardKind", "effectKind", "payloadTypes", "sourceOutput",
+    "targetInput", "sourceFeature", "targetFeature", "relatedFeature", "result", "subject",
+    "inputCount", "loopVariable", "payloadArgument", "senderArgument", "receiverArgument",
+    "assignedFeature", "exprKind", "instantiatedType", "argumentCount", "argumentReferences",
+    "hasResult", "resultType", "exprFunction", "valueKind", "valueOperator", "valueReferences",
+    "endReferences"];
+
+/// A Symbol as the element reference a derived read gives.
+fn identity(s: &Symbol) -> ElementIdentity {
+    ElementIdentity {
+        id: s.id().to_string(),
+        qualified_name: if s.name().is_empty() { String::new() } else { s.id().to_string() },
+        metaclass: s.metaclass().to_string(),
+    }
+}
+
+type E = Option<ElementIdentity>;
+
+impl<'m> Derived<'m> {
+    fn new(m: &'m Model, implied: bool) -> Self {
+        Derived { m, implied, props: HashMap::new() }
+    }
+
+    fn read(&mut self, e: &ElementIdentity, name: &str) -> R<ElementProperty> {
+        let key = (e.id.clone(), name.to_string());
+        if !self.props.contains_key(&key) {
+            let opts = SymbolOptions {
+                lookup: Lookup::ElementId,
+                properties: vec![name.to_string()],
+                include_implied: self.implied,
+                ..Default::default()
+            };
+            let s = match self.m.symbol_with(&e.id, &opts) {
+                Ok(s) => s,
+                Err(opensysml::Error::Model(_)) => {
+                    return Err(answer(format!("<GetSymbol answers no symbol for {} {}>", e.metaclass, e.id)))
+                }
+                Err(err) => return Err(err.into()),
+            };
+            for p in s.properties() {
+                self.props.insert((e.id.clone(), p.name.clone()), p);
+            }
+        }
+        let p = self.props.get(&key).cloned().ok_or_else(|| Error(format!("no entry for {name} of {}", e.id)))?;
+        if !p.unsupported.is_empty() && !p.defining_class.is_empty() {
+            return Err(Unsupported(format!("{name} of {}: {}", e.metaclass, p.unsupported)));
+        }
+        Ok(p)
+    }
+
+    fn elements(&mut self, e: &ElementIdentity, name: &str) -> R<Vec<ElementIdentity>> {
+        Ok(self.read(e, name)?.elements().into_iter().cloned().collect())
+    }
+
+    fn element(&mut self, e: &E, name: &str) -> R<E> {
+        match e {
+            None => Ok(None),
+            Some(e) => Ok(self.elements(e, name)?.into_iter().next()),
+        }
+    }
+
+    fn scalar(&mut self, e: &ElementIdentity, name: &str) -> R<Value> {
+        Ok(match self.read(e, name)?.value() {
+            None => Value::Null,
+            Some(PropertyValue::String(s)) => json!(s),
+            Some(PropertyValue::Bool(b)) => json!(b),
+            Some(PropertyValue::Int(i)) => json!(i),
+            Some(PropertyValue::Real(r)) => json!(r),
+            Some(PropertyValue::Number(n)) => n.parse::<f64>().map_or(json!(n), |x| json!(x)),
+            Some(PropertyValue::Element(x)) => json!(x.qualified_name),
+        })
+    }
+
+    fn qn(e: &E) -> Value {
+        match e {
+            Some(e) if !e.qualified_name.is_empty() => json!(e.qualified_name),
+            _ => Value::Null,
+        }
+    }
+
+    fn qn_of(&mut self, e: &E, prop: &str) -> R<Value> {
+        Ok(Self::qn(&self.element(e, prop)?))
+    }
+
+    /// A referenced feature as its chainingFeatures' qualified names (one if not a chain).
+    fn chain_form(&mut self, f: &ElementIdentity) -> R<Vec<Value>> {
+        let chain = self.elements(f, "chainingFeature")?;
+        let parts = if chain.is_empty() { vec![f.clone()] } else { chain };
+        Ok(parts.into_iter().map(|p| Self::qn(&Some(p))).collect())
+    }
+
+    /// The value expression of the feature's owned FeatureValue.
+    fn value_expr(&mut self, e: &ElementIdentity) -> R<E> {
+        let fv = self.elements(e, "ownedMembership")?.into_iter().find(|m| m.metaclass == "FeatureValue");
+        self.element(&fv, "value")
+    }
+
+    /// Referenced features of an expression, left to right, each in chain form.
+    fn references(&mut self, x: &ElementIdentity) -> R<Vec<Vec<Value>>> {
+        if x.metaclass == "FeatureReferenceExpression" {
+            return Ok(match self.element(&Some(x.clone()), "referent")? {
+                Some(f) => vec![self.chain_form(&f)?],
+                None => vec![],
+            });
+        }
+        if x.metaclass == "FeatureChainExpression" {
+            let args = self.elements(x, "argument")?;
+            let mut chain = vec![];
+            if let Some(a) = args.first() {
+                if let Some(last) = self.references(a)?.pop() {
+                    chain = last;
+                }
+            }
+            if let Some(t) = self.element(&Some(x.clone()), "targetFeature")? {
+                chain.extend(self.chain_form(&t)?);
+            }
+            return Ok(vec![chain]);
+        }
+        let mut out = vec![];
+        for a in self.elements(x, "argument")? {
+            out.extend(self.references(&a)?);
+        }
+        Ok(out)
+    }
+
+    /// The value of the case's check for element e.
+    fn check(&mut self, check: &str, e: &ElementIdentity) -> R<Value> {
+        let se = Some(e.clone());
+        Ok(match check {
+            "isParallel" => self.scalar(e, check)?,
+            "entryKind" | "doKind" | "exitKind" | "guardKind" | "effectKind" => {
+                let prop = match check {
+                    "entryKind" => "entryAction",
+                    "doKind" => "doAction",
+                    "exitKind" => "exitAction",
+                    "guardKind" => "guardExpression",
+                    _ => "effectAction",
+                };
+                self.element(&se, prop)?.map_or(Value::Null, |a| json!(a.metaclass))
+            }
+            "source" | "target" => self.qn_of(&se, check)?,
+            "triggerPayload" => {
+                let acc = self.element(&se, "triggerAction")?;
+                let p = self.element(&acc, "payloadParameter")?;
+                if p.is_some() { self.qn_of(&p, "type")? } else { Value::Null }
+            }
+            "payloadTypes" => {
+                let mut out: Vec<String> = self
+                    .elements(e, "payloadType")?
+                    .into_iter()
+                    .map(|t| t.qualified_name)
+                    .collect();
+                out.sort();
+                json!(out)
+            }
+            "sourceOutput" | "targetInput" => {
+                let prop = if check == "sourceOutput" { "sourceOutputFeature" } else { "targetInputFeature" };
+                let f = self.element(&se, prop)?;
+                let mut target = Value::Null;
+                if let Some(f) = f {
+                    for r in self.elements(&f, "ownedRedefinition")? {
+                        let t = self.qn_of(&Some(r), "redefinedFeature")?;
+                        if !t.is_null() {
+                            target = t;
+                        }
+                    }
+                }
+                target
+            }
+            "result" | "subject" => {
+                let p = self.element(&se, if check == "result" { "result" } else { "subjectParameter" })?;
+                match p {
+                    Some(p) => self.scalar(&p, "name")?,
+                    None => Value::Null,
+                }
+            }
+            "inputCount" => json!(self.elements(e, "input")?.len()),
+            "loopVariable" => {
+                // SysML derives ForLoopActionUsage::loopVariable as the first ownedFeature, if a ReferenceUsage
+                if e.metaclass != "ForLoopActionUsage" {
+                    return Ok(Value::Null);
+                }
+                match self.element(&se, "ownedFeature")? {
+                    Some(f) if f.metaclass == "ReferenceUsage" => Self::qn(&Some(f)),
+                    _ => Value::Null,
+                }
+            }
+            "payloadArgument" | "senderArgument" | "receiverArgument" => match self.element(&se, check)? {
+                Some(x) => json!(self.references(&x)?),
+                None => Value::Null,
+            },
+            "assignedFeature" => match self.element(&se, "referent")? {
+                Some(f) => json!(self.chain_form(&f)?),
+                None => Value::Null,
+            },
+            "exprKind" | "instantiatedType" | "argumentCount" | "argumentReferences" | "hasResult"
+            | "resultType" | "exprFunction" => {
+                let x = if e.metaclass == "SendActionUsage" {
+                    self.element(&se, "payloadArgument")?
+                } else {
+                    self.value_expr(e)?
+                };
+                let Some(x) = x else { return Ok(Value::Null) };
+                let sx = Some(x.clone());
+                match check {
+                    "exprKind" => json!(x.metaclass),
+                    "instantiatedType" => self.qn_of(&sx, "instantiatedType")?,
+                    "exprFunction" => self.qn_of(&sx, "function")?,
+                    "argumentCount" => json!(self.elements(&x, "argument")?.len()),
+                    "argumentReferences" => {
+                        let mut out = vec![];
+                        for a in self.elements(&x, "argument")? {
+                            out.extend(self.references(&a)?);
+                        }
+                        json!(out)
+                    }
+                    _ => {
+                        let r = self.element(&sx, "result")?;
+                        if check == "hasResult" {
+                            json!(r.is_some())
+                        } else if r.is_some() {
+                            self.qn_of(&r, "type")?
+                        } else {
+                            Value::Null
+                        }
+                    }
+                }
+            }
+            "valueKind" | "valueOperator" | "valueReferences" => {
+                let Some(x) = self.value_expr(e)? else { return Ok(Value::Null) };
+                match check {
+                    "valueKind" => json!(x.metaclass),
+                    "valueOperator" => self.scalar(&x, "operator")?,
+                    _ => json!(self.references(&x)?),
+                }
+            }
+            "endCount" | "endNames" => {
+                let prop = if e.metaclass.ends_with("Definition") { "endFeature" } else { "connectorEnd" };
+                let ends = self.elements(e, prop)?;
+                if check == "endCount" {
+                    json!(ends.len())
+                } else {
+                    let mut out = vec![];
+                    for x in ends {
+                        out.push(self.scalar(&x, "name")?);
+                    }
+                    json!(out)
+                }
+            }
+            "endReferences" => {
+                // an unwritten end's ReferenceSubsetting is an implied relationship (#2068): only
+                // the end's own reference is read with implied relationships included
+                let mut ia = Derived::new(self.m, true);
+                let mut out = vec![];
+                for end in self.elements(e, "connectorEnd")? {
+                    let rs = ia.element(&Some(end), "ownedReferenceSubsetting")?;
+                    let f = ia.element(&rs, "referencedFeature")?;
+                    out.push(match f {
+                        Some(f) => json!(self.chain_form(&f)?),
+                        None => Value::Null,
+                    });
+                }
+                json!(out)
+            }
+            "sourceFeature" => match self.element(&se, "sourceFeature")? {
+                Some(f) => json!(self.chain_form(&f)?),
+                None => Value::Null,
+            },
+            "targetFeature" | "relatedFeature" => {
+                let mut out = vec![];
+                for f in self.elements(e, check)? {
+                    out.push(self.chain_form(&f)?);
+                }
+                json!(out)
+            }
+            other => return Err(Error(format!("not a derived check: {other}"))),
+        })
+    }
+}
+
+/// Every symbol a root package owns, directly or not, by children().
+fn tree(m: &Model, root: &str) -> R<Vec<Symbol>> {
+    let mut out = vec![];
+    let mut seen = std::collections::HashSet::new();
+    let mut todo = vec![sym(m, root)?];
+    while let Some(cur) = todo.pop() {
+        if !seen.insert(cur.id().to_string()) {
+            continue;
+        }
+        todo.extend(cur.children()?);
+        out.push(cur);
+    }
+    Ok(out)
 }
