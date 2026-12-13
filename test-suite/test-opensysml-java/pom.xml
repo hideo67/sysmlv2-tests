@@ -9,7 +9,7 @@
     <!-- the OpenSysML Java client built from the local checkout and installed into the
          local repository (`mvn -f OpenSysML/client/java/pom.xml install`); the test
          checks that the jar on the class path is that build, not a released one -->
-    <opensysml.version>0.12.1</opensysml.version>
+    <opensysml.version>0.13.0</opensysml.version>
     <opensysml.dir>${project.basedir}/../../OpenSysML</opensysml.dir>
   </properties>
   <dependencies>

@@ -33,8 +33,11 @@ run_suite() {
     opensysml-ts)     cd test-opensysml-ts && OPENSYSML_TS_BACKEND=grpc node matrices.ts ;;
     opensysml-ts-wasm)
                       cd test-opensysml-ts && OPENSYSML_TS_BACKEND=wasm node matrices.ts ;;
-    opensysml-java)   cd test-opensysml-java &&
-                      JAVA_HOME=$JDK21 PATH=$JDK21/bin:$PATH mvn -B test ;;
+    opensysml-java)   # the client version the checkout builds (build-opensysml.sh java installs it),
+                      # so a release bump in OpenSysML cannot leave the suite on an older install
+                      v=$(sed -n 's:^  <version>\(.*\)</version>$:\1:p' ../OpenSysML/client/java/pom.xml | head -1)
+                      cd test-opensysml-java &&
+                      JAVA_HOME=$JDK21 PATH=$JDK21/bin:$PATH mvn -B test -Dopensysml.version="$v" ;;
     opensysml-dotnet|opensysml-dotnet-props)
                       # dotnet run builds the suite, and the client from the checkout, when stale
                       cd test-opensysml-dotnet && DOTNET_CLI_TELEMETRY_OPTOUT=1 DOTNET_NOLOGO=1 \
