@@ -28,7 +28,7 @@ xychart-beta
     title "OpenSysML, Symbol API (opensysml-py)"
     x-axis ["11-06", "11-07", "11-08", "11-09", "11-10", "11-11", "11-13", "11-14", "v1.0.0", "11-16", "11-17", "11-18", "v1.0.1", "11-19", "11-20", "11-21", "v1.1.0", "v1.2.0", "v1.3.0", "11-26", "v1.4.0", "11-27", "v1.5.0", "11-28", "v1.6.0", "12-02", "12-03", "v1.6.1", "12-04", "12-05", "v1.6.2", "v1.7.0", "v1.7.1", "12-13"]
     y-axis "fail + error" 0 --> 313
-    line [285, 231, 206, 221, 213, 213, 213, 185, 85, 85, 85, 85, 75, 75, 75, 75, 75, 75, 75, 75, 75, 75, 75, 75, 75, 75, 41, 41, 41, 41, 41, 56, 56, 56]
+    line [285, 231, 206, 221, 213, 213, 213, 185, 85, 85, 85, 85, 75, 75, 75, 75, 75, 75, 75, 75, 75, 75, 75, 75, 75, 75, 41, 41, 41, 41, 41, 56, 56, 15]
 ```
 
 ```mermaid
@@ -56,7 +56,8 @@ Newest first. The suite columns give fail + error; – means the suite did not e
 
 |date|snapshot|release|cases|OpenSysML|sysml-toolkit|Pilot|py-props|go-props|py|go|rs|ts|ts-wasm|java|dotnet-props|dotnet|toolkit|toolkit-checked|Pilot|what changed|
 |--|--|--|--:|--|--|--|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--|
-|2026-12-13|working tree||2143|`1515e1ba5b`|`v0.13.0`|`82d26f18a7`|3|3|56|56|66|66|66|66|3|66|98|183|0|this snapshot (written with it, not yet committed)|
+|2026-12-13|working tree||2143|`1515e1ba5b`|`v0.13.0`|`82d26f18a7`|3|3|15|15|25|37|66|25|3|25|98|183|0|this snapshot (written with it, not yet committed)|
+|2026-12-13|[`4c76c6a`](https://github.com/hideo67/sysmlv2-tests/commit/4c76c6aaf1cf77c6f132b49fa46204f740b19dc2)||2143|`1515e1ba5b`|`v0.13.0`|`82d26f18a7`|3|3|56|56|66|66|66|66|3|66|98|183|0|OpenSysML at 1515e1ba5b (#2851, #2977, #3001); props +6, census unanswered 21 -> 8. DISCUSSIONS Step 75.|
 |2026-12-07|[`7bbb952`](https://github.com/hideo67/sysmlv2-tests/commit/7bbb95275f1e7789d44122ad3495ae76539c5fd4)|[v1.7.1](https://github.com/hideo67/sysmlv2-tests/releases/tag/v1.7.1)|2143|`62a38fdd54`|`v0.13.0`|`82d26f18a7`|6|6|56|56|66|66|66|66|6|66|98|183|0|OpenSysML at 62a38fdd54 (#2804, #2923); no case moved, census unchanged. DISCUSSIONS Step 74.|
 |2026-12-07|[`cbbde5d`](https://github.com/hideo67/sysmlv2-tests/commit/cbbde5d500c6e54507db7e402edd409993486a22)||2143|`8d9b21b907`|`v0.13.0`|`82d26f18a7`|6|6|56|56|66|66|66|66|6|66|98|183|0|OpenSysML at 8d9b21b907 (#2849 fixes #2927); no case moved, census unanswered 8 -> 6. DISCUSSIONS Step 73.|
 |2026-12-06|[`57bcee3`](https://github.com/hideo67/sysmlv2-tests/commit/57bcee3e0a25a9e4f9ebb36cb5605273d481a63a)|[v1.7.0](https://github.com/hideo67/sysmlv2-tests/releases/tag/v1.7.0)|2143|`73048ef662`|`v0.13.0`|`82d26f18a7`|6|6|56|56|66|66|66|66|6|66|98|183|0|B20 ownedFeatureNames (+15, 2143 cases); the message's events fail in every OpenSysML suite.|

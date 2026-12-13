@@ -216,13 +216,24 @@ the results are written for; `run-all.sh` sets it. The OpenSysML Go suite is
 split the same way: `opensysml-go` and `opensysml-go-props`
 (`props_test.go`), selected by `OPENSYSML_GO_SUITE`.
 
+A Symbol suite finds an element through the Symbol API's own lookups and
+listings. It reads what a declaration writes of itself from the Symbol's
+written facts, and a derived property from the properties GetSymbol derives
+when the request names them (OpenSysML #2913). Those reads follow the same
+route through the abstract syntax as the props suites: the Python, Go and .NET
+Symbol suites call the props reader's own code, and the Java, Rust and
+TypeScript suites carry a port of it (DISCUSSIONS.md, Step 76).
+
 The OpenSysML TypeScript client is also run twice, from test-opensysml-ts:
 `opensysml-ts` over the local `sysml-grpc` (`connect()`), and
 `opensysml-ts-wasm` over the local `sysml-wasm.wasm` module with no service
 process (`connectWasm()`). The environment variable `OPENSYSML_TS_BACKEND`
 (`grpc` or `wasm`) selects the backend. The WebAssembly module serves no
-`Query`, so the notes on unsupported reads say so instead of naming what the
-query API offers.
+`Query` and no derived read on a Symbol, so those reads are unsupported there,
+and the notes on unsupported reads say so instead of naming what the query API
+offers. The TypeScript client does not bind the Symbol's written facts, so the
+reads the other Symbol suites take from them are unsupported in both
+TypeScript suites.
 
 The OpenSysML .NET client is run twice, from test-opensysml-dotnet, like the
 Python and Go clients: `opensysml-dotnet` reads through the Symbol API

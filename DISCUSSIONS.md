@@ -3580,6 +3580,81 @@ different values go from 10206 to 9695. The Step 72 `Feature::type` and
 `Element::owner` (#2929), `Step::parameter` and `Feature::featuringType`
 are unchanged.
 
+## Step 76: the Symbol suites read written facts and derived properties (#2913)
+OpenSysML #2913 (merged 2026-12-07) splits what a Symbol read can answer in
+two. Written facts come on every Symbol (`symbol_written_facts`): short name,
+owner id, metaclass, `isIndividual`, `isComposite`, `isReference`, `isEnd`,
+the declared value (`isDefault`, `isInitial`, expression id), documentation,
+comments, textual representations and annotated element ids. Derived
+properties are answered only when the request names them
+(`symbol_derived_reads`), by the reader GetElementProperties uses, together
+with the closure of supertypes (`all_supertypes`). The PR maps 1,126 of the
+Symbol suites' 1,146 unsupported cases to one of these reads.
+
+Decision. The Step 5 rule stands: the Symbol suites read OpenSysML through the
+Symbol API only. GetSymbol with named properties is a Symbol read, so the
+suites now use it:
+- An element is still found through the Symbol API's own lookups and
+  listings, as before. An unnamed member is now matched on its written
+  metaclass (the Symbol kind of an unnamed transition is `actionUsage`), and
+  on its written owner (a transition's succession has an id of its own, not
+  under the transition's name).
+- What a declaration writes of itself is read from the written facts. An end
+  is marked by `isEnd` whatever its kind, which answers the body-declared
+  ends (B13-106..129). A comment `about` an element is found by its
+  annotated element ids; a Comment's Symbol has no body field, so its `body`
+  is a derived read. `exhibitedState` reads the written metaclass.
+- Every derived property is read as the props suites read it. The Python,
+  Go and .NET Symbol suites call the props reader's own code over a reader
+  whose reads go through GetSymbol. Java, Rust and TypeScript have no props
+  suite, so they carry a port of that code for the checks no Symbol field
+  answers. End references, and the end features of a definition, are
+  derived reads too.
+- Only an expression's source text (`valueText`, 20 cases) has no read; the
+  props suites report it unsupported as well.
+
+Two clients fall short. The TypeScript client binds the derived reads but
+not the written facts (OpenSysML's own client-parity table says so), so
+those reads are unsupported in both TypeScript suites, with that reason. To
+match an unnamed member it reads the element's metaclass through its owning
+relationship instead. sysml-wasm serves no derived read, so opensysml-ts-wasm
+keeps its old reads and outcomes; only the reasons changed.
+
+Harness fix. The Java suite pinned client 0.12.1. OpenSysML released 0.13.0
+on 2026-11-24, so since then the suite compiled against the 0.12.1 install
+of 2026-11-25. The local-build guard compared that install with a stale
+0.12.1 jar in `target/`, so it did not catch this. `run-all.sh` now passes
+the version the checkout's pom states. The old reader gives the same
+outcomes on 0.13.0 as on 0.12.1, so no earlier snapshot is wrong.
+
+Results at OpenSysML `1515e1ba5b` (pass / fail / unsupported):
+
+| suite | Step 75 | Step 76 |
+|--|--:|--:|
+| opensysml-py | 941 / 56 / 1146 | 2105 / 15 / 23 |
+| opensysml-go | 941 / 56 / 1146 | 2105 / 15 / 23 |
+| opensysml-java | 931 / 66 / 1146 | 2095 / 25 / 23 |
+| opensysml-dotnet | 931 / 66 / 1146 | 2095 / 25 / 23 |
+| opensysml-rs | 925 / 66 / 1152 | 2089 / 25 / 29 |
+| opensysml-ts | 931 / 66 / 1146 | 1904 / 37 / 202 |
+| opensysml-ts-wasm | 925 / 66 / 1152 | 925 / 66 / 1152 |
+
+No case moved off pass in any suite. The props suites, the census and the
+other MDKs are unchanged.
+
+What fails now:
+- Every Symbol suite fails B20-091..105 `ownedFeatureNames`. A flow's
+  children do not list its `payload`, and a message's children are its two
+  unnamed events (the props suites fail only B20-103..105, #2928). Not
+  reported yet.
+- Java, .NET, Rust and TypeScript also fail ten A30 `direction` cases. Their
+  adapters read a port's member without `member_of`, as before.
+- TypeScript also fails 12 B13 `endCount` cases of body-declared ends,
+  because it has no `isEnd`.
+- The A02 `allSupertypes` cases now pass in the Symbol suites through
+  `all_supertypes`; the props suites still report them unsupported, since
+  GetElementProperties serves no KerML operation.
+
 ## Plan status
 All matrices of the Step 3 plan are written: 21 matrices, 1558 cases (A01,
 A02, A03, A10, A20, A30, A40, A50, A60, B10, B11, B12, B20, C01, C10, C20,
@@ -3663,3 +3738,4 @@ Step 72 added census phase 2: every element's values compared with the Pilot's (
 Step 73 took OpenSysML at 8d9b21b907 (#2849 fixes #2927); no case moved; census unanswered 8 -> 6.
 Step 74 took OpenSysML at 62a38fdd54 (#2804, #2923); no case moved; Rust adapter fills EvalOptions by Default.
 Step 75 took OpenSysML at 1515e1ba5b (#2851, #2977, #3001): props +6 (C20 referent, while); census unanswered 21 -> 8.
+Step 76 read the Symbol suites' written facts and derived properties through GetSymbol (#2913): Symbol suites +1150 each (ts +973, ts-wasm unchanged).
