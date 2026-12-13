@@ -7,9 +7,13 @@
 //
 // Only the Symbol API is used: it is OpenSysML's element API, the counterpart of the
 // Pilot's EMF model and sysml-toolkit's ResolvedModel (DISCUSSIONS.md, Step 5 decision).
-// When the Symbol API has no field for a read, the result is unsupported, and the detail
-// says whether the standard SysML v2 API & Services query API offers the property; the
-// query API is consulted for that note only, never for a value.
+// A derived property is read from the properties GetSymbol derives when the request names
+// them (SymbolLookupOptions.properties, OpenSysML #2913; DISCUSSIONS.md, Step 76), as the
+// element-properties readers read them (DerivedReads); sysml-wasm serves no such read. The
+// Node client does not bind the Symbol's written facts (symbol_written_facts), so the reads
+// the other Symbol suites take from them are unsupported here. When a read is unsupported,
+// the detail says whether the standard SysML v2 API & Services query API offers the
+// property; the query API is consulted for that note only, never for a value.
 //
 // A TS ModelSymbol has the shape of the Go client's Symbol (child ids, and the attribute
 // facts the service sends), and Model.symbol() takes the service's answer as Go's
@@ -20,10 +24,13 @@ import { fileURLToPath } from "node:url";
 import {
   connect,
   connectWasm,
+  ElementIdentity,
   MissingCapabilityError,
   SymbolNotFoundError,
 } from "@openmbee/opensysml";
-import type { Connection, Model, ModelSymbol, SysMLValue, InstanceTree, Instance } from "@openmbee/opensysml";
+import type {
+  Connection, ElementProperty, Model, ModelSymbol, SysMLValue, InstanceTree, Instance,
+} from "@openmbee/opensysml";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const DATA = join(HERE, "..", "data");
@@ -118,9 +125,9 @@ function metaclassOf(kind: string): string {
   return kind[0].toUpperCase() + kind.slice(1);
 }
 
-/** Unsupported: the Symbol API has no field for `what`. The detail notes whether the standard
- * query API offers `prop` (consulted for this note only). sysml-wasm serves no Query at all. */
-async function noSymbolField(m: Model, element: string, prop: string, what: string): Promise<Unsupported> {
+/** Unsupported: a written fact (`what`) the Node client does not bind. The detail notes whether
+ * the standard query API offers `prop` (consulted for this note only). sysml-wasm serves no Query. */
+async function notBound(m: Model, element: string, prop: string, what: string): Promise<Unsupported> {
   let note = "the standard query API does not offer it either";
   try {
     const rows = await m.query({ scope: [element], select: [prop] });
@@ -132,7 +139,7 @@ async function noSymbolField(m: Model, element: string, prop: string, what: stri
       note = "the standard query API is not served by this backend (sysml-wasm has no Query)";
     }
   }
-  return new Unsupported(`no Symbol field for ${what}; ${note}`);
+  return new Unsupported(`the Node client does not bind the Symbol's written facts (${what}); ${note}`);
 }
 
 /** A scalar value as JSON; anything else as a text no expectation matches. */
@@ -326,50 +333,27 @@ async function check(m: Model, c: Case): Promise<Json> {
         throw error;
       }
     }
-    case "entryKind": case "doKind": case "exitKind": case "isParallel": case "source": case "target":
-    case "triggerPayload": case "guardKind": case "effectKind": {
-      const prop = ({ entryKind: "entryAction", doKind: "doAction", exitKind: "exitAction",
-        triggerPayload: "triggerAction", guardKind: "guardExpression", effectKind: "effectAction" } as Record<string, string>)[c.check] ?? c.check;
-      throw await noSymbolField(m, c.element, prop, prop);
-    }
-    case "payloadTypes": case "sourceOutput": case "targetInput": {
-      const prop = ({ payloadTypes: "payloadType", sourceOutput: "sourceOutputFeature", targetInput: "targetInputFeature" } as Record<string, string>)[c.check];
-      throw await noSymbolField(m, c.element, prop, `the flow's ${prop}`);
-    }
-    // reads the Symbol API has no field for: unsupported, before the element is even looked up
-    // (unsupported takes precedence over not being visible)
-    case "shortName": throw await noSymbolField(m, norm(c.element), "shortName", "the short name");
-    case "owner": throw await noSymbolField(m, norm(c.element), "owner", "the owner");
-    case "isIndividual": throw await noSymbolField(m, norm(c.element), "isIndividual", "isIndividual");
-    case "result": throw await noSymbolField(m, norm(c.element), "result", "the result parameter");
-    case "subject": throw await noSymbolField(m, norm(c.element), "subjectParameter", "the subject parameter");
+    // written facts: the Node client does not bind them (unsupported before the element is
+    // even looked up: unsupported takes precedence over not being visible)
+    case "shortName": throw await notBound(m, norm(c.element), "shortName", "the short name");
+    case "owner": throw await notBound(m, norm(c.element), "owner", "the owner");
+    case "isIndividual": case "isComposite": case "isReference":
+      throw await notBound(m, norm(c.element), c.check, c.check);
     case "documentation": case "comments": case "textualRepresentation":
-      throw await noSymbolField(m, norm(c.element), c.check === "comments" ? "comment" : c.check, c.check);
-    case "isComposite": case "isReference":
-      throw await noSymbolField(m, c.element, c.check, c.check);
-    case "sourceFeature": case "targetFeature": case "relatedFeature":
-      if (c.unnamed) {
-        throw new Unsupported(`no Symbol field for ${c.check}; the query API cannot address an unnamed element`);
-      }
-      throw await noSymbolField(m, c.element, c.check, c.check);
-    case "allSupertypes":
-      throw new Unsupported("neither the Symbol nor the query API gives the closure of supertypes");
+      throw await notBound(m, norm(c.element), c.check === "comments" ? "comment" : c.check, c.check);
     case "annotatedElement":
-      throw new Unsupported("neither the Symbol nor the query API reports what a metadata usage annotates");
-    case "payloadArgument": case "senderArgument": case "receiverArgument": case "assignedFeature":
-      throw new Unsupported("the Symbol API reports no arguments of an action");
-    case "valueKind": case "valueOperator": case "valueReferences": case "valueText":
-      throw new Unsupported("the Symbol API reports a value only as a folded constant, with no expression structure or text");
-    case "exprKind": case "instantiatedType": case "argumentCount": case "argumentReferences": case "hasResult": case "resultType":
-    case "exprFunction":
-      throw new Unsupported("the Symbol API reports neither the arguments of an action nor expression structure, " +
-        "so no constructor expression is reachable");
-    case "loopVariable":
-      throw new Unsupported("the Symbol API has no ForLoopActionUsage::loopVariable, nor the loop's owned features in order");
-    case "inputCount":
-      throw new Unsupported("the Symbol API has no Type::input (the owned and inherited features with direction in or inout)");
+      throw new Unsupported("the Node client does not bind the Symbol's written facts (annotated element ids)");
     case "isDefault":
-      throw new Unsupported("neither Symbol nor AttributeFacts tells a default from a bound value");
+      throw new Unsupported("the Node client does not bind the Symbol's written facts (the declared value)");
+    case "valueText":
+      throw new Unsupported("no Symbol field nor derived property holds an expression's source text");
+    case "allSupertypes":
+      if (!DERIVED_READS()) throw new Unsupported(NO_DERIVED_READS);
+      break;
+    default:
+      // without derived reads, an end's reference is read from its specializations, as before #2913
+      if (DERIVED_CHECKS.has(c.check) && c.check !== "endReferences" && !DERIVED_READS()) throw new Unsupported(NO_DERIVED_READS);
+      break;
     case "unnamedPartCount": {
       // unnamed part usages declared in c.element, among the children the Symbol lists
       const scope = norm(through.length > 0 ? through[through.length - 1] : c.element);
@@ -401,19 +385,44 @@ async function check(m: Model, c: Case): Promise<Json> {
   if (c.unnamed) {
     // the index-th unnamed member of the metaclass declared in c.element
     const o = await sym(m, norm(through.length > 0 ? through[through.length - 1] : c.element));
-    const meta = c.unnamed.metaclass.toLowerCase();
+    const meta = c.unnamed.metaclass;
     const prefix = norm(c.element) + "::";
-    const found = (await scopeSymbols(m, o, through.length > 0))
-      .filter((ch) => ch.name === "" && ch.kind.toLowerCase().includes(meta) &&
-        (through.length === 0 || norm(ch.id).startsWith(prefix)));
+    // matched on the metaclass, read through a derived read where the backend serves one (the
+    // Symbol kind of an unnamed transition is actionUsage), and declared in c.element: its owner
+    // (an unnamed element's id need not start with its owner's name, as a transition's
+    // succession's does not)
+    const found: ModelSymbol[] = [];
+    for (const ch of await scopeSymbols(m, o, through.length > 0)) {
+      if (ch.name !== "") continue;
+      if (DERIVED_READS()) {
+        const r = DerivedReads.of(m);
+        const e = await r.identity(ch);
+        const own = await r.element(e, "owner");
+        if (e.metaclass.includes(meta) && (through.length === 0 || norm(own?.qualifiedName ?? "") === norm(c.element))) {
+          found.push(ch);
+        }
+      } else if (ch.kind.toLowerCase().includes(meta.toLowerCase()) &&
+        (through.length === 0 || norm(ch.id).startsWith(prefix))) {
+        found.push(ch);
+      }
+    }
     if (found.length <= c.unnamed.index) {
       return `<unnamed ${c.unnamed.metaclass} #${c.unnamed.index} of ${c.element} not listed>`;
     }
     id = found[c.unnamed.index].id;
   }
   const s = await sym(m, id);
+  const isDef = s.kind.toLowerCase().endsWith("def");
+  if (DERIVED_READS() && (DERIVED_CHECKS.has(c.check) || ((c.check === "endCount" || c.check === "endNames") && isDef))) {
+    // a definition's end features include inherited ones (Type::endFeature); an end's reference
+    // is its ownedReferenceSubsetting (with implied relationships, #2068)
+    const r = DerivedReads.of(m);
+    return r.check(c.check, await r.identity(s));
+  }
 
   switch (c.check) {
+    case "allSupertypes":
+      return (await m.symbolByElementId(s.id, { allSupertypes: true })).allSupertypes.map((t) => t.id).sort(byString);
     case "name":
       return s.name;
     case "type":
@@ -474,7 +483,14 @@ async function check(m: Model, c: Case): Promise<Json> {
     case "performedAction":
     case "exhibitedState": {
       // SysML derives both as the reference subsetting's feature, or else the usage itself
-      if (s.kind === "stateUsage") throw new Unsupported("the Symbol API kinds an ExhibitStateUsage as stateUsage, so an exhibited state cannot be told from a state usage");
+      if (s.kind === "stateUsage") {
+        // the Symbol kind does not tell an exhibited state from a state usage; its metaclass, read
+        // through a derived read, does, where the backend serves one
+        if (!DERIVED_READS()) throw new Unsupported("the Symbol API kinds an ExhibitStateUsage as stateUsage, and sysml-wasm serves no derived read of its metaclass");
+        const mc = (await DerivedReads.of(m).identity(s)).metaclass;
+        if (mc !== "ExhibitStateUsage") return null;
+        return s.specializations.find((sp) => sp.kind === "references")?.targetId ?? s.id;
+      }
       if (s.kind !== "performActionUsage" || c.check === "exhibitedState") return null;
       return s.specializations.find((sp) => sp.kind === "references")?.targetId ?? s.id;
     }
@@ -502,15 +518,19 @@ async function check(m: Model, c: Case): Promise<Json> {
     case "direction":
       // the member's direction as the Symbol reports it when listed through the port
       return s.metadata.direction ?? null;
-    case "endCount": case "endNames": case "endReferences": {
-      if (s.kind.toLowerCase().endsWith("def") || s.kind.endsWith("Definition")) {
-        throw new Unsupported("the Symbol API does not mark the end features of a definition");
+    case "endReferences": {
+      // sysml-wasm: an end's reference is reported, if at all, as a subsets/references specialization
+      const ends = (await s.children()).filter((ch) => ch.kind.toLowerCase() === "connectorend");
+      return ends.map((e) => e.specializations.filter((sp) => sp.kind === "subsets" || sp.kind === "references").map((sp) => sp.targetId));
+    }
+    case "endCount": case "endNames": {
+      if (isDef) {
+        throw new Unsupported("the Symbol kind does not mark the end features of a definition, and sysml-wasm serves no derived read of them");
       }
+      // without the written isEnd (not bound by the Node client), an end is told by its kind
       const ends = (await s.children()).filter((ch) => ch.kind.toLowerCase() === "connectorend");
       if (c.check === "endCount") return ends.length;
-      if (c.check === "endNames") return ends.map((e) => e.name);
-      // an end's reference is reported, if at all, as a subsets/references specialization
-      return ends.map((e) => e.specializations.filter((sp) => sp.kind === "subsets" || sp.kind === "references").map((sp) => sp.targetId));
+      return ends.map((e) => e.name);
     }
     case "multiplicity": {
       if (s.multiplicity === undefined) return null;
@@ -525,6 +545,245 @@ async function check(m: Model, c: Case): Promise<Json> {
     }
   }
   throw new Error(`unknown check ${c.check}`);
+}
+
+/** Whether the backend derives the properties a Symbol request names (sysml-wasm does not). */
+const DERIVED_READS = (): boolean => conn.info.has("symbol_derived_reads");
+const NO_DERIVED_READS = "sysml-wasm serves no derived property on a Symbol read (symbol_derived_reads)";
+
+/** The checks read from derived properties. */
+const DERIVED_CHECKS = new Set(["entryKind", "doKind", "exitKind", "isParallel", "source", "target",
+  "triggerPayload", "guardKind", "effectKind", "payloadTypes", "sourceOutput", "targetInput", "sourceFeature",
+  "targetFeature", "relatedFeature", "result", "subject", "inputCount", "loopVariable", "payloadArgument",
+  "senderArgument", "receiverArgument", "assignedFeature", "exprKind", "instantiatedType", "argumentCount",
+  "argumentReferences", "hasResult", "resultType", "exprFunction", "valueKind", "valueOperator",
+  "valueReferences", "endReferences"]);
+
+type E = ElementIdentity | undefined;
+
+/** The derived properties GetSymbol answers when the request names them, read for the checks no
+ * Symbol field answers. Each read takes the same route through the abstract syntax as the
+ * element-properties readers (test-opensysml-py/test_props.py, read_check); only those checks are
+ * ported here. */
+class DerivedReads {
+  private static readonly all = new Map<string, DerivedReads>();
+  private readonly props = new Map<string, ElementProperty>();
+  private withImplied: DerivedReads | undefined;
+
+  private readonly m: Model;
+  private readonly implied: boolean;
+
+  private constructor(m: Model, implied: boolean) {
+    this.m = m;
+    this.implied = implied;
+  }
+
+  static of(m: Model): DerivedReads {
+    let r = DerivedReads.all.get(m.hash);
+    if (r === undefined) {
+      r = new DerivedReads(m, false);
+      DerivedReads.all.set(m.hash, r);
+    }
+    return r;
+  }
+
+  impliedView(): DerivedReads {
+    if (this.implied) return this;
+    this.withImplied ??= new DerivedReads(this.m, true);
+    return this.withImplied;
+  }
+
+  /** A Symbol as the element reference a derived read gives. The Node client does not bind the
+   * written metaclass, so it is read from the element's owning relationship, whose
+   * ownedRelatedElement lists the element with its metaclass. */
+  async identity(s: ModelSymbol): Promise<ElementIdentity> {
+    const self = new ElementIdentity({ id: s.id, qualifiedName: s.name === "" ? "" : s.id });
+    const rel = await this.element(self, "owningRelationship");
+    // (the element form may spell an unnamed element's id otherwise than the Symbol does; an owning
+    // relationship that owns one element owns this one)
+    const owned = rel === undefined ? [] : await this.elements(rel, "ownedRelatedElement");
+    const listed = owned.find((x) => x.id === s.id) ?? (owned.length === 1 ? owned[0] : undefined);
+    return new ElementIdentity({ id: s.id, qualifiedName: self.qualifiedName, metaclass: listed?.metaclass ?? metaclassOf(s.kind) });
+  }
+
+  async read(e: ElementIdentity, name: string): Promise<ElementProperty> {
+    const key = `${e.id}\u0000${name}`;
+    if (!this.props.has(key)) {
+      let s: ModelSymbol;
+      try {
+        s = await this.m.symbolByElementId(e.id, { properties: [name], includeImplied: this.implied });
+      } catch (error) {
+        if (error instanceof SymbolNotFoundError) throw new Answer(`<GetSymbol answers no symbol for ${e.metaclass} ${e.id}>`);
+        throw error;
+      }
+      for (const p of s.properties) this.props.set(`${e.id}\u0000${p.name}`, p);
+    }
+    const p = this.props.get(key);
+    if (p === undefined) throw new Error(`no entry for ${name} of ${e.id}`);
+    if (p.unsupported !== "" && p.definingClass !== "") throw new Unsupported(`${name} of ${e.metaclass}: ${p.unsupported}`);
+    return p;
+  }
+
+  async elements(e: ElementIdentity, name: string): Promise<ElementIdentity[]> {
+    return (await this.read(e, name)).elements;
+  }
+
+  async element(e: E, name: string): Promise<E> {
+    return e === undefined ? undefined : (await this.elements(e, name))[0];
+  }
+
+  async scalar(e: ElementIdentity, name: string): Promise<Json> {
+    const v = (await this.read(e, name)).value;
+    if (v === undefined) return null;
+    if (v instanceof ElementIdentity) return v.qualifiedName;
+    if (typeof v === "bigint") return Number(v);
+    return v;
+  }
+
+  static qn(e: E): Json {
+    return e === undefined || e.qualifiedName === "" ? null : e.qualifiedName;
+  }
+
+  async qnOf(e: E, prop: string): Promise<Json> {
+    return DerivedReads.qn(await this.element(e, prop));
+  }
+
+  /** A referenced feature as its chainingFeatures' qualified names (one if not a chain). */
+  async chainForm(f: ElementIdentity): Promise<Json[]> {
+    const chain = await this.elements(f, "chainingFeature");
+    return (chain.length > 0 ? chain : [f]).map((p) => DerivedReads.qn(p));
+  }
+
+  /** The value expression of the feature's owned FeatureValue. */
+  async valueExpr(e: ElementIdentity): Promise<E> {
+    const fv = (await this.elements(e, "ownedMembership")).find((x) => x.metaclass === "FeatureValue");
+    return this.element(fv, "value");
+  }
+
+  /** Referenced features of an expression, left to right, each in chain form. */
+  async references(x: ElementIdentity): Promise<Json[][]> {
+    if (x.metaclass === "FeatureReferenceExpression") {
+      const f = await this.element(x, "referent");
+      return f === undefined ? [] : [await this.chainForm(f)];
+    }
+    if (x.metaclass === "FeatureChainExpression") {
+      const args = await this.elements(x, "argument");
+      let chain: Json[] = [];
+      if (args.length > 0) {
+        const refs = await this.references(args[0]);
+        if (refs.length > 0) chain = [...refs[refs.length - 1]];
+      }
+      const t = await this.element(x, "targetFeature");
+      if (t !== undefined) chain.push(...(await this.chainForm(t)));
+      return [chain];
+    }
+    const out: Json[][] = [];
+    for (const a of await this.elements(x, "argument")) out.push(...(await this.references(a)));
+    return out;
+  }
+
+  /** The value of the case's check for element e. */
+  async check(check: string, e: ElementIdentity): Promise<Json> {
+    switch (check) {
+      case "isParallel":
+        return this.scalar(e, check);
+      case "entryKind": case "doKind": case "exitKind": case "guardKind": case "effectKind": {
+        const prop = ({ entryKind: "entryAction", doKind: "doAction", exitKind: "exitAction",
+          guardKind: "guardExpression", effectKind: "effectAction" } as Record<string, string>)[check];
+        return (await this.element(e, prop))?.metaclass ?? null;
+      }
+      case "source": case "target":
+        return this.qnOf(e, check);
+      case "triggerPayload": {
+        const p = await this.element(await this.element(e, "triggerAction"), "payloadParameter");
+        return p === undefined ? null : this.qnOf(p, "type");
+      }
+      case "payloadTypes":
+        return (await this.elements(e, "payloadType")).map((t) => t.qualifiedName).sort(byString);
+      case "sourceOutput": case "targetInput": {
+        const f = await this.element(e, check === "sourceOutput" ? "sourceOutputFeature" : "targetInputFeature");
+        let target: Json = null;
+        for (const r of f === undefined ? [] : await this.elements(f, "ownedRedefinition")) {
+          target = (await this.qnOf(r, "redefinedFeature")) ?? target;
+        }
+        return target;
+      }
+      case "result": case "subject": {
+        const p = await this.element(e, check === "result" ? "result" : "subjectParameter");
+        return p === undefined ? null : this.scalar(p, "name");
+      }
+      case "inputCount":
+        return (await this.elements(e, "input")).length;
+      case "loopVariable": {
+        // SysML derives ForLoopActionUsage::loopVariable as the first ownedFeature, if a ReferenceUsage
+        if (e.metaclass !== "ForLoopActionUsage") return null;
+        const f = await this.element(e, "ownedFeature");
+        return f !== undefined && f.metaclass === "ReferenceUsage" ? DerivedReads.qn(f) : null;
+      }
+      case "payloadArgument": case "senderArgument": case "receiverArgument": {
+        const x = await this.element(e, check);
+        return x === undefined ? null : this.references(x);
+      }
+      case "assignedFeature": {
+        const f = await this.element(e, "referent");
+        return f === undefined ? null : this.chainForm(f);
+      }
+      case "exprKind": case "instantiatedType": case "argumentCount": case "argumentReferences": case "hasResult":
+      case "resultType": case "exprFunction": {
+        const x = e.metaclass === "SendActionUsage" ? await this.element(e, "payloadArgument") : await this.valueExpr(e);
+        if (x === undefined) return null;
+        switch (check) {
+          case "exprKind": return x.metaclass;
+          case "instantiatedType": return this.qnOf(x, "instantiatedType");
+          case "exprFunction": return this.qnOf(x, "function");
+          case "argumentCount": return (await this.elements(x, "argument")).length;
+          case "argumentReferences": {
+            const out: Json[] = [];
+            for (const a of await this.elements(x, "argument")) out.push(...(await this.references(a)));
+            return out;
+          }
+        }
+        const r = await this.element(x, "result");
+        if (check === "hasResult") return r !== undefined;
+        return r === undefined ? null : this.qnOf(r, "type");
+      }
+      case "valueKind": case "valueOperator": case "valueReferences": {
+        const x = await this.valueExpr(e);
+        if (x === undefined) return null;
+        if (check === "valueKind") return x.metaclass;
+        if (check === "valueOperator") return this.scalar(x, "operator");
+        return this.references(x);
+      }
+      case "endCount": case "endNames": {
+        const ends = await this.elements(e, e.metaclass.endsWith("Definition") ? "endFeature" : "connectorEnd");
+        if (check === "endCount") return ends.length;
+        const out: Json[] = [];
+        for (const x of ends) out.push(await this.scalar(x, "name"));
+        return out;
+      }
+      case "endReferences": {
+        // an unwritten end's ReferenceSubsetting is an implied relationship (#2068): only the end's
+        // own reference is read with implied relationships included
+        const ia = this.impliedView();
+        const out: Json[] = [];
+        for (const end of await this.elements(e, "connectorEnd")) {
+          const f = await ia.element(await ia.element(end, "ownedReferenceSubsetting"), "referencedFeature");
+          out.push(f === undefined ? null : await this.chainForm(f));
+        }
+        return out;
+      }
+      case "sourceFeature": {
+        const f = await this.element(e, "sourceFeature");
+        return f === undefined ? null : this.chainForm(f);
+      }
+      case "targetFeature": case "relatedFeature": {
+        const out: Json[] = [];
+        for (const f of await this.elements(e, check)) out.push(await this.chainForm(f));
+        return out;
+      }
+    }
+    throw new Error(`not a derived check: ${check}`);
+  }
 }
 
 /** Equal as JSON values; numbers by value. */
