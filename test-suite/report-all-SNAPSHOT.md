@@ -1,24 +1,24 @@
 # SysML v2 MDK test results
 
-Test suite commit: `727428b21786`
+Test suite commit: `2488564ef3c3`
 
 ## Versions tested
 
 |suite|MDK|version (git describe)|commit|commit date|standard library|API exercised|toolchain|run at (UTC)|
 |--|--|--|--|--|--|--|--|--|
-|opensysml-dotnet-props|OpenSysML|`nightly-20261206-73048ef662-272-g62a38fdd54` (develop)|[`62a38fdd54`](https://github.com/Open-MBEE/OpenSysML/commit/62a38fdd547aa4d035fbac7338d8a61f688bd8e6)|2026-12-07|embedded; SysML-v2-Release 2026-09.1 (9546486f4), per scripts/pilot-pin.sh|.NET client (client/dotnet, a ProjectReference to this commit), element properties API (GetElementProperties), over sysml-grpc built from this commit|.NET SDK 10.0.402|2026-12-07 08:59:57|
-|opensysml-dotnet|OpenSysML|`nightly-20261206-73048ef662-272-g62a38fdd54` (develop)|[`62a38fdd54`](https://github.com/Open-MBEE/OpenSysML/commit/62a38fdd547aa4d035fbac7338d8a61f688bd8e6)|2026-12-07|embedded; SysML-v2-Release 2026-09.1 (9546486f4), per scripts/pilot-pin.sh|.NET client (client/dotnet, a ProjectReference to this commit), Symbol API, over sysml-grpc built from this commit|.NET SDK 10.0.402|2026-12-07 08:59:44|
-|opensysml-go-props|OpenSysML|`nightly-20261206-73048ef662-272-g62a38fdd54` (develop)|[`62a38fdd54`](https://github.com/Open-MBEE/OpenSysML/commit/62a38fdd547aa4d035fbac7338d8a61f688bd8e6)|2026-12-07|embedded; SysML-v2-Release 2026-09.1 (9546486f4), per scripts/pilot-pin.sh|Go API (client/opensysml) in process, element properties API (GetElementProperties)|go version go1.27.3 linux/amd64|2026-12-07 08:58:33|
-|opensysml-go|OpenSysML|`nightly-20261206-73048ef662-272-g62a38fdd54` (develop)|[`62a38fdd54`](https://github.com/Open-MBEE/OpenSysML/commit/62a38fdd547aa4d035fbac7338d8a61f688bd8e6)|2026-12-07|embedded; SysML-v2-Release 2026-09.1 (9546486f4), per scripts/pilot-pin.sh|Go API (client/opensysml) in process, Symbol API|go version go1.27.3 linux/amd64|2026-12-07 08:58:23|
-|opensysml-java|OpenSysML|`nightly-20261206-73048ef662-272-g62a38fdd54` (develop)|[`62a38fdd54`](https://github.com/Open-MBEE/OpenSysML/commit/62a38fdd547aa4d035fbac7338d8a61f688bd8e6)|2026-12-07|embedded; SysML-v2-Release 2026-09.1 (9546486f4), per scripts/pilot-pin.sh|Java client (client/java, installed from this commit), Symbol API, over sysml-grpc built from this commit|openjdk version "21.0.13.1" 2026-11-17|2026-12-07 08:59:34|
-|opensysml-py-props|OpenSysML|`nightly-20261206-73048ef662-272-g62a38fdd54` (develop)|[`62a38fdd54`](https://github.com/Open-MBEE/OpenSysML/commit/62a38fdd547aa4d035fbac7338d8a61f688bd8e6)|2026-12-07|embedded; SysML-v2-Release 2026-09.1 (9546486f4), per scripts/pilot-pin.sh|Python client (client/python), element properties API (GetElementProperties), over sysml-grpc built from this commit|Python 3.14.4|2026-12-07 08:58:19|
-|opensysml-py|OpenSysML|`nightly-20261206-73048ef662-272-g62a38fdd54` (develop)|[`62a38fdd54`](https://github.com/Open-MBEE/OpenSysML/commit/62a38fdd547aa4d035fbac7338d8a61f688bd8e6)|2026-12-07|embedded; SysML-v2-Release 2026-09.1 (9546486f4), per scripts/pilot-pin.sh|Python client (client/python), Symbol API, over sysml-grpc built from this commit|Python 3.14.4|2026-12-07 08:58:08|
-|opensysml-rs|OpenSysML|`nightly-20261206-73048ef662-272-g62a38fdd54` (develop)|[`62a38fdd54`](https://github.com/Open-MBEE/OpenSysML/commit/62a38fdd547aa4d035fbac7338d8a61f688bd8e6)|2026-12-07|embedded; SysML-v2-Release 2026-09.1 (9546486f4), per scripts/pilot-pin.sh|Rust client (client/rust), Symbol API, over sysml-grpc built from this commit|rustc 1.99.1 (58cf8f9c3 2026-10-13)|2026-12-07 08:58:50|
-|opensysml-ts-wasm|OpenSysML|`nightly-20261206-73048ef662-272-g62a38fdd54` (develop)|[`62a38fdd54`](https://github.com/Open-MBEE/OpenSysML/commit/62a38fdd547aa4d035fbac7338d8a61f688bd8e6)|2026-12-07|embedded; SysML-v2-Release 2026-09.1 (9546486f4), per scripts/pilot-pin.sh|TypeScript client (client/node), Symbol API, over the sysml-wasm WebAssembly module built from this commit (connectWasm)|Node.js v24.22.2|2026-12-07 08:59:22|
-|opensysml-ts|OpenSysML|`nightly-20261206-73048ef662-272-g62a38fdd54` (develop)|[`62a38fdd54`](https://github.com/Open-MBEE/OpenSysML/commit/62a38fdd547aa4d035fbac7338d8a61f688bd8e6)|2026-12-07|embedded; SysML-v2-Release 2026-09.1 (9546486f4), per scripts/pilot-pin.sh|TypeScript client (client/node), Symbol API, over sysml-grpc built from this commit|Node.js v24.22.2|2026-12-07 08:59:03|
-|pilot-java|SysML v2 Pilot Implementation|`2026-09.1-16-g82d26f18a` (master)|[`82d26f18a7`](https://github.com/Systems-Modeling/SysML-v2-Pilot-Implementation/commit/82d26f18a72569263f1971e1156c0f5f100e0b05)|2026-11-16|sysml.library of the tested commit (0.64.0-SNAPSHOT)|EMF model (org.omg.sysml.lang.sysml) via SysMLInteractive, build 0.64.0-SNAPSHOT|openjdk version "21.0.13.1" 2026-11-17|2026-12-07 09:01:06|
-|sysml-toolkit-rs-checked|sysml-toolkit|`v0.13.0` (HEAD)|[`c8d256bdf6`](https://github.com/Open-MBEE/sysml-toolkit/commit/c8d256bdf6638d3f867e61850df332da43a0f9e9)|2026-11-19|SysML-v2-Release 2026-05 (de1070ae8), submodule spec-refs/SysML-v2-Release|Rust crate sysmlv2-parser, ResolvedModel checked reader (property), closure policy with implied heritage|rustc 1.99.1 (58cf8f9c3 2026-10-13)|2026-12-07 09:00:52|
-|sysml-toolkit-rs|sysml-toolkit|`v0.13.0` (HEAD)|[`c8d256bdf6`](https://github.com/Open-MBEE/sysml-toolkit/commit/c8d256bdf6638d3f867e61850df332da43a0f9e9)|2026-11-19|SysML-v2-Release 2026-05 (de1070ae8), submodule spec-refs/SysML-v2-Release|Rust crate sysmlv2-parser, ResolvedModel compatibility reader (element_properties, derived), closure policy with implied heritage|rustc 1.99.1 (58cf8f9c3 2026-10-13)|2026-12-07 09:00:49|
+|opensysml-dotnet-props|OpenSysML|`nightly-20261213-8cd7e01cfc-317-g1515e1ba5b` (develop)|[`1515e1ba5b`](https://github.com/Open-MBEE/OpenSysML/commit/1515e1ba5b41a4beda5e002703c3b64afdb1ce66)|2026-12-13|embedded; SysML-v2-Release 2026-09.1 (9546486f4), per scripts/pilot-pin.sh|.NET client (client/dotnet, a ProjectReference to this commit), element properties API (GetElementProperties), over sysml-grpc built from this commit|.NET SDK 10.0.402|2026-12-13 05:16:16|
+|opensysml-dotnet|OpenSysML|`nightly-20261213-8cd7e01cfc-317-g1515e1ba5b` (develop)|[`1515e1ba5b`](https://github.com/Open-MBEE/OpenSysML/commit/1515e1ba5b41a4beda5e002703c3b64afdb1ce66)|2026-12-13|embedded; SysML-v2-Release 2026-09.1 (9546486f4), per scripts/pilot-pin.sh|.NET client (client/dotnet, a ProjectReference to this commit), Symbol API, over sysml-grpc built from this commit|.NET SDK 10.0.402|2026-12-13 05:16:05|
+|opensysml-go-props|OpenSysML|`nightly-20261213-8cd7e01cfc-317-g1515e1ba5b` (develop)|[`1515e1ba5b`](https://github.com/Open-MBEE/OpenSysML/commit/1515e1ba5b41a4beda5e002703c3b64afdb1ce66)|2026-12-13|embedded; SysML-v2-Release 2026-09.1 (9546486f4), per scripts/pilot-pin.sh|Go API (client/opensysml) in process, element properties API (GetElementProperties)|go version go1.27.3 linux/amd64|2026-12-13 05:15:03|
+|opensysml-go|OpenSysML|`nightly-20261213-8cd7e01cfc-317-g1515e1ba5b` (develop)|[`1515e1ba5b`](https://github.com/Open-MBEE/OpenSysML/commit/1515e1ba5b41a4beda5e002703c3b64afdb1ce66)|2026-12-13|embedded; SysML-v2-Release 2026-09.1 (9546486f4), per scripts/pilot-pin.sh|Go API (client/opensysml) in process, Symbol API|go version go1.27.3 linux/amd64|2026-12-13 05:14:54|
+|opensysml-java|OpenSysML|`nightly-20261213-8cd7e01cfc-317-g1515e1ba5b` (develop)|[`1515e1ba5b`](https://github.com/Open-MBEE/OpenSysML/commit/1515e1ba5b41a4beda5e002703c3b64afdb1ce66)|2026-12-13|embedded; SysML-v2-Release 2026-09.1 (9546486f4), per scripts/pilot-pin.sh|Java client (client/java, installed from this commit), Symbol API, over sysml-grpc built from this commit|openjdk version "21.0.13.1" 2026-11-17|2026-12-13 05:15:54|
+|opensysml-py-props|OpenSysML|`nightly-20261213-8cd7e01cfc-317-g1515e1ba5b` (develop)|[`1515e1ba5b`](https://github.com/Open-MBEE/OpenSysML/commit/1515e1ba5b41a4beda5e002703c3b64afdb1ce66)|2026-12-13|embedded; SysML-v2-Release 2026-09.1 (9546486f4), per scripts/pilot-pin.sh|Python client (client/python), element properties API (GetElementProperties), over sysml-grpc built from this commit|Python 3.14.4|2026-12-13 05:14:50|
+|opensysml-py|OpenSysML|`nightly-20261213-8cd7e01cfc-317-g1515e1ba5b` (develop)|[`1515e1ba5b`](https://github.com/Open-MBEE/OpenSysML/commit/1515e1ba5b41a4beda5e002703c3b64afdb1ce66)|2026-12-13|embedded; SysML-v2-Release 2026-09.1 (9546486f4), per scripts/pilot-pin.sh|Python client (client/python), Symbol API, over sysml-grpc built from this commit|Python 3.14.4|2026-12-13 05:14:38|
+|opensysml-rs|OpenSysML|`nightly-20261213-8cd7e01cfc-317-g1515e1ba5b` (develop)|[`1515e1ba5b`](https://github.com/Open-MBEE/OpenSysML/commit/1515e1ba5b41a4beda5e002703c3b64afdb1ce66)|2026-12-13|embedded; SysML-v2-Release 2026-09.1 (9546486f4), per scripts/pilot-pin.sh|Rust client (client/rust), Symbol API, over sysml-grpc built from this commit|rustc 1.99.1 (58cf8f9c3 2026-10-13)|2026-12-13 05:15:20|
+|opensysml-ts-wasm|OpenSysML|`nightly-20261213-8cd7e01cfc-317-g1515e1ba5b` (develop)|[`1515e1ba5b`](https://github.com/Open-MBEE/OpenSysML/commit/1515e1ba5b41a4beda5e002703c3b64afdb1ce66)|2026-12-13|embedded; SysML-v2-Release 2026-09.1 (9546486f4), per scripts/pilot-pin.sh|TypeScript client (client/node), Symbol API, over the sysml-wasm WebAssembly module built from this commit (connectWasm)|Node.js v24.22.2|2026-12-13 05:15:43|
+|opensysml-ts|OpenSysML|`nightly-20261213-8cd7e01cfc-317-g1515e1ba5b` (develop)|[`1515e1ba5b`](https://github.com/Open-MBEE/OpenSysML/commit/1515e1ba5b41a4beda5e002703c3b64afdb1ce66)|2026-12-13|embedded; SysML-v2-Release 2026-09.1 (9546486f4), per scripts/pilot-pin.sh|TypeScript client (client/node), Symbol API, over sysml-grpc built from this commit|Node.js v24.22.2|2026-12-13 05:15:31|
+|pilot-java|SysML v2 Pilot Implementation|`2026-09.1-16-g82d26f18a` (master)|[`82d26f18a7`](https://github.com/Systems-Modeling/SysML-v2-Pilot-Implementation/commit/82d26f18a72569263f1971e1156c0f5f100e0b05)|2026-11-16|sysml.library of the tested commit (0.64.0-SNAPSHOT)|EMF model (org.omg.sysml.lang.sysml) via SysMLInteractive, build 0.64.0-SNAPSHOT|openjdk version "21.0.13.1" 2026-11-17|2026-12-13 05:16:34|
+|sysml-toolkit-rs-checked|sysml-toolkit|`v0.13.0` (HEAD)|[`c8d256bdf6`](https://github.com/Open-MBEE/sysml-toolkit/commit/c8d256bdf6638d3f867e61850df332da43a0f9e9)|2026-11-19|SysML-v2-Release 2026-05 (de1070ae8), submodule spec-refs/SysML-v2-Release|Rust crate sysmlv2-parser, ResolvedModel checked reader (property), closure policy with implied heritage|rustc 1.99.1 (58cf8f9c3 2026-10-13)|2026-12-13 05:16:20|
+|sysml-toolkit-rs|sysml-toolkit|`v0.13.0` (HEAD)|[`c8d256bdf6`](https://github.com/Open-MBEE/sysml-toolkit/commit/c8d256bdf6638d3f867e61850df332da43a0f9e9)|2026-11-19|SysML-v2-Release 2026-05 (de1070ae8), submodule spec-refs/SysML-v2-Release|Rust crate sysmlv2-parser, ResolvedModel compatibility reader (element_properties, derived), closure policy with implied heritage|rustc 1.99.1 (58cf8f9c3 2026-10-13)|2026-12-13 05:16:18|
 
 Local changes at run time (tracked files only):
 
@@ -44,7 +44,7 @@ Local changes at run time (tracked files only):
 |B20|105|99 / 3 / 3 / 0|27 / 18 / 60 / 0|99 / 3 / 3 / 0|27 / 18 / 60 / 0|27 / 18 / 60 / 0|99 / 3 / 3 / 0|27 / 18 / 60 / 0|27 / 18 / 60 / 0|27 / 18 / 60 / 0|27 / 18 / 60 / 0|105 / 0 / 0 / 0|72 / 3 / 0 / 30|96 / 9 / 0 / 0|
 |C01|114|114 / 0 / 0 / 0|76 / 0 / 38 / 0|114 / 0 / 0 / 0|76 / 0 / 38 / 0|76 / 0 / 38 / 0|114 / 0 / 0 / 0|76 / 0 / 38 / 0|76 / 0 / 38 / 0|76 / 0 / 38 / 0|76 / 0 / 38 / 0|114 / 0 / 0 / 0|80 / 0 / 0 / 34|114 / 0 / 0 / 0|
 |C10|116|96 / 0 / 20 / 0|36 / 0 / 80 / 0|96 / 0 / 20 / 0|36 / 0 / 80 / 0|36 / 0 / 80 / 0|96 / 0 / 20 / 0|36 / 0 / 80 / 0|36 / 0 / 80 / 0|36 / 0 / 80 / 0|36 / 0 / 80 / 0|96 / 0 / 20 / 0|96 / 0 / 20 / 0|96 / 0 / 20 / 0|
-|C20|168|162 / 3 / 3 / 0|24 / 0 / 144 / 0|162 / 3 / 3 / 0|24 / 0 / 144 / 0|24 / 0 / 144 / 0|162 / 3 / 3 / 0|24 / 0 / 144 / 0|24 / 0 / 144 / 0|24 / 0 / 144 / 0|24 / 0 / 144 / 0|168 / 0 / 0 / 0|165 / 0 / 0 / 3|165 / 3 / 0 / 0|
+|C20|168|168 / 0 / 0 / 0|24 / 0 / 144 / 0|168 / 0 / 0 / 0|24 / 0 / 144 / 0|24 / 0 / 144 / 0|168 / 0 / 0 / 0|24 / 0 / 144 / 0|24 / 0 / 144 / 0|24 / 0 / 144 / 0|24 / 0 / 144 / 0|168 / 0 / 0 / 0|165 / 0 / 0 / 3|165 / 3 / 0 / 0|
 |C21|252|252 / 0 / 0 / 0|0 / 0 / 252 / 0|252 / 0 / 0 / 0|0 / 0 / 252 / 0|0 / 0 / 252 / 0|252 / 0 / 0 / 0|0 / 0 / 252 / 0|0 / 0 / 252 / 0|0 / 0 / 252 / 0|0 / 0 / 252 / 0|252 / 0 / 0 / 0|180 / 0 / 0 / 72|204 / 48 / 0 / 0|
 |C30|108|108 / 0 / 0 / 0|6 / 0 / 102 / 0|108 / 0 / 0 / 0|6 / 0 / 102 / 0|6 / 0 / 102 / 0|108 / 0 / 0 / 0|6 / 0 / 102 / 0|6 / 0 / 102 / 0|6 / 0 / 102 / 0|6 / 0 / 102 / 0|108 / 0 / 0 / 0|108 / 0 / 0 / 0|108 / 0 / 0 / 0|
 |C31|42|42 / 0 / 0 / 0|30 / 0 / 12 / 0|42 / 0 / 0 / 0|30 / 0 / 12 / 0|30 / 0 / 12 / 0|42 / 0 / 0 / 0|30 / 0 / 12 / 0|30 / 0 / 12 / 0|30 / 0 / 12 / 0|30 / 0 / 12 / 0|42 / 0 / 0 / 0|42 / 0 / 0 / 0|42 / 0 / 0 / 0|
@@ -52,7 +52,7 @@ Local changes at run time (tracked files only):
 |D20|48|48 / 0 / 0 / 0|0 / 0 / 48 / 0|48 / 0 / 0 / 0|0 / 0 / 48 / 0|0 / 0 / 48 / 0|48 / 0 / 0 / 0|0 / 0 / 48 / 0|0 / 0 / 48 / 0|0 / 0 / 48 / 0|0 / 0 / 48 / 0|48 / 0 / 0 / 0|48 / 0 / 0 / 0|48 / 0 / 0 / 0|
 |E10|48|48 / 0 / 0 / 0|48 / 0 / 0 / 0|48 / 0 / 0 / 0|48 / 0 / 0 / 0|48 / 0 / 0 / 0|48 / 0 / 0 / 0|48 / 0 / 0 / 0|48 / 0 / 0 / 0|48 / 0 / 0 / 0|48 / 0 / 0 / 0|48 / 0 / 0 / 0|48 / 0 / 0 / 0|48 / 0 / 0 / 0|
 |F10|30|30 / 0 / 0 / 0|30 / 0 / 0 / 0|30 / 0 / 0 / 0|30 / 0 / 0 / 0|30 / 0 / 0 / 0|30 / 0 / 0 / 0|30 / 0 / 0 / 0|24 / 0 / 6 / 0|24 / 0 / 6 / 0|30 / 0 / 0 / 0|0 / 0 / 30 / 0|0 / 0 / 30 / 0|0 / 0 / 30 / 0|
-|**all**|2143|2101 / 6 / 36 / 0|931 / 66 / 1146 / 0|2101 / 6 / 36 / 0|941 / 56 / 1146 / 0|931 / 66 / 1146 / 0|2101 / 6 / 36 / 0|941 / 56 / 1146 / 0|925 / 66 / 1152 / 0|925 / 66 / 1152 / 0|931 / 66 / 1146 / 0|2093 / 0 / 50 / 0|1910 / 21 / 50 / 162|1995 / 98 / 50 / 0|
+|**all**|2143|2107 / 3 / 33 / 0|931 / 66 / 1146 / 0|2107 / 3 / 33 / 0|941 / 56 / 1146 / 0|931 / 66 / 1146 / 0|2107 / 3 / 33 / 0|941 / 56 / 1146 / 0|925 / 66 / 1152 / 0|925 / 66 / 1152 / 0|931 / 66 / 1146 / 0|2093 / 0 / 50 / 0|1910 / 21 / 50 / 162|1995 / 98 / 50 / 0|
 
 ## Results
 
@@ -1565,9 +1565,9 @@ Local changes at run time (tracked files only):
 |C20-103|PASS|UNSUP|PASS|UNSUP|UNSUP|PASS|UNSUP|UNSUP|UNSUP|UNSUP|PASS|PASS|PASS|
 |C20-104|PASS|UNSUP|PASS|UNSUP|UNSUP|PASS|UNSUP|UNSUP|UNSUP|UNSUP|PASS|PASS|PASS|
 |C20-105|PASS|UNSUP|PASS|UNSUP|UNSUP|PASS|UNSUP|UNSUP|UNSUP|UNSUP|PASS|PASS|PASS|
-|C20-106|UNSUP|UNSUP|UNSUP|UNSUP|UNSUP|UNSUP|UNSUP|UNSUP|UNSUP|UNSUP|PASS|ERROR|FAIL|
-|C20-107|UNSUP|UNSUP|UNSUP|UNSUP|UNSUP|UNSUP|UNSUP|UNSUP|UNSUP|UNSUP|PASS|ERROR|FAIL|
-|C20-108|UNSUP|UNSUP|UNSUP|UNSUP|UNSUP|UNSUP|UNSUP|UNSUP|UNSUP|UNSUP|PASS|ERROR|FAIL|
+|C20-106|PASS|UNSUP|PASS|UNSUP|UNSUP|PASS|UNSUP|UNSUP|UNSUP|UNSUP|PASS|ERROR|FAIL|
+|C20-107|PASS|UNSUP|PASS|UNSUP|UNSUP|PASS|UNSUP|UNSUP|UNSUP|UNSUP|PASS|ERROR|FAIL|
+|C20-108|PASS|UNSUP|PASS|UNSUP|UNSUP|PASS|UNSUP|UNSUP|UNSUP|UNSUP|PASS|ERROR|FAIL|
 |C20-109|PASS|UNSUP|PASS|UNSUP|UNSUP|PASS|UNSUP|UNSUP|UNSUP|UNSUP|PASS|PASS|PASS|
 |C20-110|PASS|UNSUP|PASS|UNSUP|UNSUP|PASS|UNSUP|UNSUP|UNSUP|UNSUP|PASS|PASS|PASS|
 |C20-111|PASS|UNSUP|PASS|UNSUP|UNSUP|PASS|UNSUP|UNSUP|UNSUP|UNSUP|PASS|PASS|PASS|
@@ -1598,9 +1598,9 @@ Local changes at run time (tracked files only):
 |C20-136|PASS|UNSUP|PASS|UNSUP|UNSUP|PASS|UNSUP|UNSUP|UNSUP|UNSUP|PASS|PASS|PASS|
 |C20-137|PASS|UNSUP|PASS|UNSUP|UNSUP|PASS|UNSUP|UNSUP|UNSUP|UNSUP|PASS|PASS|PASS|
 |C20-138|PASS|UNSUP|PASS|UNSUP|UNSUP|PASS|UNSUP|UNSUP|UNSUP|UNSUP|PASS|PASS|PASS|
-|C20-139|FAIL|UNSUP|FAIL|UNSUP|UNSUP|FAIL|UNSUP|UNSUP|UNSUP|UNSUP|PASS|PASS|PASS|
-|C20-140|FAIL|UNSUP|FAIL|UNSUP|UNSUP|FAIL|UNSUP|UNSUP|UNSUP|UNSUP|PASS|PASS|PASS|
-|C20-141|FAIL|UNSUP|FAIL|UNSUP|UNSUP|FAIL|UNSUP|UNSUP|UNSUP|UNSUP|PASS|PASS|PASS|
+|C20-139|PASS|UNSUP|PASS|UNSUP|UNSUP|PASS|UNSUP|UNSUP|UNSUP|UNSUP|PASS|PASS|PASS|
+|C20-140|PASS|UNSUP|PASS|UNSUP|UNSUP|PASS|UNSUP|UNSUP|UNSUP|UNSUP|PASS|PASS|PASS|
+|C20-141|PASS|UNSUP|PASS|UNSUP|UNSUP|PASS|UNSUP|UNSUP|UNSUP|UNSUP|PASS|PASS|PASS|
 |C20-142|PASS|UNSUP|PASS|UNSUP|UNSUP|PASS|UNSUP|UNSUP|UNSUP|UNSUP|PASS|PASS|PASS|
 |C20-143|PASS|UNSUP|PASS|UNSUP|UNSUP|PASS|UNSUP|UNSUP|UNSUP|UNSUP|PASS|PASS|PASS|
 |C20-144|PASS|UNSUP|PASS|UNSUP|UNSUP|PASS|UNSUP|UNSUP|UNSUP|UNSUP|PASS|PASS|PASS|
@@ -5379,90 +5379,90 @@ Local changes at run time (tracked files only):
 - B13-165 [opensysml-rs] unsupported: no Symbol field for relatedFeature; available through the standard query API (relatedFeature)
 - B13-165 [opensysml-ts-wasm] unsupported: no Symbol field for relatedFeature; the standard query API is not served by this backend (sysml-wasm has no Query)
 - B13-165 [opensysml-ts] unsupported: no Symbol field for relatedFeature; available through the standard query API (relatedFeature)
-- B20-013 [opensysml-dotnet] unsupported: no Symbol field for the flow's payloadType; the standard query API does not offer it either
-- B20-013 [opensysml-go] unsupported: no Symbol field for the flow's payloadType; the standard query API does not offer it either
-- B20-013 [opensysml-java] unsupported: no Symbol field for the flow's payloadType; the standard query API does not offer it either
-- B20-013 [opensysml-py] unsupported: no Symbol field for the flow's payloadType; the standard query API does not offer it either
-- B20-013 [opensysml-rs] unsupported: no Symbol field for the flow's payloadType; the standard query API does not offer it either
+- B20-013 [opensysml-dotnet] unsupported: no Symbol field for the flow's payloadType; available through the standard query API (payloadType)
+- B20-013 [opensysml-go] unsupported: no Symbol field for the flow's payloadType; available through the standard query API (payloadType)
+- B20-013 [opensysml-java] unsupported: no Symbol field for the flow's payloadType; available through the standard query API (payloadType)
+- B20-013 [opensysml-py] unsupported: no Symbol field for the flow's payloadType; available through the standard query API (payloadType)
+- B20-013 [opensysml-rs] unsupported: no Symbol field for the flow's payloadType; available through the standard query API (payloadType)
 - B20-013 [opensysml-ts-wasm] unsupported: no Symbol field for the flow's payloadType; the standard query API is not served by this backend (sysml-wasm has no Query)
-- B20-013 [opensysml-ts] unsupported: no Symbol field for the flow's payloadType; the standard query API does not offer it either
-- B20-014 [opensysml-dotnet] unsupported: no Symbol field for the flow's payloadType; the standard query API does not offer it either
-- B20-014 [opensysml-go] unsupported: no Symbol field for the flow's payloadType; the standard query API does not offer it either
-- B20-014 [opensysml-java] unsupported: no Symbol field for the flow's payloadType; the standard query API does not offer it either
-- B20-014 [opensysml-py] unsupported: no Symbol field for the flow's payloadType; the standard query API does not offer it either
-- B20-014 [opensysml-rs] unsupported: no Symbol field for the flow's payloadType; the standard query API does not offer it either
+- B20-013 [opensysml-ts] unsupported: no Symbol field for the flow's payloadType; available through the standard query API (payloadType)
+- B20-014 [opensysml-dotnet] unsupported: no Symbol field for the flow's payloadType; available through the standard query API (payloadType)
+- B20-014 [opensysml-go] unsupported: no Symbol field for the flow's payloadType; available through the standard query API (payloadType)
+- B20-014 [opensysml-java] unsupported: no Symbol field for the flow's payloadType; available through the standard query API (payloadType)
+- B20-014 [opensysml-py] unsupported: no Symbol field for the flow's payloadType; available through the standard query API (payloadType)
+- B20-014 [opensysml-rs] unsupported: no Symbol field for the flow's payloadType; available through the standard query API (payloadType)
 - B20-014 [opensysml-ts-wasm] unsupported: no Symbol field for the flow's payloadType; the standard query API is not served by this backend (sysml-wasm has no Query)
-- B20-014 [opensysml-ts] unsupported: no Symbol field for the flow's payloadType; the standard query API does not offer it either
-- B20-015 [opensysml-dotnet] unsupported: no Symbol field for the flow's payloadType; the standard query API does not offer it either
-- B20-015 [opensysml-go] unsupported: no Symbol field for the flow's payloadType; the standard query API does not offer it either
-- B20-015 [opensysml-java] unsupported: no Symbol field for the flow's payloadType; the standard query API does not offer it either
-- B20-015 [opensysml-py] unsupported: no Symbol field for the flow's payloadType; the standard query API does not offer it either
-- B20-015 [opensysml-rs] unsupported: no Symbol field for the flow's payloadType; the standard query API does not offer it either
+- B20-014 [opensysml-ts] unsupported: no Symbol field for the flow's payloadType; available through the standard query API (payloadType)
+- B20-015 [opensysml-dotnet] unsupported: no Symbol field for the flow's payloadType; available through the standard query API (payloadType)
+- B20-015 [opensysml-go] unsupported: no Symbol field for the flow's payloadType; available through the standard query API (payloadType)
+- B20-015 [opensysml-java] unsupported: no Symbol field for the flow's payloadType; available through the standard query API (payloadType)
+- B20-015 [opensysml-py] unsupported: no Symbol field for the flow's payloadType; available through the standard query API (payloadType)
+- B20-015 [opensysml-rs] unsupported: no Symbol field for the flow's payloadType; available through the standard query API (payloadType)
 - B20-015 [opensysml-ts-wasm] unsupported: no Symbol field for the flow's payloadType; the standard query API is not served by this backend (sysml-wasm has no Query)
-- B20-015 [opensysml-ts] unsupported: no Symbol field for the flow's payloadType; the standard query API does not offer it either
-- B20-016 [opensysml-dotnet] unsupported: no Symbol field for the flow's payloadType; the standard query API does not offer it either
-- B20-016 [opensysml-go] unsupported: no Symbol field for the flow's payloadType; the standard query API does not offer it either
-- B20-016 [opensysml-java] unsupported: no Symbol field for the flow's payloadType; the standard query API does not offer it either
-- B20-016 [opensysml-py] unsupported: no Symbol field for the flow's payloadType; the standard query API does not offer it either
-- B20-016 [opensysml-rs] unsupported: no Symbol field for the flow's payloadType; the standard query API does not offer it either
+- B20-015 [opensysml-ts] unsupported: no Symbol field for the flow's payloadType; available through the standard query API (payloadType)
+- B20-016 [opensysml-dotnet] unsupported: no Symbol field for the flow's payloadType; available through the standard query API (payloadType)
+- B20-016 [opensysml-go] unsupported: no Symbol field for the flow's payloadType; available through the standard query API (payloadType)
+- B20-016 [opensysml-java] unsupported: no Symbol field for the flow's payloadType; available through the standard query API (payloadType)
+- B20-016 [opensysml-py] unsupported: no Symbol field for the flow's payloadType; available through the standard query API (payloadType)
+- B20-016 [opensysml-rs] unsupported: no Symbol field for the flow's payloadType; available through the standard query API (payloadType)
 - B20-016 [opensysml-ts-wasm] unsupported: no Symbol field for the flow's payloadType; the standard query API is not served by this backend (sysml-wasm has no Query)
-- B20-016 [opensysml-ts] unsupported: no Symbol field for the flow's payloadType; the standard query API does not offer it either
-- B20-017 [opensysml-dotnet] unsupported: no Symbol field for the flow's payloadType; the standard query API does not offer it either
-- B20-017 [opensysml-go] unsupported: no Symbol field for the flow's payloadType; the standard query API does not offer it either
-- B20-017 [opensysml-java] unsupported: no Symbol field for the flow's payloadType; the standard query API does not offer it either
-- B20-017 [opensysml-py] unsupported: no Symbol field for the flow's payloadType; the standard query API does not offer it either
-- B20-017 [opensysml-rs] unsupported: no Symbol field for the flow's payloadType; the standard query API does not offer it either
+- B20-016 [opensysml-ts] unsupported: no Symbol field for the flow's payloadType; available through the standard query API (payloadType)
+- B20-017 [opensysml-dotnet] unsupported: no Symbol field for the flow's payloadType; available through the standard query API (payloadType)
+- B20-017 [opensysml-go] unsupported: no Symbol field for the flow's payloadType; available through the standard query API (payloadType)
+- B20-017 [opensysml-java] unsupported: no Symbol field for the flow's payloadType; available through the standard query API (payloadType)
+- B20-017 [opensysml-py] unsupported: no Symbol field for the flow's payloadType; available through the standard query API (payloadType)
+- B20-017 [opensysml-rs] unsupported: no Symbol field for the flow's payloadType; available through the standard query API (payloadType)
 - B20-017 [opensysml-ts-wasm] unsupported: no Symbol field for the flow's payloadType; the standard query API is not served by this backend (sysml-wasm has no Query)
-- B20-017 [opensysml-ts] unsupported: no Symbol field for the flow's payloadType; the standard query API does not offer it either
-- B20-018 [opensysml-dotnet] unsupported: no Symbol field for the flow's payloadType; the standard query API does not offer it either
-- B20-018 [opensysml-go] unsupported: no Symbol field for the flow's payloadType; the standard query API does not offer it either
-- B20-018 [opensysml-java] unsupported: no Symbol field for the flow's payloadType; the standard query API does not offer it either
-- B20-018 [opensysml-py] unsupported: no Symbol field for the flow's payloadType; the standard query API does not offer it either
-- B20-018 [opensysml-rs] unsupported: no Symbol field for the flow's payloadType; the standard query API does not offer it either
+- B20-017 [opensysml-ts] unsupported: no Symbol field for the flow's payloadType; available through the standard query API (payloadType)
+- B20-018 [opensysml-dotnet] unsupported: no Symbol field for the flow's payloadType; available through the standard query API (payloadType)
+- B20-018 [opensysml-go] unsupported: no Symbol field for the flow's payloadType; available through the standard query API (payloadType)
+- B20-018 [opensysml-java] unsupported: no Symbol field for the flow's payloadType; available through the standard query API (payloadType)
+- B20-018 [opensysml-py] unsupported: no Symbol field for the flow's payloadType; available through the standard query API (payloadType)
+- B20-018 [opensysml-rs] unsupported: no Symbol field for the flow's payloadType; available through the standard query API (payloadType)
 - B20-018 [opensysml-ts-wasm] unsupported: no Symbol field for the flow's payloadType; the standard query API is not served by this backend (sysml-wasm has no Query)
-- B20-018 [opensysml-ts] unsupported: no Symbol field for the flow's payloadType; the standard query API does not offer it either
-- B20-019 [opensysml-dotnet] unsupported: no Symbol field for the flow's payloadType; the standard query API does not offer it either
-- B20-019 [opensysml-go] unsupported: no Symbol field for the flow's payloadType; the standard query API does not offer it either
-- B20-019 [opensysml-java] unsupported: no Symbol field for the flow's payloadType; the standard query API does not offer it either
-- B20-019 [opensysml-py] unsupported: no Symbol field for the flow's payloadType; the standard query API does not offer it either
-- B20-019 [opensysml-rs] unsupported: no Symbol field for the flow's payloadType; the standard query API does not offer it either
+- B20-018 [opensysml-ts] unsupported: no Symbol field for the flow's payloadType; available through the standard query API (payloadType)
+- B20-019 [opensysml-dotnet] unsupported: no Symbol field for the flow's payloadType; available through the standard query API (payloadType)
+- B20-019 [opensysml-go] unsupported: no Symbol field for the flow's payloadType; available through the standard query API (payloadType)
+- B20-019 [opensysml-java] unsupported: no Symbol field for the flow's payloadType; available through the standard query API (payloadType)
+- B20-019 [opensysml-py] unsupported: no Symbol field for the flow's payloadType; available through the standard query API (payloadType)
+- B20-019 [opensysml-rs] unsupported: no Symbol field for the flow's payloadType; available through the standard query API (payloadType)
 - B20-019 [opensysml-ts-wasm] unsupported: no Symbol field for the flow's payloadType; the standard query API is not served by this backend (sysml-wasm has no Query)
-- B20-019 [opensysml-ts] unsupported: no Symbol field for the flow's payloadType; the standard query API does not offer it either
-- B20-020 [opensysml-dotnet] unsupported: no Symbol field for the flow's payloadType; the standard query API does not offer it either
-- B20-020 [opensysml-go] unsupported: no Symbol field for the flow's payloadType; the standard query API does not offer it either
-- B20-020 [opensysml-java] unsupported: no Symbol field for the flow's payloadType; the standard query API does not offer it either
-- B20-020 [opensysml-py] unsupported: no Symbol field for the flow's payloadType; the standard query API does not offer it either
-- B20-020 [opensysml-rs] unsupported: no Symbol field for the flow's payloadType; the standard query API does not offer it either
+- B20-019 [opensysml-ts] unsupported: no Symbol field for the flow's payloadType; available through the standard query API (payloadType)
+- B20-020 [opensysml-dotnet] unsupported: no Symbol field for the flow's payloadType; available through the standard query API (payloadType)
+- B20-020 [opensysml-go] unsupported: no Symbol field for the flow's payloadType; available through the standard query API (payloadType)
+- B20-020 [opensysml-java] unsupported: no Symbol field for the flow's payloadType; available through the standard query API (payloadType)
+- B20-020 [opensysml-py] unsupported: no Symbol field for the flow's payloadType; available through the standard query API (payloadType)
+- B20-020 [opensysml-rs] unsupported: no Symbol field for the flow's payloadType; available through the standard query API (payloadType)
 - B20-020 [opensysml-ts-wasm] unsupported: no Symbol field for the flow's payloadType; the standard query API is not served by this backend (sysml-wasm has no Query)
-- B20-020 [opensysml-ts] unsupported: no Symbol field for the flow's payloadType; the standard query API does not offer it either
-- B20-021 [opensysml-dotnet] unsupported: no Symbol field for the flow's payloadType; the standard query API does not offer it either
-- B20-021 [opensysml-go] unsupported: no Symbol field for the flow's payloadType; the standard query API does not offer it either
-- B20-021 [opensysml-java] unsupported: no Symbol field for the flow's payloadType; the standard query API does not offer it either
-- B20-021 [opensysml-py] unsupported: no Symbol field for the flow's payloadType; the standard query API does not offer it either
-- B20-021 [opensysml-rs] unsupported: no Symbol field for the flow's payloadType; the standard query API does not offer it either
+- B20-020 [opensysml-ts] unsupported: no Symbol field for the flow's payloadType; available through the standard query API (payloadType)
+- B20-021 [opensysml-dotnet] unsupported: no Symbol field for the flow's payloadType; available through the standard query API (payloadType)
+- B20-021 [opensysml-go] unsupported: no Symbol field for the flow's payloadType; available through the standard query API (payloadType)
+- B20-021 [opensysml-java] unsupported: no Symbol field for the flow's payloadType; available through the standard query API (payloadType)
+- B20-021 [opensysml-py] unsupported: no Symbol field for the flow's payloadType; available through the standard query API (payloadType)
+- B20-021 [opensysml-rs] unsupported: no Symbol field for the flow's payloadType; available through the standard query API (payloadType)
 - B20-021 [opensysml-ts-wasm] unsupported: no Symbol field for the flow's payloadType; the standard query API is not served by this backend (sysml-wasm has no Query)
-- B20-021 [opensysml-ts] unsupported: no Symbol field for the flow's payloadType; the standard query API does not offer it either
-- B20-022 [opensysml-dotnet] unsupported: no Symbol field for the flow's payloadType; the standard query API does not offer it either
-- B20-022 [opensysml-go] unsupported: no Symbol field for the flow's payloadType; the standard query API does not offer it either
-- B20-022 [opensysml-java] unsupported: no Symbol field for the flow's payloadType; the standard query API does not offer it either
-- B20-022 [opensysml-py] unsupported: no Symbol field for the flow's payloadType; the standard query API does not offer it either
-- B20-022 [opensysml-rs] unsupported: no Symbol field for the flow's payloadType; the standard query API does not offer it either
+- B20-021 [opensysml-ts] unsupported: no Symbol field for the flow's payloadType; available through the standard query API (payloadType)
+- B20-022 [opensysml-dotnet] unsupported: no Symbol field for the flow's payloadType; available through the standard query API (payloadType)
+- B20-022 [opensysml-go] unsupported: no Symbol field for the flow's payloadType; available through the standard query API (payloadType)
+- B20-022 [opensysml-java] unsupported: no Symbol field for the flow's payloadType; available through the standard query API (payloadType)
+- B20-022 [opensysml-py] unsupported: no Symbol field for the flow's payloadType; available through the standard query API (payloadType)
+- B20-022 [opensysml-rs] unsupported: no Symbol field for the flow's payloadType; available through the standard query API (payloadType)
 - B20-022 [opensysml-ts-wasm] unsupported: no Symbol field for the flow's payloadType; the standard query API is not served by this backend (sysml-wasm has no Query)
-- B20-022 [opensysml-ts] unsupported: no Symbol field for the flow's payloadType; the standard query API does not offer it either
-- B20-023 [opensysml-dotnet] unsupported: no Symbol field for the flow's payloadType; the standard query API does not offer it either
-- B20-023 [opensysml-go] unsupported: no Symbol field for the flow's payloadType; the standard query API does not offer it either
-- B20-023 [opensysml-java] unsupported: no Symbol field for the flow's payloadType; the standard query API does not offer it either
-- B20-023 [opensysml-py] unsupported: no Symbol field for the flow's payloadType; the standard query API does not offer it either
-- B20-023 [opensysml-rs] unsupported: no Symbol field for the flow's payloadType; the standard query API does not offer it either
+- B20-022 [opensysml-ts] unsupported: no Symbol field for the flow's payloadType; available through the standard query API (payloadType)
+- B20-023 [opensysml-dotnet] unsupported: no Symbol field for the flow's payloadType; available through the standard query API (payloadType)
+- B20-023 [opensysml-go] unsupported: no Symbol field for the flow's payloadType; available through the standard query API (payloadType)
+- B20-023 [opensysml-java] unsupported: no Symbol field for the flow's payloadType; available through the standard query API (payloadType)
+- B20-023 [opensysml-py] unsupported: no Symbol field for the flow's payloadType; available through the standard query API (payloadType)
+- B20-023 [opensysml-rs] unsupported: no Symbol field for the flow's payloadType; available through the standard query API (payloadType)
 - B20-023 [opensysml-ts-wasm] unsupported: no Symbol field for the flow's payloadType; the standard query API is not served by this backend (sysml-wasm has no Query)
-- B20-023 [opensysml-ts] unsupported: no Symbol field for the flow's payloadType; the standard query API does not offer it either
-- B20-024 [opensysml-dotnet] unsupported: no Symbol field for the flow's payloadType; the standard query API does not offer it either
-- B20-024 [opensysml-go] unsupported: no Symbol field for the flow's payloadType; the standard query API does not offer it either
-- B20-024 [opensysml-java] unsupported: no Symbol field for the flow's payloadType; the standard query API does not offer it either
-- B20-024 [opensysml-py] unsupported: no Symbol field for the flow's payloadType; the standard query API does not offer it either
-- B20-024 [opensysml-rs] unsupported: no Symbol field for the flow's payloadType; the standard query API does not offer it either
+- B20-023 [opensysml-ts] unsupported: no Symbol field for the flow's payloadType; available through the standard query API (payloadType)
+- B20-024 [opensysml-dotnet] unsupported: no Symbol field for the flow's payloadType; available through the standard query API (payloadType)
+- B20-024 [opensysml-go] unsupported: no Symbol field for the flow's payloadType; available through the standard query API (payloadType)
+- B20-024 [opensysml-java] unsupported: no Symbol field for the flow's payloadType; available through the standard query API (payloadType)
+- B20-024 [opensysml-py] unsupported: no Symbol field for the flow's payloadType; available through the standard query API (payloadType)
+- B20-024 [opensysml-rs] unsupported: no Symbol field for the flow's payloadType; available through the standard query API (payloadType)
 - B20-024 [opensysml-ts-wasm] unsupported: no Symbol field for the flow's payloadType; the standard query API is not served by this backend (sysml-wasm has no Query)
-- B20-024 [opensysml-ts] unsupported: no Symbol field for the flow's payloadType; the standard query API does not offer it either
+- B20-024 [opensysml-ts] unsupported: no Symbol field for the flow's payloadType; available through the standard query API (payloadType)
 - B20-037 [opensysml-dotnet] unsupported: no Symbol field for the flow's sourceOutputFeature; the standard query API does not offer it either
 - B20-037 [opensysml-go] unsupported: no Symbol field for the flow's sourceOutputFeature; the standard query API does not offer it either
 - B20-037 [opensysml-java] unsupported: no Symbol field for the flow's sourceOutputFeature; the standard query API does not offer it either
@@ -5655,27 +5655,27 @@ Local changes at run time (tracked files only):
 - B20-060 [opensysml-ts-wasm] unsupported: no Symbol field for the flow's targetInputFeature; the standard query API is not served by this backend (sysml-wasm has no Query)
 - B20-060 [opensysml-ts] unsupported: no Symbol field for the flow's targetInputFeature; the standard query API does not offer it either
 - B20-060 [sysml-toolkit-rs-checked] error: targetInputFeature refused by the checked reader: property has an incomplete derivation
-- B20-064 [opensysml-dotnet] unsupported: no Symbol field for the flow's payloadType; the standard query API does not offer it either
-- B20-064 [opensysml-go] unsupported: no Symbol field for the flow's payloadType; the standard query API does not offer it either
-- B20-064 [opensysml-java] unsupported: no Symbol field for the flow's payloadType; the standard query API does not offer it either
-- B20-064 [opensysml-py] unsupported: no Symbol field for the flow's payloadType; the standard query API does not offer it either
-- B20-064 [opensysml-rs] unsupported: no Symbol field for the flow's payloadType; the standard query API does not offer it either
+- B20-064 [opensysml-dotnet] unsupported: no Symbol field for the flow's payloadType; available through the standard query API (payloadType)
+- B20-064 [opensysml-go] unsupported: no Symbol field for the flow's payloadType; available through the standard query API (payloadType)
+- B20-064 [opensysml-java] unsupported: no Symbol field for the flow's payloadType; available through the standard query API (payloadType)
+- B20-064 [opensysml-py] unsupported: no Symbol field for the flow's payloadType; available through the standard query API (payloadType)
+- B20-064 [opensysml-rs] unsupported: no Symbol field for the flow's payloadType; available through the standard query API (payloadType)
 - B20-064 [opensysml-ts-wasm] unsupported: no Symbol field for the flow's payloadType; the standard query API is not served by this backend (sysml-wasm has no Query)
-- B20-064 [opensysml-ts] unsupported: no Symbol field for the flow's payloadType; the standard query API does not offer it either
-- B20-065 [opensysml-dotnet] unsupported: no Symbol field for the flow's payloadType; the standard query API does not offer it either
-- B20-065 [opensysml-go] unsupported: no Symbol field for the flow's payloadType; the standard query API does not offer it either
-- B20-065 [opensysml-java] unsupported: no Symbol field for the flow's payloadType; the standard query API does not offer it either
-- B20-065 [opensysml-py] unsupported: no Symbol field for the flow's payloadType; the standard query API does not offer it either
-- B20-065 [opensysml-rs] unsupported: no Symbol field for the flow's payloadType; the standard query API does not offer it either
+- B20-064 [opensysml-ts] unsupported: no Symbol field for the flow's payloadType; available through the standard query API (payloadType)
+- B20-065 [opensysml-dotnet] unsupported: no Symbol field for the flow's payloadType; available through the standard query API (payloadType)
+- B20-065 [opensysml-go] unsupported: no Symbol field for the flow's payloadType; available through the standard query API (payloadType)
+- B20-065 [opensysml-java] unsupported: no Symbol field for the flow's payloadType; available through the standard query API (payloadType)
+- B20-065 [opensysml-py] unsupported: no Symbol field for the flow's payloadType; available through the standard query API (payloadType)
+- B20-065 [opensysml-rs] unsupported: no Symbol field for the flow's payloadType; available through the standard query API (payloadType)
 - B20-065 [opensysml-ts-wasm] unsupported: no Symbol field for the flow's payloadType; the standard query API is not served by this backend (sysml-wasm has no Query)
-- B20-065 [opensysml-ts] unsupported: no Symbol field for the flow's payloadType; the standard query API does not offer it either
-- B20-066 [opensysml-dotnet] unsupported: no Symbol field for the flow's payloadType; the standard query API does not offer it either
-- B20-066 [opensysml-go] unsupported: no Symbol field for the flow's payloadType; the standard query API does not offer it either
-- B20-066 [opensysml-java] unsupported: no Symbol field for the flow's payloadType; the standard query API does not offer it either
-- B20-066 [opensysml-py] unsupported: no Symbol field for the flow's payloadType; the standard query API does not offer it either
-- B20-066 [opensysml-rs] unsupported: no Symbol field for the flow's payloadType; the standard query API does not offer it either
+- B20-065 [opensysml-ts] unsupported: no Symbol field for the flow's payloadType; available through the standard query API (payloadType)
+- B20-066 [opensysml-dotnet] unsupported: no Symbol field for the flow's payloadType; available through the standard query API (payloadType)
+- B20-066 [opensysml-go] unsupported: no Symbol field for the flow's payloadType; available through the standard query API (payloadType)
+- B20-066 [opensysml-java] unsupported: no Symbol field for the flow's payloadType; available through the standard query API (payloadType)
+- B20-066 [opensysml-py] unsupported: no Symbol field for the flow's payloadType; available through the standard query API (payloadType)
+- B20-066 [opensysml-rs] unsupported: no Symbol field for the flow's payloadType; available through the standard query API (payloadType)
 - B20-066 [opensysml-ts-wasm] unsupported: no Symbol field for the flow's payloadType; the standard query API is not served by this backend (sysml-wasm has no Query)
-- B20-066 [opensysml-ts] unsupported: no Symbol field for the flow's payloadType; the standard query API does not offer it either
+- B20-066 [opensysml-ts] unsupported: no Symbol field for the flow's payloadType; available through the standard query API (payloadType)
 - B20-067 [opensysml-dotnet] fail: endReferences B20::Vehicle::msg: got [["B20::Vehicle::tank"],["B20::Vehicle::engine"]], want [null,null]
 - B20-067 [opensysml-go] fail: endReferences B20::Vehicle::msg: got [["B20::Vehicle::tank"],["B20::Vehicle::engine"]], want [null,null]
 - B20-067 [opensysml-java] fail: endReferences B20::Vehicle::msg: got [["B20::Vehicle::tank"],["B20::Vehicle::engine"]], want [null,null]
@@ -7532,36 +7532,27 @@ Local changes at run time (tracked files only):
 - C20-105 [opensysml-rs] unsupported: the Symbol API reports no arguments of an action
 - C20-105 [opensysml-ts-wasm] unsupported: the Symbol API reports no arguments of an action
 - C20-105 [opensysml-ts] unsupported: the Symbol API reports no arguments of an action
-- C20-106 [opensysml-dotnet-props] unsupported: referent of AssignmentActionUsage: AssignmentActionUsage::referent is not derived by OpenSysML: Requires the AssignmentActionUsage::referent engine fact: a resolved graph relationship or semantic value for this property, which the current semantic index does not provide.
 - C20-106 [opensysml-dotnet] unsupported: the Symbol API reports no arguments of an action
-- C20-106 [opensysml-go-props] unsupported: referent of AssignmentActionUsage: AssignmentActionUsage::referent is not derived by OpenSysML: Requires the AssignmentActionUsage::referent engine fact: a resolved graph relationship or semantic value for this property, which the current semantic index does not provide.
 - C20-106 [opensysml-go] unsupported: the Symbol API reports no arguments of an action
 - C20-106 [opensysml-java] unsupported: the Symbol API reports no arguments of an action
-- C20-106 [opensysml-py-props] unsupported: referent of AssignmentActionUsage: AssignmentActionUsage::referent is not derived by OpenSysML: Requires the AssignmentActionUsage::referent engine fact: a resolved graph relationship or semantic value for this property, which the current semantic index does not provide.
 - C20-106 [opensysml-py] unsupported: the Symbol API reports no arguments of an action
 - C20-106 [opensysml-rs] unsupported: the Symbol API reports no arguments of an action
 - C20-106 [opensysml-ts-wasm] unsupported: the Symbol API reports no arguments of an action
 - C20-106 [opensysml-ts] unsupported: the Symbol API reports no arguments of an action
 - C20-106 [sysml-toolkit-rs-checked] error: referent refused by the checked reader: required property has no value
 - C20-106 [sysml-toolkit-rs] fail: assignedFeature C20::Supervise::assignCount: got null, want ["C20::Supervise::count"]
-- C20-107 [opensysml-dotnet-props] unsupported: referent of AssignmentActionUsage: AssignmentActionUsage::referent is not derived by OpenSysML: Requires the AssignmentActionUsage::referent engine fact: a resolved graph relationship or semantic value for this property, which the current semantic index does not provide.
 - C20-107 [opensysml-dotnet] unsupported: the Symbol API reports no arguments of an action
-- C20-107 [opensysml-go-props] unsupported: referent of AssignmentActionUsage: AssignmentActionUsage::referent is not derived by OpenSysML: Requires the AssignmentActionUsage::referent engine fact: a resolved graph relationship or semantic value for this property, which the current semantic index does not provide.
 - C20-107 [opensysml-go] unsupported: the Symbol API reports no arguments of an action
 - C20-107 [opensysml-java] unsupported: the Symbol API reports no arguments of an action
-- C20-107 [opensysml-py-props] unsupported: referent of AssignmentActionUsage: AssignmentActionUsage::referent is not derived by OpenSysML: Requires the AssignmentActionUsage::referent engine fact: a resolved graph relationship or semantic value for this property, which the current semantic index does not provide.
 - C20-107 [opensysml-py] unsupported: the Symbol API reports no arguments of an action
 - C20-107 [opensysml-rs] unsupported: the Symbol API reports no arguments of an action
 - C20-107 [opensysml-ts-wasm] unsupported: the Symbol API reports no arguments of an action
 - C20-107 [opensysml-ts] unsupported: the Symbol API reports no arguments of an action
 - C20-107 [sysml-toolkit-rs-checked] error: referent refused by the checked reader: required property has no value
 - C20-107 [sysml-toolkit-rs] fail: assignedFeature C20::Monitor::supervise::assignCount: got null, want ["C20::Monitor::count"]
-- C20-108 [opensysml-dotnet-props] unsupported: referent of AssignmentActionUsage: AssignmentActionUsage::referent is not derived by OpenSysML: Requires the AssignmentActionUsage::referent engine fact: a resolved graph relationship or semantic value for this property, which the current semantic index does not provide.
 - C20-108 [opensysml-dotnet] unsupported: the Symbol API reports no arguments of an action
-- C20-108 [opensysml-go-props] unsupported: referent of AssignmentActionUsage: AssignmentActionUsage::referent is not derived by OpenSysML: Requires the AssignmentActionUsage::referent engine fact: a resolved graph relationship or semantic value for this property, which the current semantic index does not provide.
 - C20-108 [opensysml-go] unsupported: the Symbol API reports no arguments of an action
 - C20-108 [opensysml-java] unsupported: the Symbol API reports no arguments of an action
-- C20-108 [opensysml-py-props] unsupported: referent of AssignmentActionUsage: AssignmentActionUsage::referent is not derived by OpenSysML: Requires the AssignmentActionUsage::referent engine fact: a resolved graph relationship or semantic value for this property, which the current semantic index does not provide.
 - C20-108 [opensysml-py] unsupported: the Symbol API reports no arguments of an action
 - C20-108 [opensysml-rs] unsupported: the Symbol API reports no arguments of an action
 - C20-108 [opensysml-ts-wasm] unsupported: the Symbol API reports no arguments of an action
@@ -7778,32 +7769,23 @@ Local changes at run time (tracked files only):
 - C20-138 [opensysml-rs] unsupported: the Symbol API has no Type::input (the owned and inherited features with direction in or inout)
 - C20-138 [opensysml-ts-wasm] unsupported: the Symbol API has no Type::input (the owned and inherited features with direction in or inout)
 - C20-138 [opensysml-ts] unsupported: the Symbol API has no Type::input (the owned and inherited features with direction in or inout)
-- C20-139 [opensysml-dotnet-props] fail: inputCount C20::Supervise::whileAct: got 2, want 3
 - C20-139 [opensysml-dotnet] unsupported: the Symbol API has no Type::input (the owned and inherited features with direction in or inout)
-- C20-139 [opensysml-go-props] fail: inputCount C20::Supervise::whileAct: got 2, want 3
 - C20-139 [opensysml-go] unsupported: the Symbol API has no Type::input (the owned and inherited features with direction in or inout)
 - C20-139 [opensysml-java] unsupported: the Symbol API has no Type::input (the owned and inherited features with direction in or inout)
-- C20-139 [opensysml-py-props] fail: inputCount C20::Supervise::whileAct: got 2, want 3
 - C20-139 [opensysml-py] unsupported: the Symbol API has no Type::input (the owned and inherited features with direction in or inout)
 - C20-139 [opensysml-rs] unsupported: the Symbol API has no Type::input (the owned and inherited features with direction in or inout)
 - C20-139 [opensysml-ts-wasm] unsupported: the Symbol API has no Type::input (the owned and inherited features with direction in or inout)
 - C20-139 [opensysml-ts] unsupported: the Symbol API has no Type::input (the owned and inherited features with direction in or inout)
-- C20-140 [opensysml-dotnet-props] fail: inputCount C20::Monitor::supervise::whileAct: got 2, want 3
 - C20-140 [opensysml-dotnet] unsupported: the Symbol API has no Type::input (the owned and inherited features with direction in or inout)
-- C20-140 [opensysml-go-props] fail: inputCount C20::Monitor::supervise::whileAct: got 2, want 3
 - C20-140 [opensysml-go] unsupported: the Symbol API has no Type::input (the owned and inherited features with direction in or inout)
 - C20-140 [opensysml-java] unsupported: the Symbol API has no Type::input (the owned and inherited features with direction in or inout)
-- C20-140 [opensysml-py-props] fail: inputCount C20::Monitor::supervise::whileAct: got 2, want 3
 - C20-140 [opensysml-py] unsupported: the Symbol API has no Type::input (the owned and inherited features with direction in or inout)
 - C20-140 [opensysml-rs] unsupported: the Symbol API has no Type::input (the owned and inherited features with direction in or inout)
 - C20-140 [opensysml-ts-wasm] unsupported: the Symbol API has no Type::input (the owned and inherited features with direction in or inout)
 - C20-140 [opensysml-ts] unsupported: the Symbol API has no Type::input (the owned and inherited features with direction in or inout)
-- C20-141 [opensysml-dotnet-props] fail: inputCount C20::Monitor::supervise::whileAct: got 2, want 3
 - C20-141 [opensysml-dotnet] unsupported: the Symbol API has no Type::input (the owned and inherited features with direction in or inout)
-- C20-141 [opensysml-go-props] fail: inputCount C20::Monitor::supervise::whileAct: got 2, want 3
 - C20-141 [opensysml-go] unsupported: the Symbol API has no Type::input (the owned and inherited features with direction in or inout)
 - C20-141 [opensysml-java] unsupported: the Symbol API has no Type::input (the owned and inherited features with direction in or inout)
-- C20-141 [opensysml-py-props] fail: inputCount C20::Monitor::supervise::whileAct: got 2, want 3
 - C20-141 [opensysml-py] unsupported: the Symbol API has no Type::input (the owned and inherited features with direction in or inout)
 - C20-141 [opensysml-rs] unsupported: the Symbol API has no Type::input (the owned and inherited features with direction in or inout)
 - C20-141 [opensysml-ts-wasm] unsupported: the Symbol API has no Type::input (the owned and inherited features with direction in or inout)
@@ -9881,258 +9863,258 @@ Local changes at run time (tracked files only):
 - C21-252 [opensysml-rs] unsupported: the Symbol API reports neither the arguments of an action nor expression structure, so no constructor expression is reachable
 - C21-252 [opensysml-ts-wasm] unsupported: the Symbol API reports neither the arguments of an action nor expression structure, so no constructor expression is reachable
 - C21-252 [opensysml-ts] unsupported: the Symbol API reports neither the arguments of an action nor expression structure, so no constructor expression is reachable
-- C30-001 [opensysml-dotnet] unsupported: no Symbol field for entryAction; the standard query API does not offer it either
-- C30-001 [opensysml-go] unsupported: no Symbol field for entryAction; the standard query API does not offer it either
-- C30-001 [opensysml-java] unsupported: no Symbol field for entryAction; the standard query API does not offer it either
-- C30-001 [opensysml-py] unsupported: no Symbol field for entryAction; the standard query API does not offer it either
-- C30-001 [opensysml-rs] unsupported: no Symbol field for entryAction; the standard query API does not offer it either
+- C30-001 [opensysml-dotnet] unsupported: no Symbol field for entryAction; available through the standard query API (entryAction)
+- C30-001 [opensysml-go] unsupported: no Symbol field for entryAction; available through the standard query API (entryAction)
+- C30-001 [opensysml-java] unsupported: no Symbol field for entryAction; available through the standard query API (entryAction)
+- C30-001 [opensysml-py] unsupported: no Symbol field for entryAction; available through the standard query API (entryAction)
+- C30-001 [opensysml-rs] unsupported: no Symbol field for entryAction; available through the standard query API (entryAction)
 - C30-001 [opensysml-ts-wasm] unsupported: no Symbol field for entryAction; the standard query API is not served by this backend (sysml-wasm has no Query)
-- C30-001 [opensysml-ts] unsupported: no Symbol field for entryAction; the standard query API does not offer it either
-- C30-002 [opensysml-dotnet] unsupported: no Symbol field for entryAction; the standard query API does not offer it either
-- C30-002 [opensysml-go] unsupported: no Symbol field for entryAction; the standard query API does not offer it either
-- C30-002 [opensysml-java] unsupported: no Symbol field for entryAction; the standard query API does not offer it either
-- C30-002 [opensysml-py] unsupported: no Symbol field for entryAction; the standard query API does not offer it either
-- C30-002 [opensysml-rs] unsupported: no Symbol field for entryAction; the standard query API does not offer it either
+- C30-001 [opensysml-ts] unsupported: no Symbol field for entryAction; available through the standard query API (entryAction)
+- C30-002 [opensysml-dotnet] unsupported: no Symbol field for entryAction; available through the standard query API (entryAction)
+- C30-002 [opensysml-go] unsupported: no Symbol field for entryAction; available through the standard query API (entryAction)
+- C30-002 [opensysml-java] unsupported: no Symbol field for entryAction; available through the standard query API (entryAction)
+- C30-002 [opensysml-py] unsupported: no Symbol field for entryAction; available through the standard query API (entryAction)
+- C30-002 [opensysml-rs] unsupported: no Symbol field for entryAction; available through the standard query API (entryAction)
 - C30-002 [opensysml-ts-wasm] unsupported: no Symbol field for entryAction; the standard query API is not served by this backend (sysml-wasm has no Query)
-- C30-002 [opensysml-ts] unsupported: no Symbol field for entryAction; the standard query API does not offer it either
-- C30-003 [opensysml-dotnet] unsupported: no Symbol field for entryAction; the standard query API does not offer it either
-- C30-003 [opensysml-go] unsupported: no Symbol field for entryAction; the standard query API does not offer it either
-- C30-003 [opensysml-java] unsupported: no Symbol field for entryAction; the standard query API does not offer it either
-- C30-003 [opensysml-py] unsupported: no Symbol field for entryAction; the standard query API does not offer it either
-- C30-003 [opensysml-rs] unsupported: no Symbol field for entryAction; the standard query API does not offer it either
+- C30-002 [opensysml-ts] unsupported: no Symbol field for entryAction; available through the standard query API (entryAction)
+- C30-003 [opensysml-dotnet] unsupported: no Symbol field for entryAction; available through the standard query API (entryAction)
+- C30-003 [opensysml-go] unsupported: no Symbol field for entryAction; available through the standard query API (entryAction)
+- C30-003 [opensysml-java] unsupported: no Symbol field for entryAction; available through the standard query API (entryAction)
+- C30-003 [opensysml-py] unsupported: no Symbol field for entryAction; available through the standard query API (entryAction)
+- C30-003 [opensysml-rs] unsupported: no Symbol field for entryAction; available through the standard query API (entryAction)
 - C30-003 [opensysml-ts-wasm] unsupported: no Symbol field for entryAction; the standard query API is not served by this backend (sysml-wasm has no Query)
-- C30-003 [opensysml-ts] unsupported: no Symbol field for entryAction; the standard query API does not offer it either
-- C30-004 [opensysml-dotnet] unsupported: no Symbol field for entryAction; the standard query API does not offer it either
-- C30-004 [opensysml-go] unsupported: no Symbol field for entryAction; the standard query API does not offer it either
-- C30-004 [opensysml-java] unsupported: no Symbol field for entryAction; the standard query API does not offer it either
-- C30-004 [opensysml-py] unsupported: no Symbol field for entryAction; the standard query API does not offer it either
-- C30-004 [opensysml-rs] unsupported: no Symbol field for entryAction; the standard query API does not offer it either
+- C30-003 [opensysml-ts] unsupported: no Symbol field for entryAction; available through the standard query API (entryAction)
+- C30-004 [opensysml-dotnet] unsupported: no Symbol field for entryAction; available through the standard query API (entryAction)
+- C30-004 [opensysml-go] unsupported: no Symbol field for entryAction; available through the standard query API (entryAction)
+- C30-004 [opensysml-java] unsupported: no Symbol field for entryAction; available through the standard query API (entryAction)
+- C30-004 [opensysml-py] unsupported: no Symbol field for entryAction; available through the standard query API (entryAction)
+- C30-004 [opensysml-rs] unsupported: no Symbol field for entryAction; available through the standard query API (entryAction)
 - C30-004 [opensysml-ts-wasm] unsupported: no Symbol field for entryAction; the standard query API is not served by this backend (sysml-wasm has no Query)
-- C30-004 [opensysml-ts] unsupported: no Symbol field for entryAction; the standard query API does not offer it either
-- C30-005 [opensysml-dotnet] unsupported: no Symbol field for entryAction; the standard query API does not offer it either
-- C30-005 [opensysml-go] unsupported: no Symbol field for entryAction; the standard query API does not offer it either
-- C30-005 [opensysml-java] unsupported: no Symbol field for entryAction; the standard query API does not offer it either
-- C30-005 [opensysml-py] unsupported: no Symbol field for entryAction; the standard query API does not offer it either
-- C30-005 [opensysml-rs] unsupported: no Symbol field for entryAction; the standard query API does not offer it either
+- C30-004 [opensysml-ts] unsupported: no Symbol field for entryAction; available through the standard query API (entryAction)
+- C30-005 [opensysml-dotnet] unsupported: no Symbol field for entryAction; available through the standard query API (entryAction)
+- C30-005 [opensysml-go] unsupported: no Symbol field for entryAction; available through the standard query API (entryAction)
+- C30-005 [opensysml-java] unsupported: no Symbol field for entryAction; available through the standard query API (entryAction)
+- C30-005 [opensysml-py] unsupported: no Symbol field for entryAction; available through the standard query API (entryAction)
+- C30-005 [opensysml-rs] unsupported: no Symbol field for entryAction; available through the standard query API (entryAction)
 - C30-005 [opensysml-ts-wasm] unsupported: no Symbol field for entryAction; the standard query API is not served by this backend (sysml-wasm has no Query)
-- C30-005 [opensysml-ts] unsupported: no Symbol field for entryAction; the standard query API does not offer it either
-- C30-006 [opensysml-dotnet] unsupported: no Symbol field for entryAction; the standard query API does not offer it either
-- C30-006 [opensysml-go] unsupported: no Symbol field for entryAction; the standard query API does not offer it either
-- C30-006 [opensysml-java] unsupported: no Symbol field for entryAction; the standard query API does not offer it either
-- C30-006 [opensysml-py] unsupported: no Symbol field for entryAction; the standard query API does not offer it either
-- C30-006 [opensysml-rs] unsupported: no Symbol field for entryAction; the standard query API does not offer it either
+- C30-005 [opensysml-ts] unsupported: no Symbol field for entryAction; available through the standard query API (entryAction)
+- C30-006 [opensysml-dotnet] unsupported: no Symbol field for entryAction; available through the standard query API (entryAction)
+- C30-006 [opensysml-go] unsupported: no Symbol field for entryAction; available through the standard query API (entryAction)
+- C30-006 [opensysml-java] unsupported: no Symbol field for entryAction; available through the standard query API (entryAction)
+- C30-006 [opensysml-py] unsupported: no Symbol field for entryAction; available through the standard query API (entryAction)
+- C30-006 [opensysml-rs] unsupported: no Symbol field for entryAction; available through the standard query API (entryAction)
 - C30-006 [opensysml-ts-wasm] unsupported: no Symbol field for entryAction; the standard query API is not served by this backend (sysml-wasm has no Query)
-- C30-006 [opensysml-ts] unsupported: no Symbol field for entryAction; the standard query API does not offer it either
-- C30-007 [opensysml-dotnet] unsupported: no Symbol field for entryAction; the standard query API does not offer it either
-- C30-007 [opensysml-go] unsupported: no Symbol field for entryAction; the standard query API does not offer it either
-- C30-007 [opensysml-java] unsupported: no Symbol field for entryAction; the standard query API does not offer it either
-- C30-007 [opensysml-py] unsupported: no Symbol field for entryAction; the standard query API does not offer it either
-- C30-007 [opensysml-rs] unsupported: no Symbol field for entryAction; the standard query API does not offer it either
+- C30-006 [opensysml-ts] unsupported: no Symbol field for entryAction; available through the standard query API (entryAction)
+- C30-007 [opensysml-dotnet] unsupported: no Symbol field for entryAction; available through the standard query API (entryAction)
+- C30-007 [opensysml-go] unsupported: no Symbol field for entryAction; available through the standard query API (entryAction)
+- C30-007 [opensysml-java] unsupported: no Symbol field for entryAction; available through the standard query API (entryAction)
+- C30-007 [opensysml-py] unsupported: no Symbol field for entryAction; available through the standard query API (entryAction)
+- C30-007 [opensysml-rs] unsupported: no Symbol field for entryAction; available through the standard query API (entryAction)
 - C30-007 [opensysml-ts-wasm] unsupported: no Symbol field for entryAction; the standard query API is not served by this backend (sysml-wasm has no Query)
-- C30-007 [opensysml-ts] unsupported: no Symbol field for entryAction; the standard query API does not offer it either
-- C30-008 [opensysml-dotnet] unsupported: no Symbol field for entryAction; the standard query API does not offer it either
-- C30-008 [opensysml-go] unsupported: no Symbol field for entryAction; the standard query API does not offer it either
-- C30-008 [opensysml-java] unsupported: no Symbol field for entryAction; the standard query API does not offer it either
-- C30-008 [opensysml-py] unsupported: no Symbol field for entryAction; the standard query API does not offer it either
-- C30-008 [opensysml-rs] unsupported: no Symbol field for entryAction; the standard query API does not offer it either
+- C30-007 [opensysml-ts] unsupported: no Symbol field for entryAction; available through the standard query API (entryAction)
+- C30-008 [opensysml-dotnet] unsupported: no Symbol field for entryAction; available through the standard query API (entryAction)
+- C30-008 [opensysml-go] unsupported: no Symbol field for entryAction; available through the standard query API (entryAction)
+- C30-008 [opensysml-java] unsupported: no Symbol field for entryAction; available through the standard query API (entryAction)
+- C30-008 [opensysml-py] unsupported: no Symbol field for entryAction; available through the standard query API (entryAction)
+- C30-008 [opensysml-rs] unsupported: no Symbol field for entryAction; available through the standard query API (entryAction)
 - C30-008 [opensysml-ts-wasm] unsupported: no Symbol field for entryAction; the standard query API is not served by this backend (sysml-wasm has no Query)
-- C30-008 [opensysml-ts] unsupported: no Symbol field for entryAction; the standard query API does not offer it either
-- C30-009 [opensysml-dotnet] unsupported: no Symbol field for entryAction; the standard query API does not offer it either
-- C30-009 [opensysml-go] unsupported: no Symbol field for entryAction; the standard query API does not offer it either
-- C30-009 [opensysml-java] unsupported: no Symbol field for entryAction; the standard query API does not offer it either
-- C30-009 [opensysml-py] unsupported: no Symbol field for entryAction; the standard query API does not offer it either
-- C30-009 [opensysml-rs] unsupported: no Symbol field for entryAction; the standard query API does not offer it either
+- C30-008 [opensysml-ts] unsupported: no Symbol field for entryAction; available through the standard query API (entryAction)
+- C30-009 [opensysml-dotnet] unsupported: no Symbol field for entryAction; available through the standard query API (entryAction)
+- C30-009 [opensysml-go] unsupported: no Symbol field for entryAction; available through the standard query API (entryAction)
+- C30-009 [opensysml-java] unsupported: no Symbol field for entryAction; available through the standard query API (entryAction)
+- C30-009 [opensysml-py] unsupported: no Symbol field for entryAction; available through the standard query API (entryAction)
+- C30-009 [opensysml-rs] unsupported: no Symbol field for entryAction; available through the standard query API (entryAction)
 - C30-009 [opensysml-ts-wasm] unsupported: no Symbol field for entryAction; the standard query API is not served by this backend (sysml-wasm has no Query)
-- C30-009 [opensysml-ts] unsupported: no Symbol field for entryAction; the standard query API does not offer it either
-- C30-010 [opensysml-dotnet] unsupported: no Symbol field for entryAction; the standard query API does not offer it either
-- C30-010 [opensysml-go] unsupported: no Symbol field for entryAction; the standard query API does not offer it either
-- C30-010 [opensysml-java] unsupported: no Symbol field for entryAction; the standard query API does not offer it either
-- C30-010 [opensysml-py] unsupported: no Symbol field for entryAction; the standard query API does not offer it either
-- C30-010 [opensysml-rs] unsupported: no Symbol field for entryAction; the standard query API does not offer it either
+- C30-009 [opensysml-ts] unsupported: no Symbol field for entryAction; available through the standard query API (entryAction)
+- C30-010 [opensysml-dotnet] unsupported: no Symbol field for entryAction; available through the standard query API (entryAction)
+- C30-010 [opensysml-go] unsupported: no Symbol field for entryAction; available through the standard query API (entryAction)
+- C30-010 [opensysml-java] unsupported: no Symbol field for entryAction; available through the standard query API (entryAction)
+- C30-010 [opensysml-py] unsupported: no Symbol field for entryAction; available through the standard query API (entryAction)
+- C30-010 [opensysml-rs] unsupported: no Symbol field for entryAction; available through the standard query API (entryAction)
 - C30-010 [opensysml-ts-wasm] unsupported: no Symbol field for entryAction; the standard query API is not served by this backend (sysml-wasm has no Query)
-- C30-010 [opensysml-ts] unsupported: no Symbol field for entryAction; the standard query API does not offer it either
-- C30-011 [opensysml-dotnet] unsupported: no Symbol field for entryAction; the standard query API does not offer it either
-- C30-011 [opensysml-go] unsupported: no Symbol field for entryAction; the standard query API does not offer it either
-- C30-011 [opensysml-java] unsupported: no Symbol field for entryAction; the standard query API does not offer it either
-- C30-011 [opensysml-py] unsupported: no Symbol field for entryAction; the standard query API does not offer it either
-- C30-011 [opensysml-rs] unsupported: no Symbol field for entryAction; the standard query API does not offer it either
+- C30-010 [opensysml-ts] unsupported: no Symbol field for entryAction; available through the standard query API (entryAction)
+- C30-011 [opensysml-dotnet] unsupported: no Symbol field for entryAction; available through the standard query API (entryAction)
+- C30-011 [opensysml-go] unsupported: no Symbol field for entryAction; available through the standard query API (entryAction)
+- C30-011 [opensysml-java] unsupported: no Symbol field for entryAction; available through the standard query API (entryAction)
+- C30-011 [opensysml-py] unsupported: no Symbol field for entryAction; available through the standard query API (entryAction)
+- C30-011 [opensysml-rs] unsupported: no Symbol field for entryAction; available through the standard query API (entryAction)
 - C30-011 [opensysml-ts-wasm] unsupported: no Symbol field for entryAction; the standard query API is not served by this backend (sysml-wasm has no Query)
-- C30-011 [opensysml-ts] unsupported: no Symbol field for entryAction; the standard query API does not offer it either
-- C30-012 [opensysml-dotnet] unsupported: no Symbol field for entryAction; the standard query API does not offer it either
-- C30-012 [opensysml-go] unsupported: no Symbol field for entryAction; the standard query API does not offer it either
-- C30-012 [opensysml-java] unsupported: no Symbol field for entryAction; the standard query API does not offer it either
-- C30-012 [opensysml-py] unsupported: no Symbol field for entryAction; the standard query API does not offer it either
-- C30-012 [opensysml-rs] unsupported: no Symbol field for entryAction; the standard query API does not offer it either
+- C30-011 [opensysml-ts] unsupported: no Symbol field for entryAction; available through the standard query API (entryAction)
+- C30-012 [opensysml-dotnet] unsupported: no Symbol field for entryAction; available through the standard query API (entryAction)
+- C30-012 [opensysml-go] unsupported: no Symbol field for entryAction; available through the standard query API (entryAction)
+- C30-012 [opensysml-java] unsupported: no Symbol field for entryAction; available through the standard query API (entryAction)
+- C30-012 [opensysml-py] unsupported: no Symbol field for entryAction; available through the standard query API (entryAction)
+- C30-012 [opensysml-rs] unsupported: no Symbol field for entryAction; available through the standard query API (entryAction)
 - C30-012 [opensysml-ts-wasm] unsupported: no Symbol field for entryAction; the standard query API is not served by this backend (sysml-wasm has no Query)
-- C30-012 [opensysml-ts] unsupported: no Symbol field for entryAction; the standard query API does not offer it either
-- C30-013 [opensysml-dotnet] unsupported: no Symbol field for doAction; the standard query API does not offer it either
-- C30-013 [opensysml-go] unsupported: no Symbol field for doAction; the standard query API does not offer it either
-- C30-013 [opensysml-java] unsupported: no Symbol field for doAction; the standard query API does not offer it either
-- C30-013 [opensysml-py] unsupported: no Symbol field for doAction; the standard query API does not offer it either
-- C30-013 [opensysml-rs] unsupported: no Symbol field for doAction; the standard query API does not offer it either
+- C30-012 [opensysml-ts] unsupported: no Symbol field for entryAction; available through the standard query API (entryAction)
+- C30-013 [opensysml-dotnet] unsupported: no Symbol field for doAction; available through the standard query API (doAction)
+- C30-013 [opensysml-go] unsupported: no Symbol field for doAction; available through the standard query API (doAction)
+- C30-013 [opensysml-java] unsupported: no Symbol field for doAction; available through the standard query API (doAction)
+- C30-013 [opensysml-py] unsupported: no Symbol field for doAction; available through the standard query API (doAction)
+- C30-013 [opensysml-rs] unsupported: no Symbol field for doAction; available through the standard query API (doAction)
 - C30-013 [opensysml-ts-wasm] unsupported: no Symbol field for doAction; the standard query API is not served by this backend (sysml-wasm has no Query)
-- C30-013 [opensysml-ts] unsupported: no Symbol field for doAction; the standard query API does not offer it either
-- C30-014 [opensysml-dotnet] unsupported: no Symbol field for doAction; the standard query API does not offer it either
-- C30-014 [opensysml-go] unsupported: no Symbol field for doAction; the standard query API does not offer it either
-- C30-014 [opensysml-java] unsupported: no Symbol field for doAction; the standard query API does not offer it either
-- C30-014 [opensysml-py] unsupported: no Symbol field for doAction; the standard query API does not offer it either
-- C30-014 [opensysml-rs] unsupported: no Symbol field for doAction; the standard query API does not offer it either
+- C30-013 [opensysml-ts] unsupported: no Symbol field for doAction; available through the standard query API (doAction)
+- C30-014 [opensysml-dotnet] unsupported: no Symbol field for doAction; available through the standard query API (doAction)
+- C30-014 [opensysml-go] unsupported: no Symbol field for doAction; available through the standard query API (doAction)
+- C30-014 [opensysml-java] unsupported: no Symbol field for doAction; available through the standard query API (doAction)
+- C30-014 [opensysml-py] unsupported: no Symbol field for doAction; available through the standard query API (doAction)
+- C30-014 [opensysml-rs] unsupported: no Symbol field for doAction; available through the standard query API (doAction)
 - C30-014 [opensysml-ts-wasm] unsupported: no Symbol field for doAction; the standard query API is not served by this backend (sysml-wasm has no Query)
-- C30-014 [opensysml-ts] unsupported: no Symbol field for doAction; the standard query API does not offer it either
-- C30-015 [opensysml-dotnet] unsupported: no Symbol field for doAction; the standard query API does not offer it either
-- C30-015 [opensysml-go] unsupported: no Symbol field for doAction; the standard query API does not offer it either
-- C30-015 [opensysml-java] unsupported: no Symbol field for doAction; the standard query API does not offer it either
-- C30-015 [opensysml-py] unsupported: no Symbol field for doAction; the standard query API does not offer it either
-- C30-015 [opensysml-rs] unsupported: no Symbol field for doAction; the standard query API does not offer it either
+- C30-014 [opensysml-ts] unsupported: no Symbol field for doAction; available through the standard query API (doAction)
+- C30-015 [opensysml-dotnet] unsupported: no Symbol field for doAction; available through the standard query API (doAction)
+- C30-015 [opensysml-go] unsupported: no Symbol field for doAction; available through the standard query API (doAction)
+- C30-015 [opensysml-java] unsupported: no Symbol field for doAction; available through the standard query API (doAction)
+- C30-015 [opensysml-py] unsupported: no Symbol field for doAction; available through the standard query API (doAction)
+- C30-015 [opensysml-rs] unsupported: no Symbol field for doAction; available through the standard query API (doAction)
 - C30-015 [opensysml-ts-wasm] unsupported: no Symbol field for doAction; the standard query API is not served by this backend (sysml-wasm has no Query)
-- C30-015 [opensysml-ts] unsupported: no Symbol field for doAction; the standard query API does not offer it either
-- C30-016 [opensysml-dotnet] unsupported: no Symbol field for doAction; the standard query API does not offer it either
-- C30-016 [opensysml-go] unsupported: no Symbol field for doAction; the standard query API does not offer it either
-- C30-016 [opensysml-java] unsupported: no Symbol field for doAction; the standard query API does not offer it either
-- C30-016 [opensysml-py] unsupported: no Symbol field for doAction; the standard query API does not offer it either
-- C30-016 [opensysml-rs] unsupported: no Symbol field for doAction; the standard query API does not offer it either
+- C30-015 [opensysml-ts] unsupported: no Symbol field for doAction; available through the standard query API (doAction)
+- C30-016 [opensysml-dotnet] unsupported: no Symbol field for doAction; available through the standard query API (doAction)
+- C30-016 [opensysml-go] unsupported: no Symbol field for doAction; available through the standard query API (doAction)
+- C30-016 [opensysml-java] unsupported: no Symbol field for doAction; available through the standard query API (doAction)
+- C30-016 [opensysml-py] unsupported: no Symbol field for doAction; available through the standard query API (doAction)
+- C30-016 [opensysml-rs] unsupported: no Symbol field for doAction; available through the standard query API (doAction)
 - C30-016 [opensysml-ts-wasm] unsupported: no Symbol field for doAction; the standard query API is not served by this backend (sysml-wasm has no Query)
-- C30-016 [opensysml-ts] unsupported: no Symbol field for doAction; the standard query API does not offer it either
-- C30-017 [opensysml-dotnet] unsupported: no Symbol field for doAction; the standard query API does not offer it either
-- C30-017 [opensysml-go] unsupported: no Symbol field for doAction; the standard query API does not offer it either
-- C30-017 [opensysml-java] unsupported: no Symbol field for doAction; the standard query API does not offer it either
-- C30-017 [opensysml-py] unsupported: no Symbol field for doAction; the standard query API does not offer it either
-- C30-017 [opensysml-rs] unsupported: no Symbol field for doAction; the standard query API does not offer it either
+- C30-016 [opensysml-ts] unsupported: no Symbol field for doAction; available through the standard query API (doAction)
+- C30-017 [opensysml-dotnet] unsupported: no Symbol field for doAction; available through the standard query API (doAction)
+- C30-017 [opensysml-go] unsupported: no Symbol field for doAction; available through the standard query API (doAction)
+- C30-017 [opensysml-java] unsupported: no Symbol field for doAction; available through the standard query API (doAction)
+- C30-017 [opensysml-py] unsupported: no Symbol field for doAction; available through the standard query API (doAction)
+- C30-017 [opensysml-rs] unsupported: no Symbol field for doAction; available through the standard query API (doAction)
 - C30-017 [opensysml-ts-wasm] unsupported: no Symbol field for doAction; the standard query API is not served by this backend (sysml-wasm has no Query)
-- C30-017 [opensysml-ts] unsupported: no Symbol field for doAction; the standard query API does not offer it either
-- C30-018 [opensysml-dotnet] unsupported: no Symbol field for doAction; the standard query API does not offer it either
-- C30-018 [opensysml-go] unsupported: no Symbol field for doAction; the standard query API does not offer it either
-- C30-018 [opensysml-java] unsupported: no Symbol field for doAction; the standard query API does not offer it either
-- C30-018 [opensysml-py] unsupported: no Symbol field for doAction; the standard query API does not offer it either
-- C30-018 [opensysml-rs] unsupported: no Symbol field for doAction; the standard query API does not offer it either
+- C30-017 [opensysml-ts] unsupported: no Symbol field for doAction; available through the standard query API (doAction)
+- C30-018 [opensysml-dotnet] unsupported: no Symbol field for doAction; available through the standard query API (doAction)
+- C30-018 [opensysml-go] unsupported: no Symbol field for doAction; available through the standard query API (doAction)
+- C30-018 [opensysml-java] unsupported: no Symbol field for doAction; available through the standard query API (doAction)
+- C30-018 [opensysml-py] unsupported: no Symbol field for doAction; available through the standard query API (doAction)
+- C30-018 [opensysml-rs] unsupported: no Symbol field for doAction; available through the standard query API (doAction)
 - C30-018 [opensysml-ts-wasm] unsupported: no Symbol field for doAction; the standard query API is not served by this backend (sysml-wasm has no Query)
-- C30-018 [opensysml-ts] unsupported: no Symbol field for doAction; the standard query API does not offer it either
-- C30-019 [opensysml-dotnet] unsupported: no Symbol field for doAction; the standard query API does not offer it either
-- C30-019 [opensysml-go] unsupported: no Symbol field for doAction; the standard query API does not offer it either
-- C30-019 [opensysml-java] unsupported: no Symbol field for doAction; the standard query API does not offer it either
-- C30-019 [opensysml-py] unsupported: no Symbol field for doAction; the standard query API does not offer it either
-- C30-019 [opensysml-rs] unsupported: no Symbol field for doAction; the standard query API does not offer it either
+- C30-018 [opensysml-ts] unsupported: no Symbol field for doAction; available through the standard query API (doAction)
+- C30-019 [opensysml-dotnet] unsupported: no Symbol field for doAction; available through the standard query API (doAction)
+- C30-019 [opensysml-go] unsupported: no Symbol field for doAction; available through the standard query API (doAction)
+- C30-019 [opensysml-java] unsupported: no Symbol field for doAction; available through the standard query API (doAction)
+- C30-019 [opensysml-py] unsupported: no Symbol field for doAction; available through the standard query API (doAction)
+- C30-019 [opensysml-rs] unsupported: no Symbol field for doAction; available through the standard query API (doAction)
 - C30-019 [opensysml-ts-wasm] unsupported: no Symbol field for doAction; the standard query API is not served by this backend (sysml-wasm has no Query)
-- C30-019 [opensysml-ts] unsupported: no Symbol field for doAction; the standard query API does not offer it either
-- C30-020 [opensysml-dotnet] unsupported: no Symbol field for doAction; the standard query API does not offer it either
-- C30-020 [opensysml-go] unsupported: no Symbol field for doAction; the standard query API does not offer it either
-- C30-020 [opensysml-java] unsupported: no Symbol field for doAction; the standard query API does not offer it either
-- C30-020 [opensysml-py] unsupported: no Symbol field for doAction; the standard query API does not offer it either
-- C30-020 [opensysml-rs] unsupported: no Symbol field for doAction; the standard query API does not offer it either
+- C30-019 [opensysml-ts] unsupported: no Symbol field for doAction; available through the standard query API (doAction)
+- C30-020 [opensysml-dotnet] unsupported: no Symbol field for doAction; available through the standard query API (doAction)
+- C30-020 [opensysml-go] unsupported: no Symbol field for doAction; available through the standard query API (doAction)
+- C30-020 [opensysml-java] unsupported: no Symbol field for doAction; available through the standard query API (doAction)
+- C30-020 [opensysml-py] unsupported: no Symbol field for doAction; available through the standard query API (doAction)
+- C30-020 [opensysml-rs] unsupported: no Symbol field for doAction; available through the standard query API (doAction)
 - C30-020 [opensysml-ts-wasm] unsupported: no Symbol field for doAction; the standard query API is not served by this backend (sysml-wasm has no Query)
-- C30-020 [opensysml-ts] unsupported: no Symbol field for doAction; the standard query API does not offer it either
-- C30-021 [opensysml-dotnet] unsupported: no Symbol field for doAction; the standard query API does not offer it either
-- C30-021 [opensysml-go] unsupported: no Symbol field for doAction; the standard query API does not offer it either
-- C30-021 [opensysml-java] unsupported: no Symbol field for doAction; the standard query API does not offer it either
-- C30-021 [opensysml-py] unsupported: no Symbol field for doAction; the standard query API does not offer it either
-- C30-021 [opensysml-rs] unsupported: no Symbol field for doAction; the standard query API does not offer it either
+- C30-020 [opensysml-ts] unsupported: no Symbol field for doAction; available through the standard query API (doAction)
+- C30-021 [opensysml-dotnet] unsupported: no Symbol field for doAction; available through the standard query API (doAction)
+- C30-021 [opensysml-go] unsupported: no Symbol field for doAction; available through the standard query API (doAction)
+- C30-021 [opensysml-java] unsupported: no Symbol field for doAction; available through the standard query API (doAction)
+- C30-021 [opensysml-py] unsupported: no Symbol field for doAction; available through the standard query API (doAction)
+- C30-021 [opensysml-rs] unsupported: no Symbol field for doAction; available through the standard query API (doAction)
 - C30-021 [opensysml-ts-wasm] unsupported: no Symbol field for doAction; the standard query API is not served by this backend (sysml-wasm has no Query)
-- C30-021 [opensysml-ts] unsupported: no Symbol field for doAction; the standard query API does not offer it either
-- C30-022 [opensysml-dotnet] unsupported: no Symbol field for doAction; the standard query API does not offer it either
-- C30-022 [opensysml-go] unsupported: no Symbol field for doAction; the standard query API does not offer it either
-- C30-022 [opensysml-java] unsupported: no Symbol field for doAction; the standard query API does not offer it either
-- C30-022 [opensysml-py] unsupported: no Symbol field for doAction; the standard query API does not offer it either
-- C30-022 [opensysml-rs] unsupported: no Symbol field for doAction; the standard query API does not offer it either
+- C30-021 [opensysml-ts] unsupported: no Symbol field for doAction; available through the standard query API (doAction)
+- C30-022 [opensysml-dotnet] unsupported: no Symbol field for doAction; available through the standard query API (doAction)
+- C30-022 [opensysml-go] unsupported: no Symbol field for doAction; available through the standard query API (doAction)
+- C30-022 [opensysml-java] unsupported: no Symbol field for doAction; available through the standard query API (doAction)
+- C30-022 [opensysml-py] unsupported: no Symbol field for doAction; available through the standard query API (doAction)
+- C30-022 [opensysml-rs] unsupported: no Symbol field for doAction; available through the standard query API (doAction)
 - C30-022 [opensysml-ts-wasm] unsupported: no Symbol field for doAction; the standard query API is not served by this backend (sysml-wasm has no Query)
-- C30-022 [opensysml-ts] unsupported: no Symbol field for doAction; the standard query API does not offer it either
-- C30-023 [opensysml-dotnet] unsupported: no Symbol field for doAction; the standard query API does not offer it either
-- C30-023 [opensysml-go] unsupported: no Symbol field for doAction; the standard query API does not offer it either
-- C30-023 [opensysml-java] unsupported: no Symbol field for doAction; the standard query API does not offer it either
-- C30-023 [opensysml-py] unsupported: no Symbol field for doAction; the standard query API does not offer it either
-- C30-023 [opensysml-rs] unsupported: no Symbol field for doAction; the standard query API does not offer it either
+- C30-022 [opensysml-ts] unsupported: no Symbol field for doAction; available through the standard query API (doAction)
+- C30-023 [opensysml-dotnet] unsupported: no Symbol field for doAction; available through the standard query API (doAction)
+- C30-023 [opensysml-go] unsupported: no Symbol field for doAction; available through the standard query API (doAction)
+- C30-023 [opensysml-java] unsupported: no Symbol field for doAction; available through the standard query API (doAction)
+- C30-023 [opensysml-py] unsupported: no Symbol field for doAction; available through the standard query API (doAction)
+- C30-023 [opensysml-rs] unsupported: no Symbol field for doAction; available through the standard query API (doAction)
 - C30-023 [opensysml-ts-wasm] unsupported: no Symbol field for doAction; the standard query API is not served by this backend (sysml-wasm has no Query)
-- C30-023 [opensysml-ts] unsupported: no Symbol field for doAction; the standard query API does not offer it either
-- C30-024 [opensysml-dotnet] unsupported: no Symbol field for doAction; the standard query API does not offer it either
-- C30-024 [opensysml-go] unsupported: no Symbol field for doAction; the standard query API does not offer it either
-- C30-024 [opensysml-java] unsupported: no Symbol field for doAction; the standard query API does not offer it either
-- C30-024 [opensysml-py] unsupported: no Symbol field for doAction; the standard query API does not offer it either
-- C30-024 [opensysml-rs] unsupported: no Symbol field for doAction; the standard query API does not offer it either
+- C30-023 [opensysml-ts] unsupported: no Symbol field for doAction; available through the standard query API (doAction)
+- C30-024 [opensysml-dotnet] unsupported: no Symbol field for doAction; available through the standard query API (doAction)
+- C30-024 [opensysml-go] unsupported: no Symbol field for doAction; available through the standard query API (doAction)
+- C30-024 [opensysml-java] unsupported: no Symbol field for doAction; available through the standard query API (doAction)
+- C30-024 [opensysml-py] unsupported: no Symbol field for doAction; available through the standard query API (doAction)
+- C30-024 [opensysml-rs] unsupported: no Symbol field for doAction; available through the standard query API (doAction)
 - C30-024 [opensysml-ts-wasm] unsupported: no Symbol field for doAction; the standard query API is not served by this backend (sysml-wasm has no Query)
-- C30-024 [opensysml-ts] unsupported: no Symbol field for doAction; the standard query API does not offer it either
-- C30-025 [opensysml-dotnet] unsupported: no Symbol field for exitAction; the standard query API does not offer it either
-- C30-025 [opensysml-go] unsupported: no Symbol field for exitAction; the standard query API does not offer it either
-- C30-025 [opensysml-java] unsupported: no Symbol field for exitAction; the standard query API does not offer it either
-- C30-025 [opensysml-py] unsupported: no Symbol field for exitAction; the standard query API does not offer it either
-- C30-025 [opensysml-rs] unsupported: no Symbol field for exitAction; the standard query API does not offer it either
+- C30-024 [opensysml-ts] unsupported: no Symbol field for doAction; available through the standard query API (doAction)
+- C30-025 [opensysml-dotnet] unsupported: no Symbol field for exitAction; available through the standard query API (exitAction)
+- C30-025 [opensysml-go] unsupported: no Symbol field for exitAction; available through the standard query API (exitAction)
+- C30-025 [opensysml-java] unsupported: no Symbol field for exitAction; available through the standard query API (exitAction)
+- C30-025 [opensysml-py] unsupported: no Symbol field for exitAction; available through the standard query API (exitAction)
+- C30-025 [opensysml-rs] unsupported: no Symbol field for exitAction; available through the standard query API (exitAction)
 - C30-025 [opensysml-ts-wasm] unsupported: no Symbol field for exitAction; the standard query API is not served by this backend (sysml-wasm has no Query)
-- C30-025 [opensysml-ts] unsupported: no Symbol field for exitAction; the standard query API does not offer it either
-- C30-026 [opensysml-dotnet] unsupported: no Symbol field for exitAction; the standard query API does not offer it either
-- C30-026 [opensysml-go] unsupported: no Symbol field for exitAction; the standard query API does not offer it either
-- C30-026 [opensysml-java] unsupported: no Symbol field for exitAction; the standard query API does not offer it either
-- C30-026 [opensysml-py] unsupported: no Symbol field for exitAction; the standard query API does not offer it either
-- C30-026 [opensysml-rs] unsupported: no Symbol field for exitAction; the standard query API does not offer it either
+- C30-025 [opensysml-ts] unsupported: no Symbol field for exitAction; available through the standard query API (exitAction)
+- C30-026 [opensysml-dotnet] unsupported: no Symbol field for exitAction; available through the standard query API (exitAction)
+- C30-026 [opensysml-go] unsupported: no Symbol field for exitAction; available through the standard query API (exitAction)
+- C30-026 [opensysml-java] unsupported: no Symbol field for exitAction; available through the standard query API (exitAction)
+- C30-026 [opensysml-py] unsupported: no Symbol field for exitAction; available through the standard query API (exitAction)
+- C30-026 [opensysml-rs] unsupported: no Symbol field for exitAction; available through the standard query API (exitAction)
 - C30-026 [opensysml-ts-wasm] unsupported: no Symbol field for exitAction; the standard query API is not served by this backend (sysml-wasm has no Query)
-- C30-026 [opensysml-ts] unsupported: no Symbol field for exitAction; the standard query API does not offer it either
-- C30-027 [opensysml-dotnet] unsupported: no Symbol field for exitAction; the standard query API does not offer it either
-- C30-027 [opensysml-go] unsupported: no Symbol field for exitAction; the standard query API does not offer it either
-- C30-027 [opensysml-java] unsupported: no Symbol field for exitAction; the standard query API does not offer it either
-- C30-027 [opensysml-py] unsupported: no Symbol field for exitAction; the standard query API does not offer it either
-- C30-027 [opensysml-rs] unsupported: no Symbol field for exitAction; the standard query API does not offer it either
+- C30-026 [opensysml-ts] unsupported: no Symbol field for exitAction; available through the standard query API (exitAction)
+- C30-027 [opensysml-dotnet] unsupported: no Symbol field for exitAction; available through the standard query API (exitAction)
+- C30-027 [opensysml-go] unsupported: no Symbol field for exitAction; available through the standard query API (exitAction)
+- C30-027 [opensysml-java] unsupported: no Symbol field for exitAction; available through the standard query API (exitAction)
+- C30-027 [opensysml-py] unsupported: no Symbol field for exitAction; available through the standard query API (exitAction)
+- C30-027 [opensysml-rs] unsupported: no Symbol field for exitAction; available through the standard query API (exitAction)
 - C30-027 [opensysml-ts-wasm] unsupported: no Symbol field for exitAction; the standard query API is not served by this backend (sysml-wasm has no Query)
-- C30-027 [opensysml-ts] unsupported: no Symbol field for exitAction; the standard query API does not offer it either
-- C30-028 [opensysml-dotnet] unsupported: no Symbol field for exitAction; the standard query API does not offer it either
-- C30-028 [opensysml-go] unsupported: no Symbol field for exitAction; the standard query API does not offer it either
-- C30-028 [opensysml-java] unsupported: no Symbol field for exitAction; the standard query API does not offer it either
-- C30-028 [opensysml-py] unsupported: no Symbol field for exitAction; the standard query API does not offer it either
-- C30-028 [opensysml-rs] unsupported: no Symbol field for exitAction; the standard query API does not offer it either
+- C30-027 [opensysml-ts] unsupported: no Symbol field for exitAction; available through the standard query API (exitAction)
+- C30-028 [opensysml-dotnet] unsupported: no Symbol field for exitAction; available through the standard query API (exitAction)
+- C30-028 [opensysml-go] unsupported: no Symbol field for exitAction; available through the standard query API (exitAction)
+- C30-028 [opensysml-java] unsupported: no Symbol field for exitAction; available through the standard query API (exitAction)
+- C30-028 [opensysml-py] unsupported: no Symbol field for exitAction; available through the standard query API (exitAction)
+- C30-028 [opensysml-rs] unsupported: no Symbol field for exitAction; available through the standard query API (exitAction)
 - C30-028 [opensysml-ts-wasm] unsupported: no Symbol field for exitAction; the standard query API is not served by this backend (sysml-wasm has no Query)
-- C30-028 [opensysml-ts] unsupported: no Symbol field for exitAction; the standard query API does not offer it either
-- C30-029 [opensysml-dotnet] unsupported: no Symbol field for exitAction; the standard query API does not offer it either
-- C30-029 [opensysml-go] unsupported: no Symbol field for exitAction; the standard query API does not offer it either
-- C30-029 [opensysml-java] unsupported: no Symbol field for exitAction; the standard query API does not offer it either
-- C30-029 [opensysml-py] unsupported: no Symbol field for exitAction; the standard query API does not offer it either
-- C30-029 [opensysml-rs] unsupported: no Symbol field for exitAction; the standard query API does not offer it either
+- C30-028 [opensysml-ts] unsupported: no Symbol field for exitAction; available through the standard query API (exitAction)
+- C30-029 [opensysml-dotnet] unsupported: no Symbol field for exitAction; available through the standard query API (exitAction)
+- C30-029 [opensysml-go] unsupported: no Symbol field for exitAction; available through the standard query API (exitAction)
+- C30-029 [opensysml-java] unsupported: no Symbol field for exitAction; available through the standard query API (exitAction)
+- C30-029 [opensysml-py] unsupported: no Symbol field for exitAction; available through the standard query API (exitAction)
+- C30-029 [opensysml-rs] unsupported: no Symbol field for exitAction; available through the standard query API (exitAction)
 - C30-029 [opensysml-ts-wasm] unsupported: no Symbol field for exitAction; the standard query API is not served by this backend (sysml-wasm has no Query)
-- C30-029 [opensysml-ts] unsupported: no Symbol field for exitAction; the standard query API does not offer it either
-- C30-030 [opensysml-dotnet] unsupported: no Symbol field for exitAction; the standard query API does not offer it either
-- C30-030 [opensysml-go] unsupported: no Symbol field for exitAction; the standard query API does not offer it either
-- C30-030 [opensysml-java] unsupported: no Symbol field for exitAction; the standard query API does not offer it either
-- C30-030 [opensysml-py] unsupported: no Symbol field for exitAction; the standard query API does not offer it either
-- C30-030 [opensysml-rs] unsupported: no Symbol field for exitAction; the standard query API does not offer it either
+- C30-029 [opensysml-ts] unsupported: no Symbol field for exitAction; available through the standard query API (exitAction)
+- C30-030 [opensysml-dotnet] unsupported: no Symbol field for exitAction; available through the standard query API (exitAction)
+- C30-030 [opensysml-go] unsupported: no Symbol field for exitAction; available through the standard query API (exitAction)
+- C30-030 [opensysml-java] unsupported: no Symbol field for exitAction; available through the standard query API (exitAction)
+- C30-030 [opensysml-py] unsupported: no Symbol field for exitAction; available through the standard query API (exitAction)
+- C30-030 [opensysml-rs] unsupported: no Symbol field for exitAction; available through the standard query API (exitAction)
 - C30-030 [opensysml-ts-wasm] unsupported: no Symbol field for exitAction; the standard query API is not served by this backend (sysml-wasm has no Query)
-- C30-030 [opensysml-ts] unsupported: no Symbol field for exitAction; the standard query API does not offer it either
-- C30-031 [opensysml-dotnet] unsupported: no Symbol field for exitAction; the standard query API does not offer it either
-- C30-031 [opensysml-go] unsupported: no Symbol field for exitAction; the standard query API does not offer it either
-- C30-031 [opensysml-java] unsupported: no Symbol field for exitAction; the standard query API does not offer it either
-- C30-031 [opensysml-py] unsupported: no Symbol field for exitAction; the standard query API does not offer it either
-- C30-031 [opensysml-rs] unsupported: no Symbol field for exitAction; the standard query API does not offer it either
+- C30-030 [opensysml-ts] unsupported: no Symbol field for exitAction; available through the standard query API (exitAction)
+- C30-031 [opensysml-dotnet] unsupported: no Symbol field for exitAction; available through the standard query API (exitAction)
+- C30-031 [opensysml-go] unsupported: no Symbol field for exitAction; available through the standard query API (exitAction)
+- C30-031 [opensysml-java] unsupported: no Symbol field for exitAction; available through the standard query API (exitAction)
+- C30-031 [opensysml-py] unsupported: no Symbol field for exitAction; available through the standard query API (exitAction)
+- C30-031 [opensysml-rs] unsupported: no Symbol field for exitAction; available through the standard query API (exitAction)
 - C30-031 [opensysml-ts-wasm] unsupported: no Symbol field for exitAction; the standard query API is not served by this backend (sysml-wasm has no Query)
-- C30-031 [opensysml-ts] unsupported: no Symbol field for exitAction; the standard query API does not offer it either
-- C30-032 [opensysml-dotnet] unsupported: no Symbol field for exitAction; the standard query API does not offer it either
-- C30-032 [opensysml-go] unsupported: no Symbol field for exitAction; the standard query API does not offer it either
-- C30-032 [opensysml-java] unsupported: no Symbol field for exitAction; the standard query API does not offer it either
-- C30-032 [opensysml-py] unsupported: no Symbol field for exitAction; the standard query API does not offer it either
-- C30-032 [opensysml-rs] unsupported: no Symbol field for exitAction; the standard query API does not offer it either
+- C30-031 [opensysml-ts] unsupported: no Symbol field for exitAction; available through the standard query API (exitAction)
+- C30-032 [opensysml-dotnet] unsupported: no Symbol field for exitAction; available through the standard query API (exitAction)
+- C30-032 [opensysml-go] unsupported: no Symbol field for exitAction; available through the standard query API (exitAction)
+- C30-032 [opensysml-java] unsupported: no Symbol field for exitAction; available through the standard query API (exitAction)
+- C30-032 [opensysml-py] unsupported: no Symbol field for exitAction; available through the standard query API (exitAction)
+- C30-032 [opensysml-rs] unsupported: no Symbol field for exitAction; available through the standard query API (exitAction)
 - C30-032 [opensysml-ts-wasm] unsupported: no Symbol field for exitAction; the standard query API is not served by this backend (sysml-wasm has no Query)
-- C30-032 [opensysml-ts] unsupported: no Symbol field for exitAction; the standard query API does not offer it either
-- C30-033 [opensysml-dotnet] unsupported: no Symbol field for exitAction; the standard query API does not offer it either
-- C30-033 [opensysml-go] unsupported: no Symbol field for exitAction; the standard query API does not offer it either
-- C30-033 [opensysml-java] unsupported: no Symbol field for exitAction; the standard query API does not offer it either
-- C30-033 [opensysml-py] unsupported: no Symbol field for exitAction; the standard query API does not offer it either
-- C30-033 [opensysml-rs] unsupported: no Symbol field for exitAction; the standard query API does not offer it either
+- C30-032 [opensysml-ts] unsupported: no Symbol field for exitAction; available through the standard query API (exitAction)
+- C30-033 [opensysml-dotnet] unsupported: no Symbol field for exitAction; available through the standard query API (exitAction)
+- C30-033 [opensysml-go] unsupported: no Symbol field for exitAction; available through the standard query API (exitAction)
+- C30-033 [opensysml-java] unsupported: no Symbol field for exitAction; available through the standard query API (exitAction)
+- C30-033 [opensysml-py] unsupported: no Symbol field for exitAction; available through the standard query API (exitAction)
+- C30-033 [opensysml-rs] unsupported: no Symbol field for exitAction; available through the standard query API (exitAction)
 - C30-033 [opensysml-ts-wasm] unsupported: no Symbol field for exitAction; the standard query API is not served by this backend (sysml-wasm has no Query)
-- C30-033 [opensysml-ts] unsupported: no Symbol field for exitAction; the standard query API does not offer it either
-- C30-034 [opensysml-dotnet] unsupported: no Symbol field for exitAction; the standard query API does not offer it either
-- C30-034 [opensysml-go] unsupported: no Symbol field for exitAction; the standard query API does not offer it either
-- C30-034 [opensysml-java] unsupported: no Symbol field for exitAction; the standard query API does not offer it either
-- C30-034 [opensysml-py] unsupported: no Symbol field for exitAction; the standard query API does not offer it either
-- C30-034 [opensysml-rs] unsupported: no Symbol field for exitAction; the standard query API does not offer it either
+- C30-033 [opensysml-ts] unsupported: no Symbol field for exitAction; available through the standard query API (exitAction)
+- C30-034 [opensysml-dotnet] unsupported: no Symbol field for exitAction; available through the standard query API (exitAction)
+- C30-034 [opensysml-go] unsupported: no Symbol field for exitAction; available through the standard query API (exitAction)
+- C30-034 [opensysml-java] unsupported: no Symbol field for exitAction; available through the standard query API (exitAction)
+- C30-034 [opensysml-py] unsupported: no Symbol field for exitAction; available through the standard query API (exitAction)
+- C30-034 [opensysml-rs] unsupported: no Symbol field for exitAction; available through the standard query API (exitAction)
 - C30-034 [opensysml-ts-wasm] unsupported: no Symbol field for exitAction; the standard query API is not served by this backend (sysml-wasm has no Query)
-- C30-034 [opensysml-ts] unsupported: no Symbol field for exitAction; the standard query API does not offer it either
-- C30-035 [opensysml-dotnet] unsupported: no Symbol field for exitAction; the standard query API does not offer it either
-- C30-035 [opensysml-go] unsupported: no Symbol field for exitAction; the standard query API does not offer it either
-- C30-035 [opensysml-java] unsupported: no Symbol field for exitAction; the standard query API does not offer it either
-- C30-035 [opensysml-py] unsupported: no Symbol field for exitAction; the standard query API does not offer it either
-- C30-035 [opensysml-rs] unsupported: no Symbol field for exitAction; the standard query API does not offer it either
+- C30-034 [opensysml-ts] unsupported: no Symbol field for exitAction; available through the standard query API (exitAction)
+- C30-035 [opensysml-dotnet] unsupported: no Symbol field for exitAction; available through the standard query API (exitAction)
+- C30-035 [opensysml-go] unsupported: no Symbol field for exitAction; available through the standard query API (exitAction)
+- C30-035 [opensysml-java] unsupported: no Symbol field for exitAction; available through the standard query API (exitAction)
+- C30-035 [opensysml-py] unsupported: no Symbol field for exitAction; available through the standard query API (exitAction)
+- C30-035 [opensysml-rs] unsupported: no Symbol field for exitAction; available through the standard query API (exitAction)
 - C30-035 [opensysml-ts-wasm] unsupported: no Symbol field for exitAction; the standard query API is not served by this backend (sysml-wasm has no Query)
-- C30-035 [opensysml-ts] unsupported: no Symbol field for exitAction; the standard query API does not offer it either
-- C30-036 [opensysml-dotnet] unsupported: no Symbol field for exitAction; the standard query API does not offer it either
-- C30-036 [opensysml-go] unsupported: no Symbol field for exitAction; the standard query API does not offer it either
-- C30-036 [opensysml-java] unsupported: no Symbol field for exitAction; the standard query API does not offer it either
-- C30-036 [opensysml-py] unsupported: no Symbol field for exitAction; the standard query API does not offer it either
-- C30-036 [opensysml-rs] unsupported: no Symbol field for exitAction; the standard query API does not offer it either
+- C30-035 [opensysml-ts] unsupported: no Symbol field for exitAction; available through the standard query API (exitAction)
+- C30-036 [opensysml-dotnet] unsupported: no Symbol field for exitAction; available through the standard query API (exitAction)
+- C30-036 [opensysml-go] unsupported: no Symbol field for exitAction; available through the standard query API (exitAction)
+- C30-036 [opensysml-java] unsupported: no Symbol field for exitAction; available through the standard query API (exitAction)
+- C30-036 [opensysml-py] unsupported: no Symbol field for exitAction; available through the standard query API (exitAction)
+- C30-036 [opensysml-rs] unsupported: no Symbol field for exitAction; available through the standard query API (exitAction)
 - C30-036 [opensysml-ts-wasm] unsupported: no Symbol field for exitAction; the standard query API is not served by this backend (sysml-wasm has no Query)
-- C30-036 [opensysml-ts] unsupported: no Symbol field for exitAction; the standard query API does not offer it either
+- C30-036 [opensysml-ts] unsupported: no Symbol field for exitAction; available through the standard query API (exitAction)
 - C30-043 [opensysml-dotnet] unsupported: no Symbol field for isParallel; available through the standard query API (isParallel)
 - C30-043 [opensysml-go] unsupported: no Symbol field for isParallel; available through the standard query API (isParallel)
 - C30-043 [opensysml-java] unsupported: no Symbol field for isParallel; available through the standard query API (isParallel)

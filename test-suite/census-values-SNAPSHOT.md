@@ -1,14 +1,14 @@
 # Census phase 2: values compared with the Pilot
 
-Test suite commit: `727428b21786`
+Test suite commit: `2488564ef3c3`
 
 ## Versions tested
 
 |suite|MDK|version (git describe)|commit|commit date|standard library|API exercised|toolchain|run at (UTC)|
 |--|--|--|--|--|--|--|--|--|
-|pilot-java|SysML v2 Pilot Implementation|`2026-09.1-16-g82d26f18a` (master)|[`82d26f18a7`](https://github.com/Systems-Modeling/SysML-v2-Pilot-Implementation/commit/82d26f18a72569263f1971e1156c0f5f100e0b05)|2026-11-16|sysml.library of the tested commit (0.64.0-SNAPSHOT)|EMF model (org.omg.sysml.lang.sysml) via SysMLInteractive, build 0.64.0-SNAPSHOT|openjdk version "21.0.13.1" 2026-11-17|2026-12-07 09:05:16|
-|opensysml-go-props|OpenSysML|`nightly-20261206-73048ef662-272-g62a38fdd54` (develop)|[`62a38fdd54`](https://github.com/Open-MBEE/OpenSysML/commit/62a38fdd547aa4d035fbac7338d8a61f688bd8e6)|2026-12-07|embedded; SysML-v2-Release 2026-09.1 (9546486f4), per scripts/pilot-pin.sh|Go API (client/opensysml) in process, element properties API (GetElementProperties)|go version go1.27.3 linux/amd64|2026-12-07 09:00:32|
-|sysml-toolkit-rs|sysml-toolkit|`v0.13.0` (HEAD)|[`c8d256bdf6`](https://github.com/Open-MBEE/sysml-toolkit/commit/c8d256bdf6638d3f867e61850df332da43a0f9e9)|2026-11-19|SysML-v2-Release 2026-05 (de1070ae8), submodule spec-refs/SysML-v2-Release|Rust crate sysmlv2-parser, ResolvedModel compatibility reader (element_properties, derived), closure policy with implied heritage|rustc 1.99.1 (58cf8f9c3 2026-10-13)|2026-12-07 09:05:26|
+|pilot-java|SysML v2 Pilot Implementation|`2026-09.1-16-g82d26f18a` (master)|[`82d26f18a7`](https://github.com/Systems-Modeling/SysML-v2-Pilot-Implementation/commit/82d26f18a72569263f1971e1156c0f5f100e0b05)|2026-11-16|sysml.library of the tested commit (0.64.0-SNAPSHOT)|EMF model (org.omg.sysml.lang.sysml) via SysMLInteractive, build 0.64.0-SNAPSHOT|openjdk version "21.0.13.1" 2026-11-17|2026-12-13 05:20:49|
+|opensysml-go-props|OpenSysML|`nightly-20261213-8cd7e01cfc-317-g1515e1ba5b` (develop)|[`1515e1ba5b`](https://github.com/Open-MBEE/OpenSysML/commit/1515e1ba5b41a4beda5e002703c3b64afdb1ce66)|2026-12-13|embedded; SysML-v2-Release 2026-09.1 (9546486f4), per scripts/pilot-pin.sh|Go API (client/opensysml) in process, element properties API (GetElementProperties)|go version go1.27.3 linux/amd64|2026-12-13 05:21:35|
+|sysml-toolkit-rs|sysml-toolkit|`v0.13.0` (HEAD)|[`c8d256bdf6`](https://github.com/Open-MBEE/sysml-toolkit/commit/c8d256bdf6638d3f867e61850df332da43a0f9e9)|2026-11-19|SysML-v2-Release 2026-05 (de1070ae8), submodule spec-refs/SysML-v2-Release|Rust crate sysmlv2-parser, ResolvedModel compatibility reader (element_properties, derived), closure policy with implied heritage|rustc 1.99.1 (58cf8f9c3 2026-10-13)|2026-12-13 05:20:58|
 
 Local changes at run time (tracked files only):
 
@@ -26,30 +26,28 @@ by qualified name. See the docstring of `census_values.py` for the rules.
 
 ### opensysml-go-props
 
-Elements: Pilot 4222, opensysml-go-props 4164; matched 4116 (106 of the Pilot's and 48 of opensysml-go-props's without counterpart; 23 matched with another metaclass).
+Elements: Pilot 4222, opensysml-go-props 4136; matched 4116 (106 of the Pilot's and 20 of opensysml-go-props's without counterpart; 16 matched with another metaclass).
 
-Values compared: 167049: equal 156305, equal but for order 538, different 10206; unanswered by opensysml-go-props 162.
+Values compared: 167128: equal 156757, equal but for order 676, different 9695; unanswered by opensysml-go-props 83.
 
 <details><summary>Elements without counterpart, by metaclass</summary>
 
 |metaclass|Pilot only|opensysml-go-props only|
 |--|--:|--:|
-|Feature|25|7|
 |FeatureMembership|25|6|
 |OwningMembership|24|2|
+|Feature|25|0|
 |Multiplicity|24|0|
-|Membership|0|9|
-|ReturnParameterMembership|2|7|
-|FeatureReferenceExpression|0|7|
 |ReferenceUsage|0|6|
 |ConjugatedPortDefinition|2|2|
 |PortConjugation|2|2|
 |LiteralRational|2|0|
+|Membership|0|2|
+|ReturnParameterMembership|2|0|
 
 |matched with another metaclass (Pilot → opensysml-go-props)|count|
 |--|--:|
 |ParameterMembership → FeatureMembership|12|
-|Membership → OwningMembership|7|
 |FeatureReferenceExpression → LiteralRational|2|
 |OwningMembership → ReferenceSubsetting|2|
 
@@ -58,57 +56,55 @@ Values compared: 167049: equal 156305, equal but for order 538, different 10206;
 |property|compared|equal|order only|different|unanswered|most often only in the Pilot's value|most often only in opensysml-go-props's|
 |--|--:|--:|--:|--:|--:|--|--|
 |`Element::owner`|4116|1729|0|2387|0||`(model element)` 2387|
-|`Namespace::membership`|1717|206|58|1453|0|`#?OwningMembership` 10929; `#?FeatureMembership` 9774; `(model element)` 286|`#?Alias` 251; `#?FeatureMembership` 124; `(model element without counterpart)` 13|
-|`Type::inheritedMembership`|1652|156|47|1449|0|`#?OwningMembership` 10894; `#?FeatureMembership` 9684; `(model element)` 233|`#?FeatureMembership` 124; `(model element without counterpart)` 3; `#?OwningMembership` 2|
-|`Namespace::member`|1717|206|71|1440|0|`#?MultiplicityRange` 6397; `#?Documentation` 2491; `#?Invariant` 894|`#Base::Anything::self` 69; `#?Documentation` 22; `#Links::Link::participant` 20|
+|`Namespace::membership`|1717|206|58|1453|0|`#?OwningMembership` 10323; `#?FeatureMembership` 9524; `(model element)` 286|`#?Alias` 251; `#?FeatureMembership` 126; `(model element without counterpart)` 13|
+|`Type::inheritedMembership`|1652|156|47|1449|0|`#?OwningMembership` 10288; `#?FeatureMembership` 9434; `(model element)` 233|`#?FeatureMembership` 126; `(model element without counterpart)` 3; `#?OwningMembership` 2|
+|`Namespace::member`|1717|206|71|1440|0|`#?MultiplicityRange` 6291; `#?Documentation` 2203; `#?Invariant` 890|`#Base::Anything::self` 69; `#?Documentation` 22; `#Links::Link::participant` 20|
 |`Feature::featuringType`|1422|655|0|767|0|`(model element)` 94|`(model element)` 673|
-|`Type::feature`|1652|928|160|564|0|`#?Invariant` 886; `#?Connector` 761; `#?BindingConnector` 327|`#?Invariant` 96; `#?Connector` 84; `#Base::Anything::self` 69|
-|`Type::inheritedFeature`|1652|940|160|552|0|`#?Invariant` 886; `#?Connector` 761; `#?BindingConnector` 327|`#Base::Anything::self` 69; `#Links::Link::participant` 20; `#Interfaces::Interface::participant` 15|
-|`Type::featureMembership`|1652|1109|4|539|0|`#?FeatureMembership` 9684; `#?StateSubactionMembership` 118; `(model element)` 77|`#?FeatureMembership` 1084; `(model element without counterpart)` 6; `#?ReturnParameterMembership` 2|
+|`Type::feature`|1652|973|229|450|0|`#?Invariant` 882; `#?Connector` 747; `#?BindingConnector` 321|`#?Invariant` 96; `#?Connector` 84; `#Base::Anything::self` 69|
+|`Type::inheritedFeature`|1652|986|229|437|0|`#?Invariant` 882; `#?Connector` 747; `#?BindingConnector` 321|`#Base::Anything::self` 69; `#Links::Link::participant` 20; `#Interfaces::Interface::participant` 15|
+|`Type::featureMembership`|1652|1223|4|425|0|`#?FeatureMembership` 9434; `#?StateSubactionMembership` 118; `(model element)` 77|`#?FeatureMembership` 1086; `(model element without counterpart)` 6; `#?ReturnParameterMembership` 2|
 |`Step::parameter`|342|238|0|104|0|`#Performances::LiteralIntegerEvaluation::result` 46; `#Performances::LiteralRationalEvaluation::result` 21; `#Transfers::SendPerformance::receiver` 11||
-|`Feature::type`|1414|1332|0|82|8|`(model element)` 16; `#Actions::Action` 15; `#States::StateAction` 10|`#Occurrences::Occurrence` 38; `#Base::Anything` 17; `#Actions::TransitionAction` 6|
-|`Element::ownedElement`|4116|4052|0|64|0|`(model element)` 53|`(model element without counterpart)` 15|
-|`Namespace::ownedMember`|1717|1653|0|64|0|`(model element)` 53|`(model element without counterpart)` 15|
-|`Usage::definition`|681|621|0|60|4|`#Actions::Action` 15; `#States::StateAction` 10; `#Parts::Part` 10|`#Occurrences::Occurrence` 26; `#Base::Anything` 17; `#Actions::TransitionAction` 6|
+|`Element::ownedElement`|4116|4059|0|57|0|`(model element)` 53|`(model element without counterpart)` 8|
+|`Namespace::ownedMember`|1717|1660|0|57|0|`(model element)` 53|`(model element without counterpart)` 8|
 |`Namespace::ownedMembership`|1717|1660|0|57|0|`(model element)` 53|`(model element without counterpart)` 10|
 |`InvocationExpression::operand`|54|2|0|52|0||`(model element)` 76|
-|`Usage::usage`|685|605|31|49|0|`#Actions::Action::incomingTransfers` 17; `#Actions::Action::sendSubactions` 17; `#Actions::Action::acceptSubactions` 17|`#Interfaces::Interface::participant` 8; `(model element without counterpart)` 6; `#Flows::Message::payload` 5|
+|`Usage::usage`|685|607|31|47|0|`#Actions::Action::incomingTransfers` 17; `#Actions::Action::sendSubactions` 17; `#Actions::Action::acceptSubactions` 17|`#Interfaces::Interface::participant` 8; `(model element without counterpart)` 6; `#Flows::Message::payload` 5|
 |`Element::qualifiedName`|4116|4073|0|43|0|`C30::Ctl::t1::effect` 1; `C30::Ctl::t1::effect::replacementValues` 1; `C30::Ctl::t1::effect::target` 1||
 |`ActionDefinition::action`|42|0|0|42|0||`(model element)` 45; `#Actions::Action::incomingTransfers` 42; `#Actions::Action::sendSubactions` 42|
 |`Connector::defaultFeaturingType`|47|8|0|39|0|`(model element)` 6|`(model element)` 33|
 |`Type::ownedFeature`|1652|1621|0|31|0|`(model element)` 27|`(model element without counterpart)` 6|
 |`Type::ownedFeatureMembership`|1652|1621|0|31|0|`(model element)` 27|`(model element without counterpart)` 6|
+|`Feature::type`|1414|1386|0|28|8|`#Performances::BooleanEvaluation` 6; `#States::StateTransitionAction` 5; `#Performances::Evaluation` 4|`#Actions::TransitionAction` 6; `#Base::Anything` 3; `#Performances::LiteralRationalEvaluation` 2|
 |`Type::multiplicity`|1652|1628|0|24|0|`(model element)` 24||
-|`OccurrenceUsage::occurrenceDefinition`|377|354|0|23|0|`#Actions::Action` 6; `#Parts::Part` 6; `#States::StateTransitionAction` 5|`#Actions::TransitionAction` 6; `#Occurrences::Occurrence` 4; `#Actions::Action` 2|
 |`Type::output`|1652|1629|0|23|0|`(model element)` 6; `#ControlFunctions::if::elseValue::result` 1; `#ControlFunctions::if::thenValue::result` 1|`(model element)` 11; `#States::StateTransitionAction::payload` 3; `#Performances::LiteralRationalEvaluation::result` 2|
-|`Type::directedFeature`|1652|1631|0|21|0|`(model element)` 13; `#DataFunctions::-::y` 2; `#Actions::WhileLoopAction::untilTest` 2|`#States::StateTransitionAction::payload` 3; `#Performances::LiteralRationalEvaluation::result` 2; `(model element)` 2|
 |`Definition::usage`|230|211|0|19|0|`#Interfaces::BinaryInterface::participant` 7|`#Ports::Port::self` 12; `#Ports::Port::subports` 12; `#Ports::Port::interfacingPorts` 12|
 |`Element::name`|4116|4097|0|19|0|`guard` 3; `accepter` 3; `effect` 2||
 |`OwningMembership::ownedMemberName`|1665|1646|0|19|0|`guard` 3; `accepter` 3; `effect` 2||
-|`Step::behavior`|342|326|0|16|0|`#Actions::Action` 6; `#States::StateTransitionAction` 5; `#Performances::Evaluation` 2|`#Actions::TransitionAction` 6; `#Performances::LiteralRationalEvaluation` 2; `#Actions::Action` 2|
+|`Type::directedFeature`|1652|1633|0|19|0|`(model element)` 13; `#DataFunctions::-::y` 2; `#ControlFunctions::if::elseValue::result` 1|`#States::StateTransitionAction::payload` 3; `#Performances::LiteralRationalEvaluation::result` 2; `(model element)` 2|
+|`Usage::definition`|681|663|0|18|4|`#States::StateTransitionAction` 5; `(model element)` 4; `#Occurrences::HappensBefore` 4|`#Actions::TransitionAction` 6; `#Base::Anything` 3; `#Items::Item` 2|
 |`Function::expression`|15|0|0|15|0||`#?Invariant` 120; `#Calculations::Calculation::subcalculations` 11; `#Cases::Case::subcases` 9|
-|`ActionUsage::actionDefinition`|131|117|0|14|0|`#Actions::Action` 6; `#States::StateTransitionAction` 5; `#Actions::AcceptAction` 2|`#Actions::TransitionAction` 6; `#Actions::Action` 2|
-|`Type::input`|1652|1639|0|13|0|`(model element)` 7; `#DataFunctions::-::y` 2; `#Actions::WhileLoopAction::untilTest` 2|`#States::StateTransitionAction::payload` 3; `#Flows::Message::sourceEvent` 1; `#Flows::Message::targetEvent` 1|
 |`CalculationDefinition::calculation`|11|0|0|11|0||`#Calculations::Calculation::subcalculations` 11; `#Cases::Case::subcases` 9; `#VerificationCases::VerificationCase::self` 3|
-|`Relationship::relatedElement`|2450|2440|0|10|1|`(model element)` 8|`(model element without counterpart)` 8|
-|`Usage::directedUsage`|685|676|0|9|0|`#Actions::WhileLoopAction::untilTest` 2; `#States::StateTransitionAction::payload` 1; `#States::StateTransitionAction::receiver` 1|`#States::StateTransitionAction::payload` 3; `(model element)` 2; `#Flows::Message::sourceEvent` 1|
+|`OccurrenceUsage::occurrenceDefinition`|377|366|0|11|0|`#States::StateTransitionAction` 5; `#ShapeItems::Triangle` 2; `#Actions::Action` 2|`#Actions::TransitionAction` 6; `#Items::Item` 2; `(model element without counterpart)` 1|
+|`Type::input`|1652|1641|0|11|0|`(model element)` 7; `#DataFunctions::-::y` 2; `#States::StateTransitionAction::payload` 1|`#States::StateTransitionAction::payload` 3; `#Flows::Message::sourceEvent` 1; `#Flows::Message::targetEvent` 1|
+|`Step::behavior`|342|332|0|10|0|`#States::StateTransitionAction` 5; `#Performances::Evaluation` 2; `#Actions::Action` 2|`#Actions::TransitionAction` 6; `#Performances::LiteralRationalEvaluation` 2|
 |`Usage::mayTimeVary`|685|676|0|9|0|`true` 6; `false` 3|`false` 6; `true` 3|
-|`ItemUsage::itemDefinition`|189|181|0|8|0|`#Parts::Part` 6; `#ShapeItems::Triangle` 2|`#Items::Item` 2|
+|`ActionUsage::actionDefinition`|131|123|0|8|0|`#States::StateTransitionAction` 5; `#Actions::Action` 2; `#Actions::DecisionTransitionAction` 1|`#Actions::TransitionAction` 6|
 |`Annotation::owningAnnotatedElement`|7|0|0|7|0||`(model element)` 7|
 |`Element::ownedAnnotation`|4116|4109|0|7|0||`(model element)` 7|
-|`Membership::memberElementId`|1786|1779|0|7|0|`(model element)` 7|`(model element without counterpart)` 7|
 |`StateDefinition::state`|7|0|0|7|0||`(model element)` 13; `#States::StateAction::self` 7; `#States::StateAction::start` 7|
+|`Usage::directedUsage`|685|678|0|7|0|`#States::StateTransitionAction::payload` 1; `#States::StateTransitionAction::receiver` 1; `(model element)` 1|`#States::StateTransitionAction::payload` 3; `(model element)` 2; `#Flows::Message::sourceEvent` 1|
 |`CaseDefinition::objectiveRequirement`|9|3|0|6|0|`#VerificationCases::VerificationCase::obj` 2; `#Cases::Case::obj` 2; `#UseCases::UseCase::obj` 2||
-|`PartUsage::partDefinition`|159|153|0|6|0|`#Parts::Part` 6||
 |`Usage::isReference`|685|679|0|6|0|`false` 4; `true` 2|`true` 4; `false` 2|
 |`Usage::nestedReference`|685|679|0|6|0||`(model element without counterpart)` 6|
 |`Usage::nestedUsage`|685|679|0|6|0||`(model element without counterpart)` 6|
 |`Connector::association`|47|43|0|4|0|`#Occurrences::HappensBefore` 4||
 |`Expression::result`|211|208|0|3|0|`(model element)` 2; `#Performances::BooleanEvaluation::result` 1|`#Performances::LiteralRationalEvaluation::result` 2; `#Performances::LiteralBooleanEvaluation::result` 1|
+|`Relationship::relatedElement`|2450|2447|0|3|1|`(model element)` 1|`(model element without counterpart)` 1|
 |`RequirementUsage::subjectParameter`|3|0|0|3|0|`#Cases::Case::obj::subj` 2; `#VerificationCases::VerificationCase::obj::subj` 1||
 |`Expression::function`|211|209|0|2|0|`#Performances::Evaluation` 2|`#Performances::LiteralRationalEvaluation` 2|
 |`Feature::ownedReferenceSubsetting`|1422|1420|0|2|0||`(model element)` 2|
 |`Feature::ownedSubsetting`|1422|1420|0|2|0||`(model element)` 2|
+|`ItemUsage::itemDefinition`|189|187|0|2|0|`#ShapeItems::Triangle` 2|`#Items::Item` 2|
 |`Namespace::importedMembership`|1717|1715|0|2|0|`#?Membership` 254; `#?FeatureMembership` 90; `#?OwningMembership` 35|`#?Alias` 251|
 |`PortDefinition::conjugatedPortDefinition`|26|24|0|2|0|`(model element)` 2|`(model element without counterpart)` 2|
 |`Type::ownedSpecialization`|1652|1650|0|2|0||`(model element)` 2|
@@ -118,7 +114,7 @@ Values compared: 167049: equal 156305, equal but for order 538, different 10206;
 |`Usage::nestedMetadata`|685|684|0|1|0|`(model element)` 1||
 |`Behavior::step`|46|39|7|0|0|||
 
-195 more properties are equal wherever both answer.
+210 more properties are equal wherever both answer.
 
 <details><summary>Examples of different values</summary>
 
@@ -129,39 +125,35 @@ Values compared: 167049: equal 156305, equal but for order 538, different 10206;
 - `Namespace::membership`
   - `F10::vehicle` (PartUsage): Pilot F10::Vehicle/FeatureMembership[0], F10::Vehicle/FeatureMembership[1], F10::Vehicle/FeatureMembership[2], F10::Vehicle/FeatureMembership[3], F10::Vehicle/FeatureMembership[4], F10::Vehicle/FeatureMembership[5], F10::Vehicle/FeatureMembership[6], #?OwningMembership, … (104 more); opensysml-go-props F10::Vehicle/FeatureMembership[0], F10::Vehicle/FeatureMembership[1], F10::Vehicle/FeatureMembership[2], F10::Vehicle/FeatureMembership[3], F10::Vehicle/FeatureMembership[4], F10::Vehicle/FeatureMembership[5], F10::Vehicle/FeatureMembership[6], #?OwningMembership, … (100 more)
   - `F10::Vehicle::c3` (ConnectionUsage): Pilot F10::Vehicle::c3/EndFeatureMembership[0], F10::Vehicle::c3/EndFeatureMembership[1], #?OwningMembership, #?OwningMembership, #?OwningMembership, #?OwningMembership, #?OwningMembership, #?OwningMembership, … (125 more); opensysml-go-props F10::Vehicle::c3/EndFeatureMembership[0], F10::Vehicle::c3/EndFeatureMembership[1], #?OwningMembership, #?OwningMembership, #?OwningMembership, #?OwningMembership, #?OwningMembership, #?OwningMembership, … (107 more)
-  - `F10::Vehicle::c3::dst` (ReferenceUsage): Pilot F10::Vehicle::c3::dst/OwningMembership[0], #?OwningMembership, #?OwningMembership, #?FeatureMembership, #?OwningMembership, F10::Engine::fuelIn/OwningMembership[0], F10::FuelPort/OwningMembership[0], #?OwningMembership, … (103 more); opensysml-go-props F10::Vehicle::c3::dst/OwningMembership[0], F10::Engine::fuelIn/OwningMembership[0], F10::FuelPort/OwningMembership[0], #?OwningMembership, #?OwningMembership, #?FeatureMembership, #?FeatureMembership, #?FeatureMembership, … (87 more)
+  - `F10::Vehicle::c3::dst` (ReferenceUsage): Pilot F10::Vehicle::c3::dst/OwningMembership[0], #?OwningMembership, #?OwningMembership, #?FeatureMembership, #?OwningMembership, F10::Engine::fuelIn/OwningMembership[0], F10::FuelPort/OwningMembership[0], #?OwningMembership, … (103 more); opensysml-go-props F10::Vehicle::c3::dst/OwningMembership[0], F10::Engine::fuelIn/OwningMembership[0], F10::FuelPort/OwningMembership[0], #?OwningMembership, #?OwningMembership, #?FeatureMembership, #?FeatureMembership, #?FeatureMembership, … (94 more)
 - `Type::inheritedMembership`
   - `F10::vehicle` (PartUsage): Pilot F10::Vehicle/FeatureMembership[0], F10::Vehicle/FeatureMembership[1], F10::Vehicle/FeatureMembership[2], F10::Vehicle/FeatureMembership[3], F10::Vehicle/FeatureMembership[4], F10::Vehicle/FeatureMembership[5], F10::Vehicle/FeatureMembership[6], #?OwningMembership, … (104 more); opensysml-go-props F10::Vehicle/FeatureMembership[0], F10::Vehicle/FeatureMembership[1], F10::Vehicle/FeatureMembership[2], F10::Vehicle/FeatureMembership[3], F10::Vehicle/FeatureMembership[4], F10::Vehicle/FeatureMembership[5], F10::Vehicle/FeatureMembership[6], #?OwningMembership, … (100 more)
   - `F10::Vehicle::c3` (ConnectionUsage): Pilot #?OwningMembership, #?OwningMembership, #?OwningMembership, #?OwningMembership, #?OwningMembership, #?OwningMembership, #?OwningMembership, #?FeatureMembership, … (123 more); opensysml-go-props #?OwningMembership, #?OwningMembership, #?OwningMembership, #?OwningMembership, #?OwningMembership, #?OwningMembership, #?OwningMembership, #?FeatureMembership, … (105 more)
-  - `F10::Vehicle::c3::dst` (ReferenceUsage): Pilot #?OwningMembership, #?OwningMembership, #?FeatureMembership, #?OwningMembership, F10::Engine::fuelIn/OwningMembership[0], F10::FuelPort/OwningMembership[0], #?OwningMembership, #?FeatureMembership, … (102 more); opensysml-go-props F10::Engine::fuelIn/OwningMembership[0], F10::FuelPort/OwningMembership[0], #?OwningMembership, #?OwningMembership, #?FeatureMembership, #?FeatureMembership, #?FeatureMembership, #?FeatureMembership, … (86 more)
+  - `F10::Vehicle::c3::dst` (ReferenceUsage): Pilot #?OwningMembership, #?OwningMembership, #?FeatureMembership, #?OwningMembership, F10::Engine::fuelIn/OwningMembership[0], F10::FuelPort/OwningMembership[0], #?OwningMembership, #?FeatureMembership, … (102 more); opensysml-go-props F10::Engine::fuelIn/OwningMembership[0], F10::FuelPort/OwningMembership[0], #?OwningMembership, #?OwningMembership, #?FeatureMembership, #?FeatureMembership, #?FeatureMembership, #?FeatureMembership, … (93 more)
 - `Namespace::member`
   - `F10::vehicle` (PartUsage): Pilot F10::Vehicle::engine, F10::Vehicle::tank, F10::Vehicle::powertrain, F10::Vehicle::drive, F10::Vehicle::c1, F10::Vehicle::c2, F10::Vehicle::c3, #?Documentation, … (104 more); opensysml-go-props F10::Vehicle::engine, F10::Vehicle::tank, F10::Vehicle::powertrain, F10::Vehicle::drive, F10::Vehicle::c1, F10::Vehicle::c2, F10::Vehicle::c3, #?Documentation, … (100 more)
   - `F10::Vehicle::c3` (ConnectionUsage): Pilot F10::Vehicle::c3::src, F10::Vehicle::c3::dst, #?MultiplicityRange, #?Documentation, #?Documentation, #?Documentation, #?Documentation, #?Documentation, … (125 more); opensysml-go-props F10::Vehicle::c3::src, F10::Vehicle::c3::dst, #?MultiplicityRange, #?Documentation, #?Documentation, #?Documentation, #?Documentation, #?Documentation, … (107 more)
-  - `F10::Vehicle::c3::dst` (ReferenceUsage): Pilot F10::Vehicle::c3::dst/OwningMembership[0]/Multiplicity[0], #?MultiplicityRange, #?Documentation, #Base::things::that, #?Documentation, F10::Engine::fuelIn/OwningMembership[0]/Multiplicity[0], F10::FuelPort/OwningMembership[0]/ConjugatedPortDefinition[0], #?Documentation, … (103 more); opensysml-go-props F10::Vehicle::c3::dst/OwningMembership[0]/Multiplicity[0], F10::Engine::fuelIn/OwningMembership[0]/Multiplicity[0], F10::FuelPort/OwningMembership[0]/ConjugatedPortDefinition[0], #Ports::Port::~Port, #?Documentation, #Ports::Port::self, #Ports::Port::subports, #Ports::Port::interfacingPorts, … (87 more)
+  - `F10::Vehicle::c3::dst` (ReferenceUsage): Pilot F10::Vehicle::c3::dst/OwningMembership[0]/Multiplicity[0], #?MultiplicityRange, #?Documentation, #Base::things::that, #?Documentation, F10::Engine::fuelIn/OwningMembership[0]/Multiplicity[0], F10::FuelPort/OwningMembership[0]/ConjugatedPortDefinition[0], #?Documentation, … (103 more); opensysml-go-props F10::Vehicle::c3::dst/OwningMembership[0]/Multiplicity[0], F10::Engine::fuelIn/OwningMembership[0]/Multiplicity[0], F10::FuelPort/OwningMembership[0]/ConjugatedPortDefinition[0], #Ports::Port::~Port, #?Documentation, #Ports::Port::self, #Ports::Port::subports, #Ports::Port::interfacingPorts, … (94 more)
 - `Feature::featuringType`
   - `F10::Vehicle::c3` (ConnectionUsage): Pilot (empty); opensysml-go-props F10::Vehicle
   - `F10::Vehicle::c3::dst` (ReferenceUsage): Pilot (empty); opensysml-go-props F10::Vehicle::c3
   - `F10::Vehicle::c3::dst/OwningMembership[0]/Multiplicity[0]` (Multiplicity): Pilot (empty); opensysml-go-props F10::Vehicle::c3
 - `Type::feature`
   - `F10::Vehicle::c3` (ConnectionUsage): Pilot F10::Vehicle::c3::src, F10::Vehicle::c3::dst, #Objects::Object::subobjects, #Objects::Object::involvingPerformances, #Objects::Object::enactedPerformances, #Objects::Object::ownedPerformances, #Objects::Object::structuredSpaceBoundary, #Occurrences::Occurrence::portionOfLife, … (85 more); opensysml-go-props F10::Vehicle::c3::src, F10::Vehicle::c3::dst, #Parts::Part::self, #Parts::Part::start, #Parts::Part::done, #Parts::Part::ownedPorts, #Parts::Part::performedActions, #Parts::Part::ownedActions, … (85 more)
-  - `F10::Vehicle::c3::dst` (ReferenceUsage): Pilot #Base::things::that, #Ports::Port::self, #Ports::Port::subports, #Ports::Port::interfacingPorts, #Ports::Port::outgoingTransfersFromSelf, #Objects::Object::subobjects, #Objects::Object::involvingPerformances, #Objects::Object::enactedPerformances, … (75 more); opensysml-go-props #Ports::Port::self, #Ports::Port::subports, #Ports::Port::interfacingPorts, #Ports::Port::outgoingTransfersFromSelf, #Objects::Object::subobjects, #Objects::Object::involvingPerformances, #Objects::Object::enactedPerformances, #Objects::Object::ownedPerformances, … (73 more)
-  - `F10::Vehicle::c3::dst/ReferenceSubsetting[0]/Feature[0]` (Feature): Pilot #Base::things::that, #Ports::Port::self, #Ports::Port::subports, #Ports::Port::interfacingPorts, #Ports::Port::outgoingTransfersFromSelf, #Objects::Object::subobjects, #Objects::Object::involvingPerformances, #Objects::Object::enactedPerformances, … (75 more); opensysml-go-props #Ports::Port::self, #Ports::Port::subports, #Ports::Port::interfacingPorts, #Ports::Port::outgoingTransfersFromSelf, #Objects::Object::subobjects, #Objects::Object::involvingPerformances, #Objects::Object::enactedPerformances, #Objects::Object::ownedPerformances, … (73 more)
+  - `F10::Vehicle::c2` (ConnectionUsage): Pilot F10::Vehicle::c2::src, F10::Vehicle::c2::dst, #Objects::Object::subobjects, #Objects::Object::involvingPerformances, #Objects::Object::enactedPerformances, #Objects::Object::ownedPerformances, #Objects::Object::structuredSpaceBoundary, #Occurrences::Occurrence::portionOfLife, … (85 more); opensysml-go-props F10::Vehicle::c2::src, F10::Vehicle::c2::dst, #Parts::Part::self, #Parts::Part::start, #Parts::Part::done, #Parts::Part::ownedPorts, #Parts::Part::performedActions, #Parts::Part::ownedActions, … (85 more)
+  - `F10::Vehicle::c1` (ConnectionUsage): Pilot F10::Vehicle::c1::src, F10::Vehicle::c1::dst, #Objects::Object::subobjects, #Objects::Object::involvingPerformances, #Objects::Object::enactedPerformances, #Objects::Object::ownedPerformances, #Objects::Object::structuredSpaceBoundary, #Occurrences::Occurrence::portionOfLife, … (85 more); opensysml-go-props F10::Vehicle::c1::src, F10::Vehicle::c1::dst, #Parts::Part::self, #Parts::Part::start, #Parts::Part::done, #Parts::Part::ownedPorts, #Parts::Part::performedActions, #Parts::Part::ownedActions, … (85 more)
 - `Type::inheritedFeature`
   - `F10::Vehicle::c3` (ConnectionUsage): Pilot #Objects::Object::subobjects, #Objects::Object::involvingPerformances, #Objects::Object::enactedPerformances, #Objects::Object::ownedPerformances, #Objects::Object::structuredSpaceBoundary, #Occurrences::Occurrence::portionOfLife, #Occurrences::Occurrence::sameLifeOccurrences, #Occurrences::Occurrence::this, … (83 more); opensysml-go-props #Parts::Part::self, #Parts::Part::start, #Parts::Part::done, #Parts::Part::ownedPorts, #Parts::Part::performedActions, #Parts::Part::ownedActions, #Parts::Part::exhibitedStates, #Parts::Part::ownedStates, … (83 more)
-  - `F10::Vehicle::c3::dst` (ReferenceUsage): Pilot #Base::things::that, #Ports::Port::self, #Ports::Port::subports, #Ports::Port::interfacingPorts, #Ports::Port::outgoingTransfersFromSelf, #Objects::Object::subobjects, #Objects::Object::involvingPerformances, #Objects::Object::enactedPerformances, … (75 more); opensysml-go-props #Ports::Port::self, #Ports::Port::subports, #Ports::Port::interfacingPorts, #Ports::Port::outgoingTransfersFromSelf, #Objects::Object::subobjects, #Objects::Object::involvingPerformances, #Objects::Object::enactedPerformances, #Objects::Object::ownedPerformances, … (73 more)
-  - `F10::Vehicle::c3::dst/ReferenceSubsetting[0]/Feature[0]` (Feature): Pilot #Base::things::that, #Ports::Port::self, #Ports::Port::subports, #Ports::Port::interfacingPorts, #Ports::Port::outgoingTransfersFromSelf, #Objects::Object::subobjects, #Objects::Object::involvingPerformances, #Objects::Object::enactedPerformances, … (75 more); opensysml-go-props #Ports::Port::self, #Ports::Port::subports, #Ports::Port::interfacingPorts, #Ports::Port::outgoingTransfersFromSelf, #Objects::Object::subobjects, #Objects::Object::involvingPerformances, #Objects::Object::enactedPerformances, #Objects::Object::ownedPerformances, … (73 more)
+  - `F10::Vehicle::c2` (ConnectionUsage): Pilot #Objects::Object::subobjects, #Objects::Object::involvingPerformances, #Objects::Object::enactedPerformances, #Objects::Object::ownedPerformances, #Objects::Object::structuredSpaceBoundary, #Occurrences::Occurrence::portionOfLife, #Occurrences::Occurrence::sameLifeOccurrences, #Occurrences::Occurrence::this, … (83 more); opensysml-go-props #Parts::Part::self, #Parts::Part::start, #Parts::Part::done, #Parts::Part::ownedPorts, #Parts::Part::performedActions, #Parts::Part::ownedActions, #Parts::Part::exhibitedStates, #Parts::Part::ownedStates, … (83 more)
+  - `F10::Vehicle::c1` (ConnectionUsage): Pilot #Objects::Object::subobjects, #Objects::Object::involvingPerformances, #Objects::Object::enactedPerformances, #Objects::Object::ownedPerformances, #Objects::Object::structuredSpaceBoundary, #Occurrences::Occurrence::portionOfLife, #Occurrences::Occurrence::sameLifeOccurrences, #Occurrences::Occurrence::this, … (83 more); opensysml-go-props #Parts::Part::self, #Parts::Part::start, #Parts::Part::done, #Parts::Part::ownedPorts, #Parts::Part::performedActions, #Parts::Part::ownedActions, #Parts::Part::exhibitedStates, #Parts::Part::ownedStates, … (83 more)
 - `Type::featureMembership`
-  - `F10::Vehicle::c3::dst` (ReferenceUsage): Pilot #?FeatureMembership, #?FeatureMembership, #?FeatureMembership, #?FeatureMembership, #?FeatureMembership, #?FeatureMembership, #?FeatureMembership, #?FeatureMembership, … (75 more); opensysml-go-props #?FeatureMembership, #?FeatureMembership, #?FeatureMembership, #?FeatureMembership, #?FeatureMembership, #?FeatureMembership, #?FeatureMembership, #?FeatureMembership, … (73 more)
-  - `F10::Vehicle::c3::dst/ReferenceSubsetting[0]/Feature[0]` (Feature): Pilot #?FeatureMembership, #?FeatureMembership, #?FeatureMembership, #?FeatureMembership, #?FeatureMembership, #?FeatureMembership, #?FeatureMembership, #?FeatureMembership, … (75 more); opensysml-go-props #?FeatureMembership, #?FeatureMembership, #?FeatureMembership, #?FeatureMembership, #?FeatureMembership, #?FeatureMembership, #?FeatureMembership, #?FeatureMembership, … (73 more)
-  - `F10::Vehicle::c3::src` (ReferenceUsage): Pilot #?FeatureMembership, #?FeatureMembership, #?FeatureMembership, #?FeatureMembership, #?FeatureMembership, #?FeatureMembership, #?FeatureMembership, #?FeatureMembership, … (75 more); opensysml-go-props #?FeatureMembership, #?FeatureMembership, #?FeatureMembership, #?FeatureMembership, #?FeatureMembership, #?FeatureMembership, #?FeatureMembership, #?FeatureMembership, … (73 more)
+  - `F10::FuelPort/OwningMembership[0]/ConjugatedPortDefinition[0]` (ConjugatedPortDefinition): Pilot (empty); opensysml-go-props #?FeatureMembership, #?FeatureMembership, #?FeatureMembership, #?FeatureMembership, #?FeatureMembership, #?FeatureMembership, #?FeatureMembership, #?FeatureMembership, … (72 more)
+  - `E10::Vehicle::mass/FeatureValue[0]/OperatorExpression[0]/ReturnParameterMembership[0]/Feature[0]` (Feature): Pilot #?FeatureMembership, #?FeatureMembership; opensysml-go-props (empty)
+  - `E10::Vehicle::mass/FeatureValue[0]/OperatorExpression[0]/ParameterMembership[1]/Feature[0]` (Feature): Pilot #?FeatureMembership, #?FeatureMembership; opensysml-go-props (empty)
 - `Step::parameter`
   - `F10::Vehicle::powertrain/FeatureMembership[0]/PartUsage[0]/FeatureMembership[0]/AttributeUsage[0]/FeatureValue[0]/LiteralRational[0]` (LiteralRational): Pilot #Performances::LiteralRationalEvaluation::result; opensysml-go-props (empty)
   - `F10::Tank::valves/OwningMembership[0]/MultiplicityRange[0]/OwningMembership[0]/LiteralInteger[0]` (LiteralInteger): Pilot #Performances::LiteralIntegerEvaluation::result; opensysml-go-props (empty)
   - `F10::Tank::capacity/FeatureValue[0]/LiteralRational[0]` (LiteralRational): Pilot #Performances::LiteralRationalEvaluation::result; opensysml-go-props (empty)
-- `Feature::type`
-  - `E10::Vehicle::cond/FeatureValue[0]/OperatorExpression[0]/ParameterMembership[2]/Feature[0]` (Feature): Pilot #Performances::Evaluation; opensysml-go-props (empty)
-  - `E10::Vehicle::cond/FeatureValue[0]/OperatorExpression[0]/ParameterMembership[2]/Feature[0]/FeatureValue[0]/FeatureReferenceExpression[0]` (FeatureReferenceExpression): Pilot #Performances::Evaluation; opensysml-go-props #Performances::LiteralRationalEvaluation
-  - `E10::Vehicle::cond/FeatureValue[0]/OperatorExpression[0]/ParameterMembership[1]/Feature[0]` (Feature): Pilot #Performances::Evaluation; opensysml-go-props (empty)
 - `Element::ownedElement`
   - `E10::Vehicle::cond/FeatureValue[0]/OperatorExpression[0]/ParameterMembership[2]/Feature[0]/FeatureValue[0]/FeatureReferenceExpression[0]` (FeatureReferenceExpression): Pilot E10::Vehicle::cond/FeatureValue[0]/OperatorExpression[0]/ParameterMembership[2]/Feature[0]/FeatureValue[0]/FeatureReferenceExpression[0]/FeatureMembership[0]/LiteralRational[0], E10::Vehicle::cond/FeatureValue[0]/OperatorExpression[0]/ParameterMembership[2]/Feature[0]/FeatureValue[0]/FeatureReferenceExpression[0]/ReturnParameterMembership[0]/Feature[0]; opensysml-go-props (empty)
   - `E10::Vehicle::cond/FeatureValue[0]/OperatorExpression[0]/ParameterMembership[1]/Feature[0]/FeatureValue[0]/FeatureReferenceExpression[0]` (FeatureReferenceExpression): Pilot E10::Vehicle::cond/FeatureValue[0]/OperatorExpression[0]/ParameterMembership[1]/Feature[0]/FeatureValue[0]/FeatureReferenceExpression[0]/FeatureMembership[0]/LiteralRational[0], E10::Vehicle::cond/FeatureValue[0]/OperatorExpression[0]/ParameterMembership[1]/Feature[0]/FeatureValue[0]/FeatureReferenceExpression[0]/ReturnParameterMembership[0]/Feature[0]; opensysml-go-props (empty)
@@ -170,10 +162,6 @@ Values compared: 167049: equal 156305, equal but for order 538, different 10206;
   - `E10::Vehicle::cond/FeatureValue[0]/OperatorExpression[0]/ParameterMembership[2]/Feature[0]/FeatureValue[0]/FeatureReferenceExpression[0]` (FeatureReferenceExpression): Pilot E10::Vehicle::cond/FeatureValue[0]/OperatorExpression[0]/ParameterMembership[2]/Feature[0]/FeatureValue[0]/FeatureReferenceExpression[0]/FeatureMembership[0]/LiteralRational[0], E10::Vehicle::cond/FeatureValue[0]/OperatorExpression[0]/ParameterMembership[2]/Feature[0]/FeatureValue[0]/FeatureReferenceExpression[0]/ReturnParameterMembership[0]/Feature[0]; opensysml-go-props (empty)
   - `E10::Vehicle::cond/FeatureValue[0]/OperatorExpression[0]/ParameterMembership[1]/Feature[0]/FeatureValue[0]/FeatureReferenceExpression[0]` (FeatureReferenceExpression): Pilot E10::Vehicle::cond/FeatureValue[0]/OperatorExpression[0]/ParameterMembership[1]/Feature[0]/FeatureValue[0]/FeatureReferenceExpression[0]/FeatureMembership[0]/LiteralRational[0], E10::Vehicle::cond/FeatureValue[0]/OperatorExpression[0]/ParameterMembership[1]/Feature[0]/FeatureValue[0]/FeatureReferenceExpression[0]/ReturnParameterMembership[0]/Feature[0]; opensysml-go-props (empty)
   - `E10::Vehicle::chain/FeatureValue[0]/FeatureChainExpression[0]/ParameterMembership[0]/Feature[0]` (Feature): Pilot E10::Vehicle::chain/FeatureValue[0]/FeatureChainExpression[0]/ParameterMembership[0]/Feature[0]/FeatureValue[0]/FeatureReferenceExpression[0], E10::Vehicle::chain/FeatureValue[0]/FeatureChainExpression[0]/ParameterMembership[0]/Feature[0]/FeatureMembership[0]/Feature[0]; opensysml-go-props E10::Vehicle::chain/FeatureValue[0]/FeatureChainExpression[0]/ParameterMembership[0]/Feature[0]/FeatureValue[0]/FeatureReferenceExpression[0]
-- `Usage::definition`
-  - `C30::Ctl/FeatureMembership[16]/TransitionUsage[0]` (TransitionUsage): Pilot #States::StateTransitionAction; opensysml-go-props #Actions::TransitionAction
-  - `C30::Ctl/FeatureMembership[16]/TransitionUsage[0]/OwningMembership[0]/SuccessionAsUsage[0]/EndFeatureMembership[1]/ReferenceUsage[0]` (ReferenceUsage): Pilot #States::StateAction; opensysml-go-props #Occurrences::Occurrence
-  - `C30::Ctl/FeatureMembership[16]/TransitionUsage[0]/OwningMembership[0]/SuccessionAsUsage[0]/EndFeatureMembership[0]/ReferenceUsage[0]` (ReferenceUsage): Pilot #States::StateAction; opensysml-go-props #Occurrences::Occurrence
 - `Namespace::ownedMembership`
   - `E10::Vehicle::cond/FeatureValue[0]/OperatorExpression[0]/ParameterMembership[2]/Feature[0]/FeatureValue[0]/FeatureReferenceExpression[0]` (FeatureReferenceExpression): Pilot E10::Vehicle::cond/FeatureValue[0]/OperatorExpression[0]/ParameterMembership[2]/Feature[0]/FeatureValue[0]/FeatureReferenceExpression[0]/FeatureMembership[0], E10::Vehicle::cond/FeatureValue[0]/OperatorExpression[0]/ParameterMembership[2]/Feature[0]/FeatureValue[0]/FeatureReferenceExpression[0]/ReturnParameterMembership[0]; opensysml-go-props (empty)
   - `E10::Vehicle::cond/FeatureValue[0]/OperatorExpression[0]/ParameterMembership[1]/Feature[0]/FeatureValue[0]/FeatureReferenceExpression[0]` (FeatureReferenceExpression): Pilot E10::Vehicle::cond/FeatureValue[0]/OperatorExpression[0]/ParameterMembership[1]/Feature[0]/FeatureValue[0]/FeatureReferenceExpression[0]/FeatureMembership[0], E10::Vehicle::cond/FeatureValue[0]/OperatorExpression[0]/ParameterMembership[1]/Feature[0]/FeatureValue[0]/FeatureReferenceExpression[0]/ReturnParameterMembership[0]; opensysml-go-props (empty)
@@ -206,19 +194,15 @@ Values compared: 167049: equal 156305, equal but for order 538, different 10206;
   - `E10::Vehicle::cond/FeatureValue[0]/OperatorExpression[0]/ParameterMembership[2]/Feature[0]/FeatureValue[0]/FeatureReferenceExpression[0]` (FeatureReferenceExpression): Pilot E10::Vehicle::cond/FeatureValue[0]/OperatorExpression[0]/ParameterMembership[2]/Feature[0]/FeatureValue[0]/FeatureReferenceExpression[0]/FeatureMembership[0], E10::Vehicle::cond/FeatureValue[0]/OperatorExpression[0]/ParameterMembership[2]/Feature[0]/FeatureValue[0]/FeatureReferenceExpression[0]/ReturnParameterMembership[0]; opensysml-go-props (empty)
   - `E10::Vehicle::cond/FeatureValue[0]/OperatorExpression[0]/ParameterMembership[1]/Feature[0]/FeatureValue[0]/FeatureReferenceExpression[0]` (FeatureReferenceExpression): Pilot E10::Vehicle::cond/FeatureValue[0]/OperatorExpression[0]/ParameterMembership[1]/Feature[0]/FeatureValue[0]/FeatureReferenceExpression[0]/FeatureMembership[0], E10::Vehicle::cond/FeatureValue[0]/OperatorExpression[0]/ParameterMembership[1]/Feature[0]/FeatureValue[0]/FeatureReferenceExpression[0]/ReturnParameterMembership[0]; opensysml-go-props (empty)
   - `E10::Vehicle::chain/FeatureValue[0]/FeatureChainExpression[0]/ParameterMembership[0]/Feature[0]` (Feature): Pilot E10::Vehicle::chain/FeatureValue[0]/FeatureChainExpression[0]/ParameterMembership[0]/Feature[0]/FeatureMembership[0]; opensysml-go-props (empty)
+- `Feature::type`
+  - `E10::Vehicle::cond/FeatureValue[0]/OperatorExpression[0]/ParameterMembership[2]/Feature[0]` (Feature): Pilot #Performances::Evaluation; opensysml-go-props (empty)
+  - `E10::Vehicle::cond/FeatureValue[0]/OperatorExpression[0]/ParameterMembership[2]/Feature[0]/FeatureValue[0]/FeatureReferenceExpression[0]` (FeatureReferenceExpression): Pilot #Performances::Evaluation; opensysml-go-props #Performances::LiteralRationalEvaluation
+  - `E10::Vehicle::cond/FeatureValue[0]/OperatorExpression[0]/ParameterMembership[1]/Feature[0]` (Feature): Pilot #Performances::Evaluation; opensysml-go-props (empty)
 - `Type::multiplicity`
   - `C30::Ctl/FeatureMembership[16]/TransitionUsage[0]/OwningMembership[0]/SuccessionAsUsage[0]/EndFeatureMembership[1]/ReferenceUsage[0]` (ReferenceUsage): Pilot C30::Ctl/FeatureMembership[16]/TransitionUsage[0]/OwningMembership[0]/SuccessionAsUsage[0]/EndFeatureMembership[1]/ReferenceUsage[0]/OwningMembership[0]/Multiplicity[0]; opensysml-go-props (empty)
   - `C30::Ctl/FeatureMembership[16]/TransitionUsage[0]/OwningMembership[0]/SuccessionAsUsage[0]/EndFeatureMembership[0]/ReferenceUsage[0]` (ReferenceUsage): Pilot C30::Ctl/FeatureMembership[16]/TransitionUsage[0]/OwningMembership[0]/SuccessionAsUsage[0]/EndFeatureMembership[0]/ReferenceUsage[0]/OwningMembership[0]/Multiplicity[0]; opensysml-go-props (empty)
   - `C30::Ctl/FeatureMembership[14]/TransitionUsage[0]/OwningMembership[0]/SuccessionAsUsage[0]/EndFeatureMembership[1]/ReferenceUsage[0]` (ReferenceUsage): Pilot C30::Ctl/FeatureMembership[14]/TransitionUsage[0]/OwningMembership[0]/SuccessionAsUsage[0]/EndFeatureMembership[1]/ReferenceUsage[0]/OwningMembership[0]/Multiplicity[0]; opensysml-go-props (empty)
-- `OccurrenceUsage::occurrenceDefinition`
-  - `C30::Ctl/FeatureMembership[16]/TransitionUsage[0]` (TransitionUsage): Pilot #States::StateTransitionAction; opensysml-go-props #Actions::TransitionAction
-  - `C30::Ctl/FeatureMembership[14]/TransitionUsage[0]` (TransitionUsage): Pilot #States::StateTransitionAction; opensysml-go-props #Actions::TransitionAction
-  - `C30::Ctl::t2` (TransitionUsage): Pilot #States::StateTransitionAction; opensysml-go-props #Actions::TransitionAction
 - `Type::output`
-  - `E10::Vehicle::cond/FeatureValue[0]/OperatorExpression[0]/ParameterMembership[2]/Feature[0]` (Feature): Pilot #ControlFunctions::if::elseValue::result; opensysml-go-props (empty)
-  - `E10::Vehicle::cond/FeatureValue[0]/OperatorExpression[0]/ParameterMembership[2]/Feature[0]/FeatureValue[0]/FeatureReferenceExpression[0]` (FeatureReferenceExpression): Pilot E10::Vehicle::cond/FeatureValue[0]/OperatorExpression[0]/ParameterMembership[2]/Feature[0]/FeatureValue[0]/FeatureReferenceExpression[0]/ReturnParameterMembership[0]/Feature[0]; opensysml-go-props #Performances::LiteralRationalEvaluation::result
-  - `E10::Vehicle::cond/FeatureValue[0]/OperatorExpression[0]/ParameterMembership[1]/Feature[0]` (Feature): Pilot #ControlFunctions::if::thenValue::result; opensysml-go-props (empty)
-- `Type::directedFeature`
   - `E10::Vehicle::cond/FeatureValue[0]/OperatorExpression[0]/ParameterMembership[2]/Feature[0]` (Feature): Pilot #ControlFunctions::if::elseValue::result; opensysml-go-props (empty)
   - `E10::Vehicle::cond/FeatureValue[0]/OperatorExpression[0]/ParameterMembership[2]/Feature[0]/FeatureValue[0]/FeatureReferenceExpression[0]` (FeatureReferenceExpression): Pilot E10::Vehicle::cond/FeatureValue[0]/OperatorExpression[0]/ParameterMembership[2]/Feature[0]/FeatureValue[0]/FeatureReferenceExpression[0]/ReturnParameterMembership[0]/Feature[0]; opensysml-go-props #Performances::LiteralRationalEvaluation::result
   - `E10::Vehicle::cond/FeatureValue[0]/OperatorExpression[0]/ParameterMembership[1]/Feature[0]` (Feature): Pilot #ControlFunctions::if::thenValue::result; opensysml-go-props (empty)
@@ -234,15 +218,23 @@ Values compared: 167049: equal 156305, equal but for order 538, different 10206;
   - `C30::Ctl/FeatureMembership[14]/TransitionUsage[0]/TransitionFeatureMembership[2]` (TransitionFeatureMembership): Pilot effect; opensysml-go-props (empty)
   - `C30::Ctl/FeatureMembership[14]/TransitionUsage[0]/TransitionFeatureMembership[1]` (TransitionFeatureMembership): Pilot guard; opensysml-go-props (empty)
   - `C30::Ctl/FeatureMembership[14]/TransitionUsage[0]/TransitionFeatureMembership[0]` (TransitionFeatureMembership): Pilot accepter; opensysml-go-props (empty)
-- `Step::behavior`
-  - `E10::Vehicle::cond/FeatureValue[0]/OperatorExpression[0]/ParameterMembership[2]/Feature[0]/FeatureValue[0]/FeatureReferenceExpression[0]` (FeatureReferenceExpression): Pilot #Performances::Evaluation; opensysml-go-props #Performances::LiteralRationalEvaluation
-  - `E10::Vehicle::cond/FeatureValue[0]/OperatorExpression[0]/ParameterMembership[1]/Feature[0]/FeatureValue[0]/FeatureReferenceExpression[0]` (FeatureReferenceExpression): Pilot #Performances::Evaluation; opensysml-go-props #Performances::LiteralRationalEvaluation
+- `Type::directedFeature`
+  - `E10::Vehicle::cond/FeatureValue[0]/OperatorExpression[0]/ParameterMembership[2]/Feature[0]` (Feature): Pilot #ControlFunctions::if::elseValue::result; opensysml-go-props (empty)
+  - `E10::Vehicle::cond/FeatureValue[0]/OperatorExpression[0]/ParameterMembership[2]/Feature[0]/FeatureValue[0]/FeatureReferenceExpression[0]` (FeatureReferenceExpression): Pilot E10::Vehicle::cond/FeatureValue[0]/OperatorExpression[0]/ParameterMembership[2]/Feature[0]/FeatureValue[0]/FeatureReferenceExpression[0]/ReturnParameterMembership[0]/Feature[0]; opensysml-go-props #Performances::LiteralRationalEvaluation::result
+  - `E10::Vehicle::cond/FeatureValue[0]/OperatorExpression[0]/ParameterMembership[1]/Feature[0]` (Feature): Pilot #ControlFunctions::if::thenValue::result; opensysml-go-props (empty)
+- `Usage::definition`
   - `C30::Ctl/FeatureMembership[16]/TransitionUsage[0]` (TransitionUsage): Pilot #States::StateTransitionAction; opensysml-go-props #Actions::TransitionAction
+  - `C30::Ctl/FeatureMembership[14]/TransitionUsage[0]` (TransitionUsage): Pilot #States::StateTransitionAction; opensysml-go-props #Actions::TransitionAction
+  - `C30::Ctl/FeatureMembership[14]/TransitionUsage[0]/ParameterMembership[1]/ReferenceUsage[0]` (ReferenceUsage): Pilot C30::Sig; opensysml-go-props #Base::Anything
 - `Function::expression`
   - `C01::ObjVer` (VerificationCaseDefinition): Pilot (empty); opensysml-go-props C01::ObjVer::o, #VerificationCases::VerificationCase::self, #VerificationCases::VerificationCase::requirementVerifications, #VerificationCases::VerificationCase::subVerificationCases, #Cases::Case::subcases, #Calculations::Calculation::subcalculations, #?Invariant, #?Invariant, … (6 more)
   - `C01::ObjAn` (AnalysisCaseDefinition): Pilot (empty); opensysml-go-props C01::ObjAn::o, #AnalysisCases::AnalysisCase::self, #AnalysisCases::AnalysisCase::subAnalysisCases, #Cases::Case::subcases, #Calculations::Calculation::subcalculations, #?Invariant, #?Invariant, #?Invariant, … (5 more)
   - `C01::ObjUC` (UseCaseDefinition): Pilot (empty); opensysml-go-props C01::ObjUC::o, #UseCases::UseCase::self, #UseCases::UseCase::start, #UseCases::UseCase::done, #UseCases::UseCase::subUseCases, #UseCases::UseCase::includedUseCases, #Cases::Case::subcases, #Calculations::Calculation::subcalculations, … (8 more)
-- `ActionUsage::actionDefinition`
+- `CalculationDefinition::calculation`
+  - `C01::ObjVer` (VerificationCaseDefinition): Pilot (empty); opensysml-go-props #VerificationCases::VerificationCase::self, #VerificationCases::VerificationCase::subVerificationCases, #Cases::Case::subcases, #Calculations::Calculation::subcalculations
+  - `C01::ObjAn` (AnalysisCaseDefinition): Pilot (empty); opensysml-go-props #AnalysisCases::AnalysisCase::self, #AnalysisCases::AnalysisCase::subAnalysisCases, #Cases::Case::subcases, #Calculations::Calculation::subcalculations
+  - `C01::ObjUC` (UseCaseDefinition): Pilot (empty); opensysml-go-props #UseCases::UseCase::self, #UseCases::UseCase::start, #UseCases::UseCase::done, #UseCases::UseCase::subUseCases, #UseCases::UseCase::includedUseCases, #Cases::Case::subcases, #Calculations::Calculation::subcalculations
+- `OccurrenceUsage::occurrenceDefinition`
   - `C30::Ctl/FeatureMembership[16]/TransitionUsage[0]` (TransitionUsage): Pilot #States::StateTransitionAction; opensysml-go-props #Actions::TransitionAction
   - `C30::Ctl/FeatureMembership[14]/TransitionUsage[0]` (TransitionUsage): Pilot #States::StateTransitionAction; opensysml-go-props #Actions::TransitionAction
   - `C30::Ctl::t2` (TransitionUsage): Pilot #States::StateTransitionAction; opensysml-go-props #Actions::TransitionAction
@@ -250,26 +242,18 @@ Values compared: 167049: equal 156305, equal but for order 538, different 10206;
   - `C30::Ctl/FeatureMembership[16]/TransitionUsage[0]` (TransitionUsage): Pilot C30::Ctl/FeatureMembership[16]/TransitionUsage[0]/ParameterMembership[0]/ReferenceUsage[0], #States::StateTransitionAction::payload, #States::StateTransitionAction::receiver; opensysml-go-props C30::Ctl/FeatureMembership[16]/TransitionUsage[0]/ParameterMembership[0]/ReferenceUsage[0]
   - `C30::Ctl/FeatureMembership[14]/TransitionUsage[0]` (TransitionUsage): Pilot C30::Ctl/FeatureMembership[14]/TransitionUsage[0]/ParameterMembership[0]/ReferenceUsage[0], C30::Ctl/FeatureMembership[14]/TransitionUsage[0]/ParameterMembership[1]/ReferenceUsage[0], #States::StateTransitionAction::receiver; opensysml-go-props C30::Ctl/FeatureMembership[14]/TransitionUsage[0]/ParameterMembership[0]/ReferenceUsage[0], C30::Ctl/FeatureMembership[14]/TransitionUsage[0]/ParameterMembership[1]/ReferenceUsage[0], #States::StateTransitionAction::payload, #States::StateTransitionAction::receiver
   - `C30::Ctl::t1` (TransitionUsage): Pilot C30::Ctl::t1/ParameterMembership[0]/ReferenceUsage[0], C30::Ctl::t1/ParameterMembership[1]/ReferenceUsage[0], #States::StateTransitionAction::receiver; opensysml-go-props C30::Ctl::t1/ParameterMembership[0]/ReferenceUsage[0], C30::Ctl::t1/ParameterMembership[1]/ReferenceUsage[0], #States::StateTransitionAction::payload, #States::StateTransitionAction::receiver
-- `CalculationDefinition::calculation`
-  - `C01::ObjVer` (VerificationCaseDefinition): Pilot (empty); opensysml-go-props #VerificationCases::VerificationCase::self, #VerificationCases::VerificationCase::subVerificationCases, #Cases::Case::subcases, #Calculations::Calculation::subcalculations
-  - `C01::ObjAn` (AnalysisCaseDefinition): Pilot (empty); opensysml-go-props #AnalysisCases::AnalysisCase::self, #AnalysisCases::AnalysisCase::subAnalysisCases, #Cases::Case::subcases, #Calculations::Calculation::subcalculations
-  - `C01::ObjUC` (UseCaseDefinition): Pilot (empty); opensysml-go-props #UseCases::UseCase::self, #UseCases::UseCase::start, #UseCases::UseCase::done, #UseCases::UseCase::subUseCases, #UseCases::UseCase::includedUseCases, #Cases::Case::subcases, #Calculations::Calculation::subcalculations
-- `Relationship::relatedElement`
-  - `C30::Ctl/FeatureMembership[14]/TransitionUsage[0]/TransitionFeatureMembership[2]/AssignmentActionUsage[0]/Membership[0]` (Membership): Pilot C30::Ctl/FeatureMembership[14]/TransitionUsage[0]/TransitionFeatureMembership[2]/AssignmentActionUsage[0], C30::Ctl::count; opensysml-go-props C30::Ctl/FeatureMembership[14]/TransitionUsage[0]/TransitionFeatureMembership[2]/AssignmentActionUsage[0], C30::Ctl/FeatureMembership[14]/TransitionUsage[0]/TransitionFeatureMembership[2]/AssignmentActionUsage[0]/OwningMembership[0]/FeatureReferenceExpression[0] (no counterpart)
-  - `C30::Ctl::t1/TransitionFeatureMembership[2]/AssignmentActionUsage[0]/Membership[0]` (Membership): Pilot C30::Ctl::t1/TransitionFeatureMembership[2]/AssignmentActionUsage[0], C30::Ctl::count; opensysml-go-props C30::Ctl::t1/TransitionFeatureMembership[2]/AssignmentActionUsage[0], C30::Ctl::t1/TransitionFeatureMembership[2]/AssignmentActionUsage[0]/OwningMembership[0]/FeatureReferenceExpression[0] (no counterpart)
-  - `C30::Ctl::sAssign/StateSubactionMembership[2]/AssignmentActionUsage[0]/Membership[0]` (Membership): Pilot C30::Ctl::sAssign/StateSubactionMembership[2]/AssignmentActionUsage[0], C30::Ctl::count; opensysml-go-props C30::Ctl::sAssign/StateSubactionMembership[2]/AssignmentActionUsage[0], C30::Ctl::sAssign/StateSubactionMembership[2]/AssignmentActionUsage[0]/OwningMembership[0]/FeatureReferenceExpression[0] (no counterpart)
-- `Usage::directedUsage`
-  - `C30::Ctl/FeatureMembership[16]/TransitionUsage[0]` (TransitionUsage): Pilot C30::Ctl/FeatureMembership[16]/TransitionUsage[0]/ParameterMembership[0]/ReferenceUsage[0], #States::StateTransitionAction::payload, #States::StateTransitionAction::receiver; opensysml-go-props C30::Ctl/FeatureMembership[16]/TransitionUsage[0]/ParameterMembership[0]/ReferenceUsage[0]
-  - `C30::Ctl/FeatureMembership[14]/TransitionUsage[0]` (TransitionUsage): Pilot C30::Ctl/FeatureMembership[14]/TransitionUsage[0]/ParameterMembership[0]/ReferenceUsage[0], C30::Ctl/FeatureMembership[14]/TransitionUsage[0]/ParameterMembership[1]/ReferenceUsage[0], #States::StateTransitionAction::receiver; opensysml-go-props C30::Ctl/FeatureMembership[14]/TransitionUsage[0]/ParameterMembership[0]/ReferenceUsage[0], C30::Ctl/FeatureMembership[14]/TransitionUsage[0]/ParameterMembership[1]/ReferenceUsage[0], #States::StateTransitionAction::payload, #States::StateTransitionAction::receiver
-  - `C30::Ctl::t1` (TransitionUsage): Pilot C30::Ctl::t1/ParameterMembership[0]/ReferenceUsage[0], C30::Ctl::t1/ParameterMembership[1]/ReferenceUsage[0], #States::StateTransitionAction::receiver; opensysml-go-props C30::Ctl::t1/ParameterMembership[0]/ReferenceUsage[0], C30::Ctl::t1/ParameterMembership[1]/ReferenceUsage[0], #States::StateTransitionAction::payload, #States::StateTransitionAction::receiver
+- `Step::behavior`
+  - `E10::Vehicle::cond/FeatureValue[0]/OperatorExpression[0]/ParameterMembership[2]/Feature[0]/FeatureValue[0]/FeatureReferenceExpression[0]` (FeatureReferenceExpression): Pilot #Performances::Evaluation; opensysml-go-props #Performances::LiteralRationalEvaluation
+  - `E10::Vehicle::cond/FeatureValue[0]/OperatorExpression[0]/ParameterMembership[1]/Feature[0]/FeatureValue[0]/FeatureReferenceExpression[0]` (FeatureReferenceExpression): Pilot #Performances::Evaluation; opensysml-go-props #Performances::LiteralRationalEvaluation
+  - `C30::Ctl/FeatureMembership[16]/TransitionUsage[0]` (TransitionUsage): Pilot #States::StateTransitionAction; opensysml-go-props #Actions::TransitionAction
 - `Usage::mayTimeVary`
   - `C30Accept::Ctl::sAccept/StateSubactionMembership[2]/AcceptActionUsage[0]` (AcceptActionUsage): Pilot false; opensysml-go-props true
   - `C30Accept::Ctl::sAccept/StateSubactionMembership[1]/AcceptActionUsage[0]` (AcceptActionUsage): Pilot false; opensysml-go-props true
   - `C30Accept::Ctl::sAccept/StateSubactionMembership[0]/AcceptActionUsage[0]` (AcceptActionUsage): Pilot false; opensysml-go-props true
-- `ItemUsage::itemDefinition`
-  - `C21Lib::Emitter::emit::shape` (ItemUsage): Pilot #ShapeItems::Triangle; opensysml-go-props #Items::Item
-  - `C21Lib::Emit::shape` (ItemUsage): Pilot #ShapeItems::Triangle; opensysml-go-props #Items::Item
-  - `A01::Inner::ConnD::b` (PartUsage): Pilot #Parts::Part; opensysml-go-props (empty)
+- `ActionUsage::actionDefinition`
+  - `C30::Ctl/FeatureMembership[16]/TransitionUsage[0]` (TransitionUsage): Pilot #States::StateTransitionAction; opensysml-go-props #Actions::TransitionAction
+  - `C30::Ctl/FeatureMembership[14]/TransitionUsage[0]` (TransitionUsage): Pilot #States::StateTransitionAction; opensysml-go-props #Actions::TransitionAction
+  - `C30::Ctl::t2` (TransitionUsage): Pilot #States::StateTransitionAction; opensysml-go-props #Actions::TransitionAction
 - `Annotation::owningAnnotatedElement`
   - `D20::aboutUAbout/Annotation[0]` (Annotation): Pilot (empty); opensysml-go-props D20::Holder::uAbout
   - `D20::aboutDefAbout/Annotation[0]` (Annotation): Pilot (empty); opensysml-go-props D20::DefAbout
@@ -278,22 +262,18 @@ Values compared: 167049: equal 156305, equal but for order 538, different 10206;
   - `D20::aboutUAbout` (Comment): Pilot (empty); opensysml-go-props D20::aboutUAbout/Annotation[0]
   - `D20::aboutDefAbout` (Comment): Pilot (empty); opensysml-go-props D20::aboutDefAbout/Annotation[0]
   - `D20::aboutPAbout` (Comment): Pilot (empty); opensysml-go-props D20::aboutPAbout/Annotation[0]
-- `Membership::memberElementId`
-  - `C30::Ctl/FeatureMembership[14]/TransitionUsage[0]/TransitionFeatureMembership[2]/AssignmentActionUsage[0]/Membership[0]` (Membership): Pilot C30::Ctl::count; opensysml-go-props C30::Ctl/FeatureMembership[14]/TransitionUsage[0]/TransitionFeatureMembership[2]/AssignmentActionUsage[0]/OwningMembership[0]/FeatureReferenceExpression[0] (no counterpart)
-  - `C30::Ctl::t1/TransitionFeatureMembership[2]/AssignmentActionUsage[0]/Membership[0]` (Membership): Pilot C30::Ctl::count; opensysml-go-props C30::Ctl::t1/TransitionFeatureMembership[2]/AssignmentActionUsage[0]/OwningMembership[0]/FeatureReferenceExpression[0] (no counterpart)
-  - `C30::Ctl::sAssign/StateSubactionMembership[2]/AssignmentActionUsage[0]/Membership[0]` (Membership): Pilot C30::Ctl::count; opensysml-go-props C30::Ctl::sAssign/StateSubactionMembership[2]/AssignmentActionUsage[0]/OwningMembership[0]/FeatureReferenceExpression[0] (no counterpart)
 - `StateDefinition::state`
   - `D10::PumpStates` (StateDefinition): Pilot (empty); opensysml-go-props D10::PumpStates::overheatedP, D10::PumpStates::overheatedB, D10::PumpStates::overheatedA, #States::StateAction::self, #States::StateAction::start, #States::StateAction::done, #States::StateAction::exclusiveStates
   - `C31::Modes` (StateDefinition): Pilot (empty); opensysml-go-props #States::StateAction::self, #States::StateAction::start, #States::StateAction::done, #States::StateAction::exclusiveStates
   - `C30::Ctl` (StateDefinition): Pilot (empty); opensysml-go-props C30::Ctl::sSend, C30::Ctl::sAssign, C30::Ctl::sPerform, C30::Ctl::seq, C30::Ctl::par, C30::Ctl::sWait, C30::Ctl::sIdle, #States::StateAction::self, … (3 more)
+- `Usage::directedUsage`
+  - `C30::Ctl/FeatureMembership[16]/TransitionUsage[0]` (TransitionUsage): Pilot C30::Ctl/FeatureMembership[16]/TransitionUsage[0]/ParameterMembership[0]/ReferenceUsage[0], #States::StateTransitionAction::payload, #States::StateTransitionAction::receiver; opensysml-go-props C30::Ctl/FeatureMembership[16]/TransitionUsage[0]/ParameterMembership[0]/ReferenceUsage[0]
+  - `C30::Ctl/FeatureMembership[14]/TransitionUsage[0]` (TransitionUsage): Pilot C30::Ctl/FeatureMembership[14]/TransitionUsage[0]/ParameterMembership[0]/ReferenceUsage[0], C30::Ctl/FeatureMembership[14]/TransitionUsage[0]/ParameterMembership[1]/ReferenceUsage[0], #States::StateTransitionAction::receiver; opensysml-go-props C30::Ctl/FeatureMembership[14]/TransitionUsage[0]/ParameterMembership[0]/ReferenceUsage[0], C30::Ctl/FeatureMembership[14]/TransitionUsage[0]/ParameterMembership[1]/ReferenceUsage[0], #States::StateTransitionAction::payload, #States::StateTransitionAction::receiver
+  - `C30::Ctl::t1` (TransitionUsage): Pilot C30::Ctl::t1/ParameterMembership[0]/ReferenceUsage[0], C30::Ctl::t1/ParameterMembership[1]/ReferenceUsage[0], #States::StateTransitionAction::receiver; opensysml-go-props C30::Ctl::t1/ParameterMembership[0]/ReferenceUsage[0], C30::Ctl::t1/ParameterMembership[1]/ReferenceUsage[0], #States::StateTransitionAction::payload, #States::StateTransitionAction::receiver
 - `CaseDefinition::objectiveRequirement`
   - `C01::SubVer` (VerificationCaseDefinition): Pilot #VerificationCases::VerificationCase::obj; opensysml-go-props (empty)
   - `C01::SubAn` (AnalysisCaseDefinition): Pilot #Cases::Case::obj; opensysml-go-props (empty)
   - `C01::SubUC` (UseCaseDefinition): Pilot #UseCases::UseCase::obj; opensysml-go-props (empty)
-- `PartUsage::partDefinition`
-  - `A01::Inner::ConnD::b` (PartUsage): Pilot #Parts::Part; opensysml-go-props (empty)
-  - `A01::Inner::ConnD::a` (PartUsage): Pilot #Parts::Part; opensysml-go-props (empty)
-  - `A01::Holder::ConnD::b` (PartUsage): Pilot #Parts::Part; opensysml-go-props (empty)
 - `Usage::isReference`
   - `C30::Ctl/FeatureMembership[16]/TransitionUsage[0]` (TransitionUsage): Pilot false; opensysml-go-props true
   - `C30Accept::Ctl::sAccept/StateSubactionMembership[2]/AcceptActionUsage[0]` (AcceptActionUsage): Pilot false; opensysml-go-props true
@@ -314,6 +294,10 @@ Values compared: 167049: equal 156305, equal but for order 538, different 10206;
   - `E10::Vehicle::cond/FeatureValue[0]/OperatorExpression[0]/ParameterMembership[2]/Feature[0]/FeatureValue[0]/FeatureReferenceExpression[0]` (FeatureReferenceExpression): Pilot E10::Vehicle::cond/FeatureValue[0]/OperatorExpression[0]/ParameterMembership[2]/Feature[0]/FeatureValue[0]/FeatureReferenceExpression[0]/ReturnParameterMembership[0]/Feature[0]; opensysml-go-props #Performances::LiteralRationalEvaluation::result
   - `E10::Vehicle::cond/FeatureValue[0]/OperatorExpression[0]/ParameterMembership[1]/Feature[0]/FeatureValue[0]/FeatureReferenceExpression[0]` (FeatureReferenceExpression): Pilot E10::Vehicle::cond/FeatureValue[0]/OperatorExpression[0]/ParameterMembership[1]/Feature[0]/FeatureValue[0]/FeatureReferenceExpression[0]/ReturnParameterMembership[0]/Feature[0]; opensysml-go-props #Performances::LiteralRationalEvaluation::result
   - `B13::Guarded::g/TransitionFeatureMembership[0]/LiteralBoolean[0]` (LiteralBoolean): Pilot #Performances::BooleanEvaluation::result; opensysml-go-props #Performances::LiteralBooleanEvaluation::result
+- `Relationship::relatedElement`
+  - `B13::NodeEnds/FeatureMembership[4]/SuccessionAsUsage[0]/EndFeatureMembership[1]/ReferenceUsage[0]/OwningMembership[0]` (OwningMembership): Pilot B13::NodeEnds/FeatureMembership[4]/SuccessionAsUsage[0]/EndFeatureMembership[1]/ReferenceUsage[0], B13::NodeEnds/FeatureMembership[4]/SuccessionAsUsage[0]/EndFeatureMembership[1]/ReferenceUsage[0]/OwningMembership[0]/Multiplicity[0]; opensysml-go-props B13::NodeEnds/FeatureMembership[4]/SuccessionAsUsage[0]/EndFeatureMembership[1]/ReferenceUsage[0], B13::NodeEnds::a3
+  - `B13::NodeEnds/FeatureMembership[2]/SuccessionAsUsage[0]/EndFeatureMembership[1]/ReferenceUsage[0]/OwningMembership[0]` (OwningMembership): Pilot B13::NodeEnds/FeatureMembership[2]/SuccessionAsUsage[0]/EndFeatureMembership[1]/ReferenceUsage[0], B13::NodeEnds/FeatureMembership[2]/SuccessionAsUsage[0]/EndFeatureMembership[1]/ReferenceUsage[0]/OwningMembership[0]/Multiplicity[0]; opensysml-go-props B13::NodeEnds/FeatureMembership[2]/SuccessionAsUsage[0]/EndFeatureMembership[1]/ReferenceUsage[0], B13::NodeEnds/FeatureMembership[3]/AcceptActionUsage[0]
+  - `A30::Device::pIn/ConjugatedPortTyping[0]` (ConjugatedPortTyping): Pilot A30::Device::pIn, A30::CmdPort/OwningMembership[0]/ConjugatedPortDefinition[0]; opensysml-go-props A30::Device::pIn, A30::CmdPort/OwningMembership[0]/ConjugatedPortDefinition[0] (no counterpart)
 - `RequirementUsage::subjectParameter`
   - `C01::ObjVer::o` (RequirementUsage): Pilot #VerificationCases::VerificationCase::obj::subj; opensysml-go-props (empty)
   - `C01::ObjAn::o` (RequirementUsage): Pilot #Cases::Case::obj::subj; opensysml-go-props (empty)
@@ -327,6 +311,9 @@ Values compared: 167049: equal 156305, equal but for order 538, different 10206;
 - `Feature::ownedSubsetting`
   - `B13::NodeEnds/FeatureMembership[4]/SuccessionAsUsage[0]/EndFeatureMembership[1]/ReferenceUsage[0]` (ReferenceUsage): Pilot (empty); opensysml-go-props B13::NodeEnds/FeatureMembership[4]/SuccessionAsUsage[0]/EndFeatureMembership[1]/ReferenceUsage[0]/OwningMembership[0]
   - `B13::NodeEnds/FeatureMembership[2]/SuccessionAsUsage[0]/EndFeatureMembership[1]/ReferenceUsage[0]` (ReferenceUsage): Pilot (empty); opensysml-go-props B13::NodeEnds/FeatureMembership[2]/SuccessionAsUsage[0]/EndFeatureMembership[1]/ReferenceUsage[0]/OwningMembership[0]
+- `ItemUsage::itemDefinition`
+  - `C21Lib::Emitter::emit::shape` (ItemUsage): Pilot #ShapeItems::Triangle; opensysml-go-props #Items::Item
+  - `C21Lib::Emit::shape` (ItemUsage): Pilot #ShapeItems::Triangle; opensysml-go-props #Items::Item
 - `Namespace::importedMembership`
   - `E10` (Package): Pilot #?OwningMembership, #?OwningMembership, #?OwningMembership, #?OwningMembership, #?OwningMembership, #?OwningMembership, #?OwningMembership, #?OwningMembership, … (3037 more); opensysml-go-props #?OwningMembership, #?OwningMembership, #?OwningMembership, #?OwningMembership, #?OwningMembership, #?OwningMembership, #?OwningMembership, #?OwningMembership, … (3015 more)
   - `A60::FacadeDeep` (Package): Pilot A60/OwningMembership[0], A60::Lib/OwningMembership[0], A60::Lib/OwningMembership[1], A60::Lib/Membership[0], A60::Lib/Membership[1], A60::Lib/OwningMembership[2], A60::Lib/OwningMembership[5], A60::Lib/OwningMembership[6], … (111 more); opensysml-go-props A60/OwningMembership[0], A60::Lib/OwningMembership[0], A60::Lib/OwningMembership[1], A60::Lib/Membership[0], A60::Lib/Membership[1], A60::Lib/OwningMembership[2], A60::Lib/OwningMembership[5], A60::Lib/OwningMembership[6], … (5 more)

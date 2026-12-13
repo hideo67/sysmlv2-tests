@@ -3547,6 +3547,39 @@ Census. Phase 1 and phase 2 are unchanged. The `Feature::featuringType`
 difference of Step 72 (about 770 features) stays: it concerns nested
 features, and neither corpus has a standalone featuring declaration.
 
+## Step 75: OpenSysML at 1515e1ba5b (#2851, #2977, #3001); props +6
+OpenSysML develop moved from `62a38fdd54` to `1515e1ba5b` (1093 commits,
+about a hundred merged PRs). #2851 derives `AssignmentActionUsage::referent`
+and makes a control action subset its form's library feature, so a `while`
+written without `until` inherits `WhileLoopAction::untilTest`. #2977 serves
+the arguments and bodies of control actions. #3001 and #2938 type a feature
+through the library features it subsets, redefines or references. #2969
+builds a written feature chain as one expression owning one chain. #2913
+puts written facts on every Symbol and derives named properties on request
+(next step). #2928 and #2929 are still open. sysml-toolkit v0.13.0 and the
+Pilot `82d26f18a7` are unchanged.
+
+Adapters. OpenSysML moved `golang.org/x/net` to 0.64.0 (#3032), so the Go
+suite module needed `go mod tidy` before it compiled; the Rust suite's
+`Cargo.lock` follows #2951. No adapter code changed.
+
+Suites. The three props suites pass 6 more cases (2101 to 2107; fail 6 to
+3, unsupported 36 to 33): C20-106..108 `referent` and C20-139..141
+`while` inputs, the last of #2577. The 3 failures left are the B20 message
+ends of #2928. The Symbol suites did not move; their `unsupported` reasons
+for payloadType and the state actions now say the query API offers them.
+
+Census. Phase 1: OpenSysML's unanswered properties go from 21 to 8 on
+matrix-models and from 40 to 25 on pilot-examples (control-action
+arguments and bodies, `Association::relatedType`/`sourceType`/`targetType`,
+`satisfyingFeature`, `terminatedOccurrenceArgument`). The elements walked
+go from 4164 to 4136 on matrix-models (feature chains, start markers as
+memberships); 20 of them have no Pilot counterpart, 48 before. Phase 2:
+different values go from 10206 to 9695. The Step 72 `Feature::type` and
+`Usage::definition` differences fall from 82 and 60 to 28 and 18.
+`Element::owner` (#2929), `Step::parameter` and `Feature::featuringType`
+are unchanged.
+
 ## Plan status
 All matrices of the Step 3 plan are written: 21 matrices, 1558 cases (A01,
 A02, A03, A10, A20, A30, A40, A50, A60, B10, B11, B12, B20, C01, C10, C20,
@@ -3629,3 +3662,4 @@ Step 71 added B20 ownedFeatureNames (+15): 24 matrices, 2143 cases; filed OpenSy
 Step 72 added census phase 2: every element's values compared with the Pilot's (census-values-SNAPSHOT.md).
 Step 73 took OpenSysML at 8d9b21b907 (#2849 fixes #2927); no case moved; census unanswered 8 -> 6.
 Step 74 took OpenSysML at 62a38fdd54 (#2804, #2923); no case moved; Rust adapter fills EvalOptions by Default.
+Step 75 took OpenSysML at 1515e1ba5b (#2851, #2977, #3001): props +6 (C20 referent, while); census unanswered 21 -> 8.
