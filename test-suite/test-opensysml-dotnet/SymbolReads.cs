@@ -8,9 +8,11 @@ namespace Suite;
 /// Suite opensysml-dotnet: the Symbol API, OpenSysML's element API, the counterpart of the Pilot's
 /// EMF model and sysml-toolkit's ResolvedModel (DISCUSSIONS.md, Step 5 decision). A .NET Symbol has
 /// the shape of the Java client's (child ids, attribute facts, members with library content), so the
-/// reads follow the Java adapter (test-opensysml-java). When the Symbol API has no field for a read,
-/// the case is unsupported, and the detail says whether the standard SysML v2 API and Services query
-/// API offers the property; the query API is consulted for that note only, never for a value.
+/// reads follow the Java adapter (test-opensysml-java). An element is found through the Symbol API's own
+/// lookups and listings. What a declaration writes of itself is read from the Symbol's written facts,
+/// and a derived property from the properties GetSymbol derives when the request names them
+/// (SymbolOptions.Properties, OpenSysML #2913; DISCUSSIONS.md, Step 76): those reads take the same route
+/// through the abstract syntax as suite opensysml-dotnet-props (PropsReads.ReadCheckAsync).
 /// </summary>
 public static class SymbolReads
 {
@@ -86,25 +88,51 @@ public static class SymbolReads
         return char.ToUpperInvariant(kind[0]) + kind[1..];
     }
 
-    /// <summary>Unsupported: the Symbol API has no field for `what`; notes whether the query API offers `prop`.</summary>
-    static async Task<Exception> NoSymbolFieldAsync(Model m, string element, string prop, string what)
+    /// <summary>Checks read from the properties GetSymbol derives on request (PropsReads.ReadCheckAsync).</summary>
+    static readonly HashSet<string> DerivedChecks = ["entryKind", "doKind", "exitKind", "isParallel", "source", "target",
+        "triggerPayload", "guardKind", "effectKind", "payloadTypes", "sourceOutput", "targetInput", "sourceFeature",
+        "targetFeature", "relatedFeature", "result", "subject", "inputCount", "loopVariable", "payloadArgument",
+        "senderArgument", "receiverArgument", "assignedFeature", "exprKind", "instantiatedType", "argumentCount",
+        "argumentReferences", "hasResult", "resultType", "exprFunction", "valueKind", "valueOperator",
+        "valueReferences", "endReferences"];
+
+    static readonly Dictionary<(string, string), List<Symbol>> Trees = [];
+
+    /// <summary>Every symbol a root package owns, directly or not, through its child ids.</summary>
+    static async Task<List<Symbol>> TreeAsync(Model m, string root)
     {
-        var note = "the standard query API does not offer it either";
+        if (!Trees.TryGetValue((m.Hash, root), out var out_))
+        {
+            out_ = [];
+            var seen = new HashSet<string>();
+            var todo = new Stack<Symbol>([await SymAsync(m, root)]);
+            while (todo.Count > 0)
+            {
+                var cur = todo.Pop();
+                if (!seen.Add(cur.Id)) continue;
+                out_.Add(cur);
+                foreach (var ch in await ChildrenAsync(m, cur)) todo.Push(ch);
+            }
+            Trees[(m.Hash, root)] = out_;
+        }
+        return out_;
+    }
+
+    public static async Task<object?> CheckAsync(Model m, JsonObject c)
+    {
         try
         {
-            var rows = await m.QueryAsync(new Query { Scope = [element], Select = [prop] });
-            if (rows.Elements.Any(r => r.Properties.ContainsKey(prop))) note = $"available through the standard query API ({prop})";
+            return await DoCheckAsync(m, c);
         }
-        catch (OpenSysMLException)
+        catch (Exception e) when (PropsReads.Reported(e) is string reported)
         {
-            // not offered
+            return reported;
         }
-        return new UnsupportedException($"no Symbol field for {what}; {note}");
     }
 
     static List<string?> Pair(string a, string? b) => [a, b];
 
-    public static async Task<object?> CheckAsync(Model m, JsonObject c)
+    static async Task<object?> DoCheckAsync(Model m, JsonObject c)
     {
         var check = (string)c["check"]!;
         var element = (string)c["element"]!;
@@ -120,55 +148,8 @@ public static class SymbolReads
             case "resolve":
                 // the client's name lookup: FindSymbolAsync(qualified name)
                 return (await LookupAsync(m, element))?.Id;
-            case "entryKind" or "doKind" or "exitKind" or "isParallel" or "source" or "target" or "triggerPayload"
-                or "guardKind" or "effectKind":
-            {
-                var prop = check switch
-                {
-                    "entryKind" => "entryAction", "doKind" => "doAction", "exitKind" => "exitAction",
-                    "triggerPayload" => "triggerAction", "guardKind" => "guardExpression", "effectKind" => "effectAction",
-                    _ => check,
-                };
-                throw await NoSymbolFieldAsync(m, element, prop, prop);
-            }
-            case "payloadTypes" or "sourceOutput" or "targetInput":
-            {
-                var prop = check switch { "payloadTypes" => "payloadType", "sourceOutput" => "sourceOutputFeature", _ => "targetInputFeature" };
-                throw await NoSymbolFieldAsync(m, element, prop, "the flow's " + prop);
-            }
-            // reads the Symbol API has no field for: unsupported, before the element is even looked up
-            case "shortName": throw await NoSymbolFieldAsync(m, Norm(element), "shortName", "the short name");
-            case "owner": throw await NoSymbolFieldAsync(m, Norm(element), "owner", "the owner");
-            case "isIndividual": throw await NoSymbolFieldAsync(m, Norm(element), "isIndividual", "isIndividual");
-            case "result": throw await NoSymbolFieldAsync(m, Norm(element), "result", "the result parameter");
-            case "subject": throw await NoSymbolFieldAsync(m, Norm(element), "subjectParameter", "the subject parameter");
-            case "documentation" or "comments" or "textualRepresentation":
-                throw await NoSymbolFieldAsync(m, Norm(element), check == "comments" ? "comment" : check, check);
-            case "isComposite" or "isReference":
-                throw await NoSymbolFieldAsync(m, element, check, check);
-            case "sourceFeature" or "targetFeature" or "relatedFeature":
-                if (unnamed is not null)
-                {
-                    throw new UnsupportedException($"no Symbol field for {check}; the query API cannot address an unnamed element");
-                }
-                throw await NoSymbolFieldAsync(m, element, check, check);
-            case "allSupertypes":
-                throw new UnsupportedException("neither the Symbol nor the query API gives the closure of supertypes");
-            case "annotatedElement":
-                throw new UnsupportedException("neither the Symbol nor the query API reports what a metadata usage annotates");
-            case "payloadArgument" or "senderArgument" or "receiverArgument" or "assignedFeature":
-                throw new UnsupportedException("the Symbol API reports no arguments of an action");
-            case "valueKind" or "valueOperator" or "valueReferences" or "valueText":
-                throw new UnsupportedException("the Symbol API reports a value only as a folded constant, with no expression structure or text");
-            case "exprKind" or "instantiatedType" or "argumentCount" or "argumentReferences" or "hasResult" or "resultType" or "exprFunction":
-                throw new UnsupportedException("the Symbol API reports neither the arguments of an action nor expression structure, "
-                    + "so no constructor expression is reachable");
-            case "loopVariable":
-                throw new UnsupportedException("the Symbol API has no ForLoopActionUsage::loopVariable, nor the loop's owned features in order");
-            case "inputCount":
-                throw new UnsupportedException("the Symbol API has no Type::input (the owned and inherited features with direction in or inout)");
-            case "isDefault":
-                throw new UnsupportedException("neither Symbol nor its attribute facts tell a default from a bound value");
+            case "valueText":
+                throw new UnsupportedException("no Symbol field nor derived property holds an expression's source text");
             case "unnamedPartCount":
             {
                 // unnamed part usages declared in the element, among the children the Symbol lists
@@ -202,19 +183,70 @@ public static class SymbolReads
         {
             // the index-th unnamed member of the metaclass declared in the element
             var o = await SymAsync(m, Norm(through.Count == 0 ? element : through[^1]));
-            var meta = ((string)unnamed["metaclass"]!).ToLowerInvariant();
+            var meta = (string)unnamed["metaclass"]!;
             var index = (int)unnamed["index"]!;
             var prefix = Norm(element) + "::";
+            // matched on the written metaclass (the Symbol kind of an unnamed transition is actionUsage), and
+            // declared in the element: its owner as written (an unnamed element's id need not start with its
+            // owner's name, as a transition's succession's does not)
             var found = (await ScopeSymbolsAsync(m, o, through.Count > 0))
-                .Where(ch => ch.Name.Length == 0 && ch.Kind.ToLowerInvariant().Contains(meta, StringComparison.Ordinal)
-                    && (through.Count == 0 || Norm(ch.Id).StartsWith(prefix, StringComparison.Ordinal))).ToList();
+                .Where(ch => ch.Name.Length == 0 && ch.WrittenFacts.Metaclass.Contains(meta, StringComparison.Ordinal)
+                    && (through.Count == 0 || ch.WrittenFacts.OwnerId == Norm(element) || Norm(ch.Id).StartsWith(prefix, StringComparison.Ordinal))).ToList();
             if (found.Count <= index) return $"<unnamed {unnamed["metaclass"]} #{index} of {element} not listed>";
             id = found[index].Id;
         }
         var s = await SymAsync(m, id);
+        var w = s.WrittenFacts;
+        var isDef = s.Kind.ToLowerInvariant().EndsWith("def", StringComparison.Ordinal);
+        if (DerivedChecks.Contains(check) || (check is "endCount" or "endNames" && isDef))
+        {
+            // a definition's end features include inherited ones (Type::endFeature); an end's reference is
+            // its ownedReferenceSubsetting (with implied relationships, #2068)
+            PropsReads.Ref? ownerRef = through.Count > 0 || unnamed is not null
+                ? (await LookupAsync(m, owner) is Symbol os ? PropsReads.Ref.Of(os) : null) : null;
+            return await PropsReads.ReadCheckAsync(PropsReads.SymbolApiOf(m), PropsReads.Ref.Of(s), ownerRef, c);
+        }
 
         switch (check)
         {
+            // written facts (Symbol fields every GetSymbol answer carries)
+            case "shortName":
+                return w.ShortName.Length > 0 ? w.ShortName : null;
+            case "owner":
+                return w.OwnerId.Length > 0 ? w.OwnerId : null;
+            case "isIndividual":
+                return w.IsIndividual;
+            case "isComposite":
+                return w.IsComposite;
+            case "isReference":
+                return w.IsReference;
+            case "isDefault":
+                return w.Value?.IsDefault;
+            case "documentation":
+                return Sorted(w.Documentation.Select(d => d.Body.Trim()));
+            case "textualRepresentation":
+                return SortedPairs(w.TextualRepresentations.Select(r => Pair(r.Language, r.Body.Trim())));
+            case "comments":
+            {
+                // the comments it owns, and the ones written elsewhere `about` it: an about comment is a member of
+                // the namespace it is written in, so its annotated element ids are read. A Comment's Symbol carries
+                // no body field: its `body` is read as a derived property.
+                var bodies = w.Comments.ToDictionary(x => x.Id, x => x.Body.Trim());
+                var api = PropsReads.SymbolApiOf(m);
+                foreach (var x in await TreeAsync(m, s.Id.Split("::")[0]))
+                {
+                    if (x.Kind == "comment" && x.WrittenFacts.AnnotatedElementIds.Contains(s.Id)) bodies[x.Id] = await api.BodyAsync(PropsReads.Ref.Of(x));
+                }
+                return Sorted(bodies.Values);
+            }
+            case "annotatedElement":
+            {
+                if (s.AnnotatingMetadataIds.Count == 0) return $"<no annotation of {s.Id} readable as a Symbol>";
+                var a = await m.SymbolAsync(s.AnnotatingMetadataIds[0], new SymbolOptions { Lookup = Lookup.ElementId });
+                return a.WrittenFacts.AnnotatedElementIds.ToList();
+            }
+            case "allSupertypes":
+                return Sorted((await m.SymbolAsync(s.Id, new SymbolOptions { Lookup = Lookup.ElementId, AllSupertypes = true })).AllSupertypes.Select(t => t.Id));
             case "name":
                 return s.Name;
             case "type":
@@ -283,11 +315,9 @@ public static class SymbolReads
                 return MetaclassOf(s.Kind);
             // SysML derives both as the reference subsetting's feature, or else the usage itself
             case "performedAction" or "exhibitedState":
-                if (s.Kind == "stateUsage")
-                {
-                    throw new UnsupportedException("the Symbol API kinds an ExhibitStateUsage as stateUsage, so an exhibited state cannot be told from a state usage");
-                }
-                if (s.Kind != "performActionUsage" || check == "exhibitedState") return null;
+                // the written metaclass tells an exhibited state from a state usage
+                if (w.Metaclass is not ("PerformActionUsage" or "ExhibitStateUsage" or "IncludeUseCaseUsage")
+                    || (check == "exhibitedState" && w.Metaclass != "ExhibitStateUsage")) return null;
                 return s.Specializations.Where(sp => sp.Kind == "references").Select(sp => sp.TargetId).FirstOrDefault() ?? s.Id;
             // Symbol metadata carries `abstract` / `variation: true` when they hold, nothing otherwise
             case "isAbstract":
@@ -318,17 +348,13 @@ public static class SymbolReads
             case "direction":
                 // the member's direction as the Symbol reports it when listed through the port
                 return Meta(s, "direction");
-            case "endCount" or "endNames" or "endReferences":
+            case "endCount" or "endNames":
             {
-                if (s.Kind.ToLowerInvariant().EndsWith("def", StringComparison.Ordinal) || s.Kind.EndsWith("Definition", StringComparison.Ordinal))
-                {
-                    throw new UnsupportedException("the Symbol API does not mark the end features of a definition");
-                }
-                var ends = (await ChildrenAsync(m, s)).Where(ch => string.Equals(ch.Kind, "connectorEnd", StringComparison.OrdinalIgnoreCase)).ToList();
+                // an end is marked by IsEnd whatever its kind (an end declared in a connection body keeps its written kind)
+                var ends = (await ChildrenAsync(m, s)).Where(ch => string.Equals(ch.Kind, "connectorEnd", StringComparison.OrdinalIgnoreCase)
+                    || ch.WrittenFacts.IsEnd == true).ToList();
                 if (check == "endCount") return ends.Count;
-                if (check == "endNames") return ends.Select(e => e.Name).ToList();
-                // an end's reference is reported, if at all, as a subsets/references specialization
-                return ends.Select(e => e.Specializations.Where(sp => sp.Kind is "subsets" or "references").Select(sp => sp.TargetId).ToList()).ToList();
+                return ends.Select(e => e.Name).ToList();
             }
             case "multiplicity":
             {

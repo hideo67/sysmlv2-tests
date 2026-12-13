@@ -3,9 +3,9 @@
 //
 // OPENSYSML_DOTNET_SUITE chooses the suite:
 //   opensysml-dotnet (default)  the Symbol API, read as the Java and TypeScript adapters read it
-//                               (SymbolReads.cs); when the Symbol API has no field for a read, the
-//                               case is unsupported, and the detail says whether the standard
-//                               query API offers the property (consulted for that note only)
+//                               (SymbolReads.cs): written facts from the Symbol, and the derived
+//                               properties GetSymbol answers on request read as the props reader
+//                               reads them (PropsReads.ReadCheckAsync, OpenSysML #2913)
 //   opensysml-dotnet-props      the element properties API (GetElementProperties), read as the
 //                               Python and Go props adapters read it (PropsReads.cs)
 // Both read E10 (evaluation) and F10 (instances) through the same evaluation and instantiation

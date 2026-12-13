@@ -25,34 +25,54 @@ public static class PropsReads
     /// <summary>The service answered an element reference that carries no id: it cannot be read back.</summary>
     sealed class NoIdException(string message) : Exception(message);
 
-    static string NeedId(ElementRef e) =>
+    /// <summary>An element reference: the client's ElementRef, or a Symbol as one (SymbolReads).</summary>
+    public sealed record Ref(string Id, string QualifiedName, string Metaclass)
+    {
+        public static Ref Of(ElementRef e) => new(e.Id, e.QualifiedName, e.Metaclass);
+
+        public static Ref Of(Symbol s) => new(s.Id, s.Name.Length > 0 ? s.Id : "", s.WrittenFacts.Metaclass);
+    }
+
+    /// <summary>GetSymbol answered no symbol for an id a derived read reported.</summary>
+    public sealed class NoSymbolException(string message) : Exception(message);
+
+    static string NeedId(Ref e) =>
         e.Id.Length > 0 ? e.Id : throw new NoIdException($"{e.Metaclass} {(e.QualifiedName.Length > 0 ? e.QualifiedName : "(unnamed)")}");
 
     /// <summary>Property reads of one model, each (element id, property) read once. With `implied`,
     /// the model is read with its implied relationships included (includeImplied, KerML 8.3.2.1).</summary>
-    sealed class Api(Model model, bool implied = false)
+    public sealed class Api(Model model, bool implied = false, bool viaSymbol = false)
     {
         public Model Model { get; } = model;
         Api? withImplied;
         readonly Dictionary<(string, string), ElementProperty> props = [];
-        readonly Dictionary<string, ElementRef?> found = [];
-        readonly Dictionary<string, List<ElementRef>> trees = [];
+        readonly Dictionary<string, Ref?> found = [];
+        readonly Dictionary<string, List<Ref>> trees = [];
 
         /// <summary>The same model read with its implied relationships included: a view of its own with its
         /// own cache, created when first asked.</summary>
-        public Api ImpliedView => implied ? this : withImplied ??= new Api(Model, true);
+        public Api ImpliedView => implied ? this : withImplied ??= new Api(Model, true, viaSymbol);
 
         /// <summary>The element a qualified name (or positional or form id) names, or null.</summary>
-        public async Task<ElementRef?> FindAsync(string qn)
+        public async Task<Ref?> FindAsync(string qn)
         {
             if (!found.TryGetValue(qn, out var e))
             {
                 e = null;
                 foreach (var name in new[] { qn, Norm(qn) }.Distinct())
                 {
+                    if (viaSymbol)
+                    {
+                        if (await Model.FindSymbolAsync(name, new SymbolOptions { Lookup = Lookup.QualifiedName }) is Symbol s)
+                        {
+                            e = Ref.Of(s);
+                            break;
+                        }
+                        continue;
+                    }
                     try
                     {
-                        e = (await Model.ElementPropertiesAsync(name, ["name"], includeImplied: implied)).Element;
+                        e = Ref.Of((await Model.ElementPropertiesAsync(name, ["name"], includeImplied: implied)).Element);
                         break;
                     }
                     catch (SymbolNotFoundException)
@@ -65,11 +85,18 @@ public static class PropsReads
         }
 
         /// <summary>The ElementProperty entries of `names` for element `e`, fetched together.</summary>
-        public async Task<List<ElementProperty>> ReadAsync(ElementRef e, params string[] names)
+        public async Task<List<ElementProperty>> ReadAsync(Ref e, params string[] names)
         {
             var id = NeedId(e);
             var missing = names.Where(n => !props.ContainsKey((id, n))).ToList();
-            if (missing.Count > 0)
+            if (missing.Count > 0 && viaSymbol)
+            {
+                // one GetSymbol naming the properties (SymbolOptions.Properties, OpenSysML #2913)
+                var s = await Model.FindSymbolAsync(id, new SymbolOptions { Lookup = Lookup.ElementId, Properties = missing, IncludeImplied = implied })
+                    ?? throw new NoSymbolException($"GetSymbol answers no symbol for {e.Metaclass} {id}");
+                foreach (var p in s.Properties) props[(id, p.Name)] = p;
+            }
+            else if (missing.Count > 0)
             {
                 foreach (var p in (await Model.ElementPropertiesAsync(id, missing, includeImplied: implied)).Properties) props[(id, p.Name)] = p;
             }
@@ -83,12 +110,12 @@ public static class PropsReads
             return out_;
         }
 
-        public async Task<List<ElementRef>> ElementsAsync(ElementRef e, string name) => [.. (await ReadAsync(e, name))[0].Elements];
+        public async Task<List<Ref>> ElementsAsync(Ref e, string name) => [.. (await ReadAsync(e, name))[0].Elements.Select(Ref.Of)];
 
-        public async Task<ElementRef?> ElementAsync(ElementRef? e, string name) =>
+        public async Task<Ref?> ElementAsync(Ref? e, string name) =>
             e is null ? null : (await ElementsAsync(e, name)).FirstOrDefault();
 
-        public async Task<object?> ScalarAsync(ElementRef e, string name)
+        public async Task<object?> ScalarAsync(Ref e, string name)
         {
             var p = (await ReadAsync(e, name))[0];
             return p.Value switch
@@ -104,27 +131,27 @@ public static class PropsReads
             };
         }
 
-        public static string? Qn(ElementRef? e) => e is not null && e.QualifiedName.Length > 0 ? e.QualifiedName : null;
+        public static string? Qn(Ref? e) => e is not null && e.QualifiedName.Length > 0 ? e.QualifiedName : null;
 
-        public async Task<string?> NameAsync(ElementRef e) => await ScalarAsync(e, "name") as string;
+        public async Task<string?> NameAsync(Ref e) => await ScalarAsync(e, "name") as string;
 
         /// <summary>Everything visible in a type: the union of feature, ownedFeature, inheritedFeature and
         /// member, and the members of its inherited memberships.</summary>
-        public async Task<List<ElementRef>> VisibleFeaturesAsync(ElementRef t)
+        public async Task<List<Ref>> VisibleFeaturesAsync(Ref t)
         {
-            var out_ = new Dictionary<string, ElementRef>();
+            var out_ = new Dictionary<string, Ref>();
             var order = new List<string>();
-            void Add(ElementRef f)
+            void Add(Ref f)
             {
                 if (out_.TryAdd(NeedId(f), f)) order.Add(f.Id);
             }
             foreach (var p in await ReadAsync(t, "feature", "ownedFeature", "inheritedFeature", "member"))
             {
-                foreach (var f in p.Elements) Add(f);
+                foreach (var f in p.Elements) Add(Ref.Of(f));
             }
             foreach (var ms in await ElementsAsync(t, "inheritedMembership"))
             {
-                List<ElementRef> members;
+                List<Ref> members;
                 try
                 {
                     members = await ElementsAsync(ms, "memberElement");
@@ -141,21 +168,21 @@ public static class PropsReads
         }
 
         /// <summary>A referenced feature as its chainingFeatures' qualified names (one if not a chain).</summary>
-        public async Task<List<string?>> ChainFormAsync(ElementRef f)
+        public async Task<List<string?>> ChainFormAsync(Ref f)
         {
             var chain = await ElementsAsync(f, "chainingFeature");
             return (chain.Count > 0 ? chain : [f]).Select(Qn).ToList();
         }
 
         /// <summary>The value expression of the feature's owned FeatureValue.</summary>
-        public async Task<ElementRef?> ValueExprAsync(ElementRef e)
+        public async Task<Ref?> ValueExprAsync(Ref e)
         {
             var fv = (await ElementsAsync(e, "ownedMembership")).FirstOrDefault(m => m.Metaclass == "FeatureValue");
             return fv is null ? null : await ElementAsync(fv, "value");
         }
 
         /// <summary>Referenced features of an expression, left to right, each in chain form.</summary>
-        public async Task<List<List<string?>>> ReferencesAsync(ElementRef x)
+        public async Task<List<List<string?>>> ReferencesAsync(Ref x)
         {
             if (x.Metaclass == "FeatureReferenceExpression")
             {
@@ -171,7 +198,7 @@ public static class PropsReads
                     var refs = await ReferencesAsync(args[0]);
                     if (refs.Count > 0) chain.AddRange(refs[^1]);
                 }
-                if (await ElementAsync(x, "targetFeature") is ElementRef t) chain.AddRange(await ChainFormAsync(t));
+                if (await ElementAsync(x, "targetFeature") is Ref t) chain.AddRange(await ChainFormAsync(t));
                 return [chain];
             }
             var out_ = new List<List<string?>>();
@@ -180,12 +207,12 @@ public static class PropsReads
         }
 
         /// <summary>Every element owned, directly or not, by the root package `root`.</summary>
-        public async Task<List<ElementRef>> TreeAsync(string root)
+        public async Task<List<Ref>> TreeAsync(string root)
         {
             if (!trees.TryGetValue(root, out var out_))
             {
                 out_ = [];
-                var todo = new Stack<ElementRef?>([await FindAsync(root)]);
+                var todo = new Stack<Ref?>([await FindAsync(root)]);
                 var seen = new HashSet<string>();
                 while (todo.Count > 0)
                 {
@@ -201,10 +228,10 @@ public static class PropsReads
         }
 
         /// <summary>Elements of `metaclass` in e's root package whose annotatedElement includes e.</summary>
-        public async Task<List<ElementRef>> AnnotatingAsync(ElementRef e, string metaclass)
+        public async Task<List<Ref>> AnnotatingAsync(Ref e, string metaclass)
         {
             var root = e.QualifiedName.Split("::")[0];
-            var out_ = new List<ElementRef>();
+            var out_ = new List<Ref>();
             foreach (var x in await TreeAsync(root))
             {
                 if (x.Metaclass == metaclass && (await ElementsAsync(x, "annotatedElement")).Any(a => a.Id == e.Id)) out_.Add(x);
@@ -212,14 +239,23 @@ public static class PropsReads
             return out_;
         }
 
-        public async Task<string> BodyAsync(ElementRef c) => ((await ScalarAsync(c, "body") as string) ?? "").Trim();
+        public async Task<string> BodyAsync(Ref c) => ((await ScalarAsync(c, "body") as string) ?? "").Trim();
 
-        public async Task<object?> LiteralAsync(ElementRef x) => x.Metaclass == "LiteralInfinity" ? "*" : await ScalarAsync(x, "value");
+        public async Task<object?> LiteralAsync(Ref x) => x.Metaclass == "LiteralInfinity" ? "*" : await ScalarAsync(x, "value");
 
-        public async Task<bool> ImpliedAsync(ElementRef r) => await ScalarAsync(r, "isImplied") is true;
+        public async Task<bool> ImpliedAsync(Ref r) => await ScalarAsync(r, "isImplied") is true;
     }
 
     static readonly Dictionary<string, Api> Apis = [];
+
+    static readonly Dictionary<string, Api> SymbolApis = [];
+
+    /// <summary>The props reader of suite opensysml-dotnet: every property read through GetSymbol.</summary>
+    public static Api SymbolApiOf(Model m)
+    {
+        if (!SymbolApis.TryGetValue(m.Hash, out var api)) SymbolApis[m.Hash] = api = new Api(m, viaSymbol: true);
+        return api;
+    }
 
     static Api ApiOf(Model m)
     {
@@ -243,6 +279,15 @@ public static class PropsReads
             return $"<element without id: {e.Message}>";
         }
     }
+
+    /// <summary>The failures of a read as the props reader reports them: a value, or rethrown.</summary>
+    public static string? Reported(Exception e) => e switch
+    {
+        SymbolNotFoundException => $"<unreadable element: {e.Message}>",
+        NoSymbolException => $"<{e.Message}>",
+        NoIdException => $"<element without id: {e.Message}>",
+        _ => null,
+    };
 
     static async Task<object?> DoCheckAsync(Model model, JsonObject c)
     {
@@ -280,12 +325,12 @@ public static class PropsReads
         }
 
         // the element, read through each step of the path as a member visible in the previous one
-        ElementRef? owner = null;
-        ElementRef e;
+        Ref? owner = null;
+        Ref e;
         if (c["unnamed"] is JsonObject unnamed)
         {
-            List<ElementRef> members;
-            ElementRef? scope;
+            List<Ref> members;
+            Ref? scope;
             if (path.Count == 0)
             {
                 scope = await api.FindAsync(element);
@@ -304,7 +349,7 @@ public static class PropsReads
             }
             var meta = (string)unnamed["metaclass"]!;
             var index = (int)unnamed["index"]!;
-            var hits = new List<ElementRef>();
+            var hits = new List<Ref>();
             foreach (var mb in members)
             {
                 if (await api.NameAsync(mb) is null && mb.Metaclass.Contains(meta, StringComparison.Ordinal)
@@ -329,8 +374,19 @@ public static class PropsReads
             }
             e = cur;
         }
+        return await ReadCheckAsync(api, e, owner, c);
+    }
 
-        async Task<string?> QnOf(string prop, ElementRef? x = null) => Api.Qn(await api.ElementAsync(x ?? e, prop));
+    /// <summary>The value of the case's check for the resolved element e (its owner along the path in
+    /// owner), every value read through api. Shared with the Symbol suite, which resolves the element through
+    /// the Symbol API and reads the properties GetSymbol derives on request (SymbolReads).</summary>
+    public static async Task<object?> ReadCheckAsync(Api api, Ref e, Ref? owner, JsonObject c)
+    {
+        var check = (string)c["check"]!;
+        var element = (string)c["element"]!;
+        var model = api.Model;
+
+        async Task<string?> QnOf(string prop, Ref? x = null) => Api.Qn(await api.ElementAsync(x ?? e, prop));
 
         switch (check)
         {
@@ -492,7 +548,7 @@ public static class PropsReads
                 object? v = null;
                 foreach (var f in await api.ElementsAsync(mus[0], "ownedFeature"))
                 {
-                    if (await api.NameAsync(f) == "severity" && await api.ValueExprAsync(f) is ElementRef x) v = await api.LiteralAsync(x);
+                    if (await api.NameAsync(f) == "severity" && await api.ValueExprAsync(f) is Ref x) v = await api.LiteralAsync(x);
                 }
                 return v;
             }
@@ -632,7 +688,7 @@ public static class PropsReads
         _ => v.ToString() ?? "",
     };
 
-    static async Task<ElementRef?> FindVisibleAsync(Api api, ElementRef scope, string step)
+    static async Task<Ref?> FindVisibleAsync(Api api, Ref scope, string step)
     {
         foreach (var f in await api.VisibleFeaturesAsync(scope))
         {
