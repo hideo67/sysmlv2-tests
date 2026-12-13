@@ -1,14 +1,17 @@
 // Every matrix in data/cases/*.json against the OpenSysML Go API (in process), in
 // one of two readers, chosen by OPENSYSML_GO_SUITE:
-//   opensysml-go (default): the Symbol API, this file;
-//   opensysml-go-props: the element properties API (GetElementProperties), props_test.go.
+//
+//	opensysml-go (default): the Symbol API, this file;
+//	opensysml-go-props: the element properties API (GetElementProperties), props_test.go.
 //
 // In suite opensysml-go only the Symbol API (LookupSymbol) is used: it is OpenSysML's element API, the
 // counterpart of the Pilot's EMF model and sysml-toolkit's ResolvedModel
-// (DISCUSSIONS.md, Step 5 decision). When the Symbol API has no field for a read, the
-// result is unsupported, and the detail says whether the standard SysML v2 API &
-// Services query API offers the property; Query is consulted for that note only,
-// never for a value.
+// (DISCUSSIONS.md, Step 5 decision). An element is found through the Symbol API's own
+// lookups and listings. What a declaration writes of itself is read from the Symbol's
+// written facts, and a derived property from the properties LookupSymbol derives when the
+// request names them (WithProperties, OpenSysML #2913; DISCUSSIONS.md, Step 76): those
+// reads take the same route through the abstract syntax as suite opensysml-go-props
+// (propsRead, over symbolAPIOf).
 package suite
 
 import (
@@ -75,25 +78,6 @@ func norm(qn string) string { return strings.ReplaceAll(qn, "'", "") }
 
 var errUnsupported = errors.New("unsupported")
 
-// noSymbolField is the unsupported result for a read the Symbol API has no field for;
-// the detail notes whether the standard query API offers the property (consulted for
-// that note only).
-func noSymbolField(ctx context.Context, cl opensysml.Client, m *opensysml.Model, element, prop, what string) error {
-	offered := false
-	if rows, err := cl.Query(ctx, m, opensysml.Query{Scope: []string{element}, Select: []string{prop}}); err == nil {
-		for _, r := range rows {
-			if _, ok := r.Properties[prop]; ok {
-				offered = true
-			}
-		}
-	}
-	note := "the standard query API does not offer it either"
-	if offered {
-		note = "available through the standard query API (" + prop + ")"
-	}
-	return unsupported("no Symbol field for %s; %s", what, note)
-}
-
 // Symbol kinds whose words are abbreviated (internal/semantic/symbols/symbol.go): `calc`,
 // `enum`, and a binding, which is a BindingConnectorAsUsage.
 var kindWords = map[string]string{"calc": "calculation", "enum": "enumeration"}
@@ -123,11 +107,40 @@ func metaclassOf(kind string) string {
 func suite() (string, func(context.Context, opensysml.Client, *opensysml.Model, caseSpec) (any, error)) {
 	switch s := os.Getenv("OPENSYSML_GO_SUITE"); s {
 	case "", "opensysml-go":
-		return "opensysml-go", doCheck
+		return "opensysml-go", doCheckSymbol
 	case "opensysml-go-props":
 		return s, doCheckProps
 	default:
 		panic("OPENSYSML_GO_SUITE=" + s + ": expected opensysml-go or opensysml-go-props")
+	}
+}
+
+// doCheckSymbol is suite opensysml-go's reader: doCheck, with the failures of a derived read
+// reported as the props reader reports them.
+func doCheckSymbol(ctx context.Context, cl opensysml.Client, m *opensysml.Model, c caseSpec) (any, error) {
+	v, err := doCheck(ctx, cl, m, c)
+	var ue *unreadableError
+	if errors.As(err, &ue) {
+		return "<unreadable element: " + ue.msg + ">", nil
+	}
+	var ne *noIDError
+	if errors.As(err, &ne) {
+		return "<element without id: " + ne.Error() + ">", nil
+	}
+	return v, err
+}
+
+// derivedChecks are read from the properties LookupSymbol derives on request (propsRead).
+var derivedChecks = map[string]bool{}
+
+func init() {
+	for _, c := range []string{"entryKind", "doKind", "exitKind", "isParallel", "source", "target",
+		"triggerPayload", "guardKind", "effectKind", "payloadTypes", "sourceOutput", "targetInput",
+		"sourceFeature", "targetFeature", "relatedFeature", "result", "subject", "inputCount", "loopVariable",
+		"payloadArgument", "senderArgument", "receiverArgument", "assignedFeature", "exprKind",
+		"instantiatedType", "argumentCount", "argumentReferences", "hasResult", "resultType", "exprFunction",
+		"valueKind", "valueOperator", "valueReferences", "endReferences"} {
+		derivedChecks[c] = true
 	}
 }
 
@@ -311,48 +324,8 @@ func doCheck(ctx context.Context, cl opensysml.Client, m *opensysml.Model, c cas
 			}
 		}
 		return s.ID, nil
-	case "entryKind", "doKind", "exitKind", "isParallel", "source", "target", "triggerPayload", "guardKind", "effectKind":
-		prop := map[string]string{"entryKind": "entryAction", "doKind": "doAction", "exitKind": "exitAction", "isParallel": "isParallel", "source": "source", "target": "target", "triggerPayload": "triggerAction", "guardKind": "guardExpression", "effectKind": "effectAction"}[c.Check]
-		return nil, noSymbolField(ctx, cl, m, c.Element, prop, prop)
-	case "payloadTypes", "sourceOutput", "targetInput":
-		prop := map[string]string{"payloadTypes": "payloadType", "sourceOutput": "sourceOutputFeature",
-			"targetInput": "targetInputFeature"}[c.Check]
-		return nil, noSymbolField(ctx, cl, m, c.Element, prop, "the flow's "+prop)
-	case "shortName", "owner", "isIndividual", "result", "subject":
-		// reads the Symbol API has no field for: unsupported, before the element is even
-		// looked up (unsupported takes precedence over not being visible)
-		nf := map[string][2]string{"shortName": {"shortName", "the short name"}, "owner": {"owner", "the owner"},
-			"isIndividual": {"isIndividual", "isIndividual"}, "result": {"result", "the result parameter"},
-			"subject": {"subjectParameter", "the subject parameter"}}[c.Check]
-		return nil, noSymbolField(ctx, cl, m, norm(c.Element), nf[0], nf[1])
-	case "documentation", "comments", "textualRepresentation":
-		prop := map[string]string{"documentation": "documentation", "comments": "comment",
-			"textualRepresentation": "textualRepresentation"}[c.Check]
-		return nil, noSymbolField(ctx, cl, m, norm(c.Element), prop, c.Check)
-	case "isComposite", "isReference":
-		return nil, noSymbolField(ctx, cl, m, c.Element, c.Check, c.Check)
-	case "sourceFeature", "targetFeature", "relatedFeature":
-		if c.Unnamed != nil {
-			return nil, unsupported("no Symbol field for %s; the query API cannot address an unnamed element", c.Check)
-		}
-		return nil, noSymbolField(ctx, cl, m, c.Element, c.Check, c.Check)
-	case "allSupertypes":
-		return nil, unsupported("neither the Symbol nor the query API gives the closure of supertypes")
-	case "annotatedElement":
-		return nil, unsupported("neither the Symbol nor the query API reports what a metadata usage annotates")
-	case "payloadArgument", "senderArgument", "receiverArgument", "assignedFeature":
-		return nil, unsupported("the Symbol API reports no arguments of an action")
-	case "valueKind", "valueOperator", "valueReferences", "valueText":
-		return nil, unsupported("the Symbol API reports a value only as a folded constant, with no expression structure or text")
-	case "exprKind", "instantiatedType", "argumentCount", "argumentReferences", "hasResult", "resultType", "exprFunction":
-		return nil, unsupported("the Symbol API reports neither the arguments of an action nor expression structure, " +
-			"so no constructor expression is reachable")
-	case "loopVariable":
-		return nil, unsupported("the Symbol API has no ForLoopActionUsage::loopVariable, nor the loop's owned features in order")
-	case "inputCount":
-		return nil, unsupported("the Symbol API has no Type::input (the owned and inherited features with direction in or inout)")
-	case "isDefault":
-		return nil, unsupported("neither Symbol nor Attribute tells a default from a bound value")
+	case "valueText":
+		return nil, unsupported("no Symbol field nor derived property holds an expression's source text")
 	case "unnamedPartCount":
 		// unnamed part usages declared in c.Element, among the children the Symbol lists
 		scope := norm(c.Element)
@@ -416,11 +389,17 @@ func doCheck(ctx context.Context, cl opensysml.Client, m *opensysml.Model, c cas
 		}
 		var found []string
 		for _, cid := range scopeIDs(o, len(c.Through) > 0) {
-			if len(c.Through) > 0 && !strings.HasPrefix(cid, norm(c.Element)+"::") {
+			ch, err := lookupSym(ctx, cl, m, cid)
+			if err != nil {
 				continue
 			}
-			ch, err := lookupSym(ctx, cl, m, cid)
-			if err == nil && ch.Name == "" && strings.Contains(strings.ToLower(ch.Kind), strings.ToLower(c.Unnamed.Metaclass)) {
+			// declared in c.Element: its owner as written (an unnamed element's id need not start
+			// with its owner's name, as a transition's succession's does not)
+			if len(c.Through) > 0 && ch.OwnerID != norm(c.Element) && !strings.HasPrefix(cid, norm(c.Element)+"::") {
+				continue
+			}
+			// matched on the written metaclass: the Symbol kind of an unnamed transition is actionUsage
+			if ch.Name == "" && strings.Contains(ch.Metaclass, c.Unnamed.Metaclass) {
 				found = append(found, cid)
 			}
 		}
@@ -439,7 +418,105 @@ func doCheck(ctx context.Context, cl opensysml.Client, m *opensysml.Model, c cas
 	if err != nil {
 		return nil, err
 	}
+	isDef := strings.HasSuffix(strings.ToLower(sym.Kind), "def")
+	if derivedChecks[c.Check] || ((c.Check == "endCount" || c.Check == "endNames") && isDef) {
+		// a definition's end features include inherited ones (Type::endFeature); an end's
+		// reference is its ownedReferenceSubsetting (with implied relationships, #2068)
+		var ownerRef *opensysml.ElementRef
+		if memberOf != "" || c.Unnamed != nil {
+			if o, err := lookupSym(ctx, cl, m, owner); err == nil {
+				r := symbolRef(o)
+				ownerRef = &r
+			}
+		}
+		return propsRead(symbolAPIOf(ctx, cl, m), c, symbolRef(sym), ownerRef)
+	}
 	switch c.Check {
+	// written facts (Symbol fields every LookupSymbol answer carries)
+	case "shortName":
+		if sym.ShortName == "" {
+			return nil, nil
+		}
+		return sym.ShortName, nil
+	case "owner":
+		if sym.OwnerID == "" {
+			return nil, nil
+		}
+		return sym.OwnerID, nil
+	case "isIndividual", "isComposite", "isReference":
+		f := map[string]*bool{"isIndividual": sym.IsIndividual, "isComposite": sym.IsComposite,
+			"isReference": sym.IsReference}[c.Check]
+		if f == nil {
+			return nil, nil
+		}
+		return *f, nil
+	case "isDefault":
+		if sym.Value == nil {
+			return nil, nil
+		}
+		return sym.Value.IsDefault, nil
+	case "documentation":
+		out := []string{}
+		for _, d := range sym.Documentation {
+			out = append(out, strings.TrimSpace(d.Body))
+		}
+		slices.Sort(out)
+		return out, nil
+	case "textualRepresentation":
+		out := [][]string{}
+		for _, r := range sym.TextualRepresentations {
+			out = append(out, []string{r.Language, strings.TrimSpace(r.Body)})
+		}
+		slices.SortFunc(out, func(a, b []string) int { return strings.Compare(a[0]+"\x00"+a[1], b[0]+"\x00"+b[1]) })
+		return out, nil
+	case "comments":
+		// the comments it owns, and the ones written elsewhere `about` it: an about comment is a
+		// member of the namespace it is written in, so its AnnotatedElementIDs are read. A
+		// Comment's Symbol carries no body field: its `body` is read as a derived property.
+		bodies := map[string]string{}
+		for _, cm := range sym.Comments {
+			bodies[cm.ID] = cm.Body
+		}
+		tree, err := symbolTree(ctx, cl, m, strings.Split(sym.ID, "::")[0])
+		if err != nil {
+			return nil, err
+		}
+		api := symbolAPIOf(ctx, cl, m)
+		for _, x := range tree {
+			if x.Kind == "comment" && slices.Contains(x.AnnotatedElementIDs, sym.ID) {
+				b, err := api.body(symbolRef(x))
+				if err != nil {
+					return nil, err
+				}
+				bodies[x.ID] = b
+			}
+		}
+		out := []string{}
+		for _, b := range bodies {
+			out = append(out, strings.TrimSpace(b))
+		}
+		slices.Sort(out)
+		return out, nil
+	case "annotatedElement":
+		if len(sym.AnnotatingMetadataIDs) == 0 {
+			return fmt.Sprintf("<no annotation of %s readable as a Symbol>", sym.ID), nil
+		}
+		a, err := cl.LookupSymbol(ctx, m, sym.AnnotatingMetadataIDs[0], opensysml.ByElementID())
+		if err != nil {
+			return nil, err
+		}
+		return append([]string{}, a.AnnotatedElementIDs...), nil
+	case "allSupertypes":
+		s, err := cl.LookupSymbol(ctx, m, sym.ID, opensysml.ByElementID(), opensysml.WithAllSupertypes())
+		if err != nil {
+			return nil, err
+		}
+		out := []string{}
+		for _, t := range s.AllSupertypes {
+			out = append(out, t.ID)
+		}
+		slices.Sort(out)
+		return out, nil
 	case "name":
 		return sym.Name, nil
 	case "type":
@@ -583,10 +660,8 @@ func doCheck(ctx context.Context, cl opensysml.Client, m *opensysml.Model, c cas
 		return metaclassOf(sym.Kind), nil
 	case "performedAction", "exhibitedState":
 		// SysML derives both as the reference subsetting's feature, or else the usage itself
-		if sym.Kind == "stateUsage" {
-			return nil, unsupported("the Symbol API kinds an ExhibitStateUsage as stateUsage, so an exhibited state cannot be told from a state usage")
-		}
-		if sym.Kind != "performActionUsage" || c.Check == "exhibitedState" {
+		// the written metaclass tells an exhibited state from a state usage
+		if !performs(sym.Metaclass) || (c.Check == "exhibitedState" && sym.Metaclass != "ExhibitStateUsage") {
 			return nil, nil
 		}
 		for _, sp := range sym.Specializations {
@@ -652,37 +727,21 @@ func doCheck(ctx context.Context, cl opensysml.Client, m *opensysml.Model, c cas
 			return d, nil
 		}
 		return nil, nil
-	case "endCount", "endNames", "endReferences":
-		if strings.HasSuffix(strings.ToLower(sym.Kind), "def") || strings.HasSuffix(sym.Kind, "Definition") {
-			return nil, unsupported("the Symbol API does not mark the end features of a definition")
-		}
-		var refs [][]string
+	case "endCount", "endNames":
+		// an end is marked by IsEnd whatever its kind (an end declared in a connection body
+		// keeps its written kind)
 		names := []string{}
 		for _, id := range sym.ChildIDs {
 			end, err := lookupSym(ctx, cl, m, id)
-			if err != nil || !strings.EqualFold(end.Kind, "connectorEnd") {
+			if err != nil || !(strings.EqualFold(end.Kind, "connectorEnd") || (end.IsEnd != nil && *end.IsEnd)) {
 				continue
 			}
 			names = append(names, end.Name)
-			// an end's reference is reported, if at all, as a subsets/references specialization
-			r := []string{}
-			for _, sp := range end.Specializations {
-				if sp.Kind == "subsets" || sp.Kind == "references" {
-					r = append(r, sp.TargetID)
-				}
-			}
-			refs = append(refs, r)
 		}
 		if c.Check == "endCount" {
-			return len(refs), nil
+			return len(names), nil
 		}
-		if c.Check == "endNames" {
-			return names, nil
-		}
-		if refs == nil {
-			return []any{}, nil
-		}
-		return refs, nil
+		return names, nil
 	case "multiplicity":
 		if sym.Multiplicity == nil {
 			return nil, nil
@@ -864,6 +923,38 @@ var nonFeatureKinds = map[string]bool{"documentation": true, "comment": true, "t
 
 func isFeatureKind(kind string) bool {
 	return !nonFeatureKinds[kind] && !strings.HasSuffix(kind, "Def")
+}
+
+var symbolTrees = map[string][]*opensysml.Symbol{}
+
+// symbolTree is every Symbol a root package owns, directly or not, through ChildIDs.
+func symbolTree(ctx context.Context, cl opensysml.Client, m *opensysml.Model, root string) ([]*opensysml.Symbol, error) {
+	key := m.Hash + "\x00" + root
+	if t, ok := symbolTrees[key]; ok {
+		return t, nil
+	}
+	var out []*opensysml.Symbol
+	seen := map[string]bool{}
+	todo := []string{root}
+	for len(todo) > 0 {
+		id := todo[len(todo)-1]
+		todo = todo[:len(todo)-1]
+		if seen[id] {
+			continue
+		}
+		seen[id] = true
+		s, err := lookupSym(ctx, cl, m, id, opensysml.ByElementID())
+		if err != nil {
+			if id == root {
+				return nil, err
+			}
+			continue
+		}
+		out = append(out, s)
+		todo = append(todo, s.ChildIDs...)
+	}
+	symbolTrees[key] = out
+	return out, nil
 }
 
 func memberIDs(sym *opensysml.Symbol) []string {

@@ -66,6 +66,9 @@ type propsAPI struct {
 	// a view of its own with its own cache; nil until first asked, and on that view itself.
 	withImplied *propsAPI
 	isImplied   bool
+	// viaSymbol reads every property through LookupSymbol, which derives the properties a
+	// request names (WithProperties, OpenSysML #2913): suite opensysml-go's reader.
+	viaSymbol bool
 }
 
 // impliedView is the same model read with its implied relationships included (KerML 8.3.2.1).
@@ -75,7 +78,8 @@ func (a *propsAPI) impliedView() *propsAPI {
 	}
 	if a.withImplied == nil {
 		a.withImplied = &propsAPI{ctx: a.ctx, cl: a.cl, m: a.m, props: map[propKey]*opensysml.ElementProperty{},
-			found: map[string]*opensysml.ElementRef{}, trees: map[string][]opensysml.ElementRef{}, isImplied: true}
+			found: map[string]*opensysml.ElementRef{}, trees: map[string][]opensysml.ElementRef{}, isImplied: true,
+			viaSymbol: a.viaSymbol}
 	}
 	return a.withImplied
 }
@@ -92,8 +96,47 @@ func propsAPIOf(ctx context.Context, cl opensysml.Client, m *opensysml.Model) *p
 	return a
 }
 
-// call is one GetElementProperties; a failure the service answers is not found or unreadable.
+var symbolAPIs = map[string]*propsAPI{}
+
+// symbolAPIOf is the props reader of suite opensysml-go: every property read through LookupSymbol.
+func symbolAPIOf(ctx context.Context, cl opensysml.Client, m *opensysml.Model) *propsAPI {
+	if a, ok := symbolAPIs[m.Hash]; ok {
+		return a
+	}
+	a := &propsAPI{ctx: ctx, cl: cl, m: m, props: map[propKey]*opensysml.ElementProperty{},
+		found: map[string]*opensysml.ElementRef{}, trees: map[string][]opensysml.ElementRef{}, viaSymbol: true}
+	symbolAPIs[m.Hash] = a
+	return a
+}
+
+// symbolRef is a Symbol as the element reference a derived read gives.
+func symbolRef(s *opensysml.Symbol) opensysml.ElementRef {
+	qn := ""
+	if s.Name != "" {
+		qn = s.ID
+	}
+	return opensysml.ElementRef{ID: s.ID, QualifiedName: qn, Metaclass: s.Metaclass}
+}
+
+// call is one GetElementProperties (one LookupSymbol naming the properties, viaSymbol); a failure
+// the service answers is not found or unreadable.
 func (a *propsAPI) call(element string, names ...string) (*opensysml.ElementProperties, error) {
+	if a.viaSymbol {
+		// an element is read by the id a derived read reported; find reads a qualified name
+		opts := []opensysml.SymbolOption{opensysml.ByElementID(), opensysml.WithProperties(names...)}
+		if a.isImplied {
+			opts = append(opts, opensysml.WithImpliedProperties())
+		}
+		s, err := a.cl.LookupSymbol(a.ctx, a.m, element, opts...)
+		var fe *opensysml.FailureError
+		if errors.As(err, &fe) {
+			return nil, &unreadableError{"GetSymbol: " + fe.Message}
+		}
+		if err != nil {
+			return nil, err
+		}
+		return &opensysml.ElementProperties{Element: symbolRef(s), Properties: s.Properties}, nil
+	}
 	get := a.cl.ElementProperties
 	if a.isImplied {
 		get = a.cl.ElementPropertiesIncludingImplied
@@ -113,6 +156,15 @@ func (a *propsAPI) find(qn string) (*opensysml.ElementRef, error) {
 	}
 	var found *opensysml.ElementRef
 	for _, name := range []string{qn, norm(qn)} {
+		if a.viaSymbol {
+			s, err := a.cl.LookupSymbol(a.ctx, a.m, name, opensysml.ByQualifiedName())
+			if err == nil {
+				ref := symbolRef(s)
+				found = &ref
+				break
+			}
+			continue
+		}
 		r, err := a.call(name, "name")
 		var ue *unreadableError
 		if errors.As(err, &ue) && strings.HasPrefix(ue.msg, "element not found") {
