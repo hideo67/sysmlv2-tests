@@ -211,6 +211,16 @@ class MatricesTest {
         return lookup(m, qn).orElseThrow(() -> new Answer("<no symbol " + qn + ">"));
     }
 
+    /** The client's name lookup of a member, read as a member of the type typeId
+     * (SymbolOptions.asMemberOf, OpenSysML #3061), as written or unquoted. */
+    static Symbol symAsMemberOf(Model m, String qn, String typeId) {
+        for (String name : List.of(qn, norm(qn))) {
+            Optional<Symbol> s = m.findSymbol(name, SymbolOptions.defaults().asMemberOf(typeId));
+            if (s.isPresent()) return s.get();
+        }
+        throw new Answer("<no symbol " + qn + ">");
+    }
+
     /** Ids of the members a Symbol enumerates (own and inherited, library-inherited ones
      * included), unquoted: Model.symbol with SymbolOptions.withLibraryMembers (DISCUSSIONS.md, Step 16). */
     static List<Symbol.Member> members(Model m, Symbol s) {
@@ -438,6 +448,10 @@ class MatricesTest {
 
         String owner = parent(element);
         String id = norm(element);
+        // the Symbol the element is read through, when it is: its member is then looked up as a member
+        // of it (SymbolOptions.asMemberOf), so that relative facts such as direction are stated relative
+        // to it (OpenSysML #2251, bound in this client by #3061), as the Go and Python suites do
+        String memberOf = "";
         if (!through.isEmpty()) {
             // each step is read as a member the previous Symbol lists: as a child, in its
             // members (own and inherited), or (for attributes, own and inherited) in its attribute facts
@@ -450,7 +464,8 @@ class MatricesTest {
                     || memberIds(m, cur).contains(step);
                 if (!visible) return "<" + step + " not visible through " + cur.id() + ">";
                 owner = cur.id();
-                cur = sym(m, step);
+                cur = symAsMemberOf(m, step, cur.id());
+                memberOf = owner;
             }
         }
         if (unnamed != null) {
@@ -471,7 +486,7 @@ class MatricesTest {
             }
             id = found.get(index).id();
         }
-        Symbol s = sym(m, id);
+        Symbol s = !memberOf.isEmpty() && unnamed == null ? symAsMemberOf(m, id, memberOf) : sym(m, id);
         Symbol.WrittenFacts w = s.writtenFacts();
         boolean isDef = s.kind().toLowerCase(Locale.ROOT).endsWith("def");
         if (DerivedReads.CHECKS.contains(check) || ((check.equals("endCount") || check.equals("endNames")) && isDef)) {
