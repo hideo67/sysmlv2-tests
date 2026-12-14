@@ -15,8 +15,8 @@
 |opensysml-ts-wasm|OpenSysML|`nightly-20261213-8cd7e01cfc-495-g3e50ed1757` (develop)|[`3e50ed1757`](https://github.com/Open-MBEE/OpenSysML/commit/3e50ed1757058bcd2363fcbe2700453db0269ef3)|2026-12-14|embedded; SysML-v2-Release 2026-10 (15e8a4651), per scripts/pilot-pin.sh|TypeScript client (client/node), Symbol API, over the sysml-wasm WebAssembly module built from this commit (connectWasm)|Node.js v24.22.2|2026-12-14 06:02:37|
 |opensysml-ts|OpenSysML|`nightly-20261213-8cd7e01cfc-495-g3e50ed1757` (develop)|[`3e50ed1757`](https://github.com/Open-MBEE/OpenSysML/commit/3e50ed1757058bcd2363fcbe2700453db0269ef3)|2026-12-14|embedded; SysML-v2-Release 2026-10 (15e8a4651), per scripts/pilot-pin.sh|TypeScript client (client/node), Symbol API, over sysml-grpc built from this commit|Node.js v24.22.2|2026-12-14 06:02:24|
 |pilot-java|SysML v2 Pilot Implementation|`2026-09.1-16-g82d26f18a` (master)|[`82d26f18a7`](https://github.com/Systems-Modeling/SysML-v2-Pilot-Implementation/commit/82d26f18a72569263f1971e1156c0f5f100e0b05)|2026-11-16|sysml.library of the tested commit (0.64.0-SNAPSHOT)|EMF model (org.omg.sysml.lang.sysml) via SysMLInteractive, build 0.64.0-SNAPSHOT|openjdk version "21.0.13.1" 2026-11-17|2026-12-14 00:03:27|
-|sysml-toolkit-rs-checked|sysml-toolkit|`v0.13.0` (HEAD)|[`c8d256bdf6`](https://github.com/Open-MBEE/sysml-toolkit/commit/c8d256bdf6638d3f867e61850df332da43a0f9e9)|2026-11-19|SysML-v2-Release 2026-05 (de1070ae8), submodule spec-refs/SysML-v2-Release|Rust crate sysmlv2-parser, ResolvedModel checked reader (property), closure policy with implied heritage|rustc 1.99.1 (58cf8f9c3 2026-10-13)|2026-12-14 00:03:15|
-|sysml-toolkit-rs|sysml-toolkit|`v0.13.0` (HEAD)|[`c8d256bdf6`](https://github.com/Open-MBEE/sysml-toolkit/commit/c8d256bdf6638d3f867e61850df332da43a0f9e9)|2026-11-19|SysML-v2-Release 2026-05 (de1070ae8), submodule spec-refs/SysML-v2-Release|Rust crate sysmlv2-parser, ResolvedModel compatibility reader (element_properties, derived), closure policy with implied heritage|rustc 1.99.1 (58cf8f9c3 2026-10-13)|2026-12-14 00:03:13|
+|sysml-toolkit-rs-checked|sysml-toolkit|`v0.13.1` (HEAD)|[`898a13442c`](https://github.com/Open-MBEE/sysml-toolkit/commit/898a13442cd82dd75f63983ea1065b329653d3ab)|2026-12-02|SysML-v2-Release 2026-05 (de1070ae8), submodule spec-refs/SysML-v2-Release|Rust crate sysmlv2-parser, ResolvedModel checked reader (property), closure policy with implied heritage|rustc 1.99.1 (58cf8f9c3 2026-10-13)|2026-12-14 06:38:43|
+|sysml-toolkit-rs|sysml-toolkit|`v0.13.1` (HEAD)|[`898a13442c`](https://github.com/Open-MBEE/sysml-toolkit/commit/898a13442cd82dd75f63983ea1065b329653d3ab)|2026-12-02|SysML-v2-Release 2026-05 (de1070ae8), submodule spec-refs/SysML-v2-Release|Rust crate sysmlv2-parser, ResolvedModel compatibility reader (element_properties, derived), closure policy with implied heritage|rustc 1.99.1 (58cf8f9c3 2026-10-13)|2026-12-14 06:38:40|
 
 Local changes at run time (tracked files only):
 
@@ -40,17 +40,17 @@ Local changes at run time (tracked files only):
 |B12|108|108 / 0 / 0 / 0|108 / 0 / 0 / 0|108 / 0 / 0 / 0|108 / 0 / 0 / 0|108 / 0 / 0 / 0|108 / 0 / 0 / 0|108 / 0 / 0 / 0|108 / 0 / 0 / 0|54 / 0 / 54 / 0|108 / 0 / 0 / 0|108 / 0 / 0 / 0|108 / 0 / 0 / 0|108 / 0 / 0 / 0|
 |B13|165|165 / 0 / 0 / 0|165 / 0 / 0 / 0|165 / 0 / 0 / 0|165 / 0 / 0 / 0|165 / 0 / 0 / 0|165 / 0 / 0 / 0|165 / 0 / 0 / 0|165 / 0 / 0 / 0|28 / 38 / 99 / 0|153 / 12 / 0 / 0|165 / 0 / 0 / 0|147 / 18 / 0 / 0|147 / 18 / 0 / 0|
 |B20|105|102 / 0 / 3 / 0|102 / 0 / 3 / 0|102 / 0 / 3 / 0|102 / 0 / 3 / 0|102 / 0 / 3 / 0|102 / 0 / 3 / 0|102 / 0 / 3 / 0|102 / 0 / 3 / 0|42 / 3 / 60 / 0|102 / 0 / 3 / 0|105 / 0 / 0 / 0|72 / 3 / 0 / 30|96 / 9 / 0 / 0|
-|C01|114|114 / 0 / 0 / 0|114 / 0 / 0 / 0|114 / 0 / 0 / 0|114 / 0 / 0 / 0|114 / 0 / 0 / 0|114 / 0 / 0 / 0|114 / 0 / 0 / 0|114 / 0 / 0 / 0|76 / 0 / 38 / 0|114 / 0 / 0 / 0|114 / 0 / 0 / 0|80 / 0 / 0 / 34|114 / 0 / 0 / 0|
+|C01|114|114 / 0 / 0 / 0|114 / 0 / 0 / 0|114 / 0 / 0 / 0|114 / 0 / 0 / 0|114 / 0 / 0 / 0|114 / 0 / 0 / 0|114 / 0 / 0 / 0|114 / 0 / 0 / 0|76 / 0 / 38 / 0|114 / 0 / 0 / 0|114 / 0 / 0 / 0|95 / 0 / 0 / 19|114 / 0 / 0 / 0|
 |C10|116|96 / 0 / 20 / 0|96 / 0 / 20 / 0|96 / 0 / 20 / 0|96 / 0 / 20 / 0|96 / 0 / 20 / 0|96 / 0 / 20 / 0|96 / 0 / 20 / 0|96 / 0 / 20 / 0|36 / 0 / 80 / 0|96 / 0 / 20 / 0|96 / 0 / 20 / 0|96 / 0 / 20 / 0|96 / 0 / 20 / 0|
 |C20|168|168 / 0 / 0 / 0|168 / 0 / 0 / 0|168 / 0 / 0 / 0|168 / 0 / 0 / 0|168 / 0 / 0 / 0|168 / 0 / 0 / 0|168 / 0 / 0 / 0|168 / 0 / 0 / 0|24 / 0 / 144 / 0|168 / 0 / 0 / 0|168 / 0 / 0 / 0|165 / 0 / 0 / 3|165 / 3 / 0 / 0|
 |C21|252|252 / 0 / 0 / 0|252 / 0 / 0 / 0|252 / 0 / 0 / 0|252 / 0 / 0 / 0|252 / 0 / 0 / 0|252 / 0 / 0 / 0|252 / 0 / 0 / 0|252 / 0 / 0 / 0|0 / 0 / 252 / 0|252 / 0 / 0 / 0|252 / 0 / 0 / 0|180 / 0 / 0 / 72|204 / 48 / 0 / 0|
 |C30|108|108 / 0 / 0 / 0|108 / 0 / 0 / 0|108 / 0 / 0 / 0|108 / 0 / 0 / 0|108 / 0 / 0 / 0|108 / 0 / 0 / 0|108 / 0 / 0 / 0|108 / 0 / 0 / 0|6 / 0 / 102 / 0|108 / 0 / 0 / 0|108 / 0 / 0 / 0|108 / 0 / 0 / 0|108 / 0 / 0 / 0|
 |C31|42|42 / 0 / 0 / 0|42 / 0 / 0 / 0|42 / 0 / 0 / 0|42 / 0 / 0 / 0|42 / 0 / 0 / 0|42 / 0 / 0 / 0|42 / 0 / 0 / 0|42 / 0 / 0 / 0|30 / 0 / 12 / 0|42 / 0 / 0 / 0|42 / 0 / 0 / 0|42 / 0 / 0 / 0|42 / 0 / 0 / 0|
-|D10|45|45 / 0 / 0 / 0|45 / 0 / 0 / 0|45 / 0 / 0 / 0|45 / 0 / 0 / 0|45 / 0 / 0 / 0|45 / 0 / 0 / 0|45 / 0 / 0 / 0|45 / 0 / 0 / 0|30 / 0 / 15 / 0|30 / 0 / 15 / 0|45 / 0 / 0 / 0|30 / 0 / 0 / 15|45 / 0 / 0 / 0|
+|D10|45|45 / 0 / 0 / 0|45 / 0 / 0 / 0|45 / 0 / 0 / 0|45 / 0 / 0 / 0|45 / 0 / 0 / 0|45 / 0 / 0 / 0|45 / 0 / 0 / 0|45 / 0 / 0 / 0|30 / 0 / 15 / 0|30 / 0 / 15 / 0|45 / 0 / 0 / 0|45 / 0 / 0 / 0|45 / 0 / 0 / 0|
 |D20|48|48 / 0 / 0 / 0|48 / 0 / 0 / 0|48 / 0 / 0 / 0|48 / 0 / 0 / 0|48 / 0 / 0 / 0|48 / 0 / 0 / 0|48 / 0 / 0 / 0|48 / 0 / 0 / 0|0 / 0 / 48 / 0|0 / 0 / 48 / 0|48 / 0 / 0 / 0|48 / 0 / 0 / 0|48 / 0 / 0 / 0|
 |E10|48|48 / 0 / 0 / 0|48 / 0 / 0 / 0|48 / 0 / 0 / 0|48 / 0 / 0 / 0|48 / 0 / 0 / 0|48 / 0 / 0 / 0|48 / 0 / 0 / 0|48 / 0 / 0 / 0|48 / 0 / 0 / 0|48 / 0 / 0 / 0|48 / 0 / 0 / 0|48 / 0 / 0 / 0|48 / 0 / 0 / 0|
 |F10|30|30 / 0 / 0 / 0|30 / 0 / 0 / 0|30 / 0 / 0 / 0|30 / 0 / 0 / 0|30 / 0 / 0 / 0|30 / 0 / 0 / 0|30 / 0 / 0 / 0|24 / 0 / 6 / 0|24 / 0 / 6 / 0|30 / 0 / 0 / 0|0 / 0 / 30 / 0|0 / 0 / 30 / 0|0 / 0 / 30 / 0|
-|**all**|2143|2110 / 0 / 33 / 0|2120 / 0 / 23 / 0|2110 / 0 / 33 / 0|2120 / 0 / 23 / 0|2120 / 0 / 23 / 0|2110 / 0 / 33 / 0|2120 / 0 / 23 / 0|2114 / 0 / 29 / 0|950 / 41 / 1152 / 0|1929 / 12 / 202 / 0|2093 / 0 / 50 / 0|1910 / 21 / 50 / 162|1995 / 98 / 50 / 0|
+|**all**|2143|2110 / 0 / 33 / 0|2120 / 0 / 23 / 0|2110 / 0 / 33 / 0|2120 / 0 / 23 / 0|2120 / 0 / 23 / 0|2110 / 0 / 33 / 0|2120 / 0 / 23 / 0|2114 / 0 / 29 / 0|950 / 41 / 1152 / 0|1929 / 12 / 202 / 0|2093 / 0 / 50 / 0|1940 / 21 / 50 / 132|1995 / 98 / 50 / 0|
 
 ## Results
 
@@ -1296,18 +1296,18 @@ Local changes at run time (tracked files only):
 |C01-066|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|UNSUP|PASS|PASS|PASS|PASS|
 |C01-067|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|UNSUP|PASS|PASS|PASS|PASS|
 |C01-068|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|UNSUP|PASS|PASS|PASS|PASS|
-|C01-069|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|UNSUP|PASS|PASS|ERROR|PASS|
-|C01-070|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|UNSUP|PASS|PASS|ERROR|PASS|
-|C01-071|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|UNSUP|PASS|PASS|ERROR|PASS|
-|C01-072|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|UNSUP|PASS|PASS|ERROR|PASS|
-|C01-073|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|UNSUP|PASS|PASS|ERROR|PASS|
-|C01-074|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|UNSUP|PASS|PASS|ERROR|PASS|
-|C01-075|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|UNSUP|PASS|PASS|ERROR|PASS|
-|C01-076|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|UNSUP|PASS|PASS|ERROR|PASS|
-|C01-077|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|UNSUP|PASS|PASS|ERROR|PASS|
-|C01-078|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|UNSUP|PASS|PASS|ERROR|PASS|
-|C01-079|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|UNSUP|PASS|PASS|ERROR|PASS|
-|C01-080|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|UNSUP|PASS|PASS|ERROR|PASS|
+|C01-069|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|UNSUP|PASS|PASS|PASS|PASS|
+|C01-070|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|UNSUP|PASS|PASS|PASS|PASS|
+|C01-071|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|UNSUP|PASS|PASS|PASS|PASS|
+|C01-072|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|UNSUP|PASS|PASS|PASS|PASS|
+|C01-073|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|UNSUP|PASS|PASS|PASS|PASS|
+|C01-074|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|UNSUP|PASS|PASS|PASS|PASS|
+|C01-075|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|UNSUP|PASS|PASS|PASS|PASS|
+|C01-076|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|UNSUP|PASS|PASS|PASS|PASS|
+|C01-077|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|UNSUP|PASS|PASS|PASS|PASS|
+|C01-078|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|UNSUP|PASS|PASS|PASS|PASS|
+|C01-079|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|UNSUP|PASS|PASS|PASS|PASS|
+|C01-080|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|UNSUP|PASS|PASS|PASS|PASS|
 |C01-081|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|UNSUP|PASS|PASS|PASS|PASS|
 |C01-082|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|UNSUP|PASS|PASS|PASS|PASS|
 |C01-083|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|UNSUP|PASS|PASS|PASS|PASS|
@@ -1336,9 +1336,9 @@ Local changes at run time (tracked files only):
 |C01-106|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|ERROR|PASS|
 |C01-107|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|ERROR|PASS|
 |C01-108|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|ERROR|PASS|
-|C01-109|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|UNSUP|PASS|PASS|ERROR|PASS|
-|C01-110|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|UNSUP|PASS|PASS|ERROR|PASS|
-|C01-111|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|UNSUP|PASS|PASS|ERROR|PASS|
+|C01-109|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|UNSUP|PASS|PASS|PASS|PASS|
+|C01-110|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|UNSUP|PASS|PASS|PASS|PASS|
+|C01-111|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|UNSUP|PASS|PASS|PASS|PASS|
 |C01-112|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|UNSUP|PASS|PASS|PASS|PASS|
 |C01-113|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|UNSUP|PASS|PASS|PASS|PASS|
 |C01-114|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|UNSUP|PASS|PASS|PASS|PASS|
@@ -2028,21 +2028,21 @@ Local changes at run time (tracked files only):
 |C31-040|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|
 |C31-041|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|
 |C31-042|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|
-|D10-001|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|ERROR|PASS|
-|D10-002|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|ERROR|PASS|
-|D10-003|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|ERROR|PASS|
-|D10-004|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|ERROR|PASS|
-|D10-005|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|ERROR|PASS|
-|D10-006|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|ERROR|PASS|
-|D10-007|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|ERROR|PASS|
-|D10-008|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|ERROR|PASS|
-|D10-009|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|ERROR|PASS|
-|D10-010|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|ERROR|PASS|
-|D10-011|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|ERROR|PASS|
-|D10-012|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|ERROR|PASS|
-|D10-013|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|ERROR|PASS|
-|D10-014|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|ERROR|PASS|
-|D10-015|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|ERROR|PASS|
+|D10-001|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|
+|D10-002|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|
+|D10-003|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|
+|D10-004|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|
+|D10-005|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|
+|D10-006|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|
+|D10-007|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|
+|D10-008|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|
+|D10-009|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|
+|D10-010|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|
+|D10-011|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|
+|D10-012|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|
+|D10-013|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|
+|D10-014|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|
+|D10-015|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|
 |D10-016|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|
 |D10-017|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|
 |D10-018|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|
@@ -3010,29 +3010,17 @@ Local changes at run time (tracked files only):
 - C01-067 [opensysml-ts-wasm] unsupported: sysml-wasm serves no derived property on a Symbol read (symbol_derived_reads)
 - C01-068 [opensysml-ts-wasm] unsupported: sysml-wasm serves no derived property on a Symbol read (symbol_derived_reads)
 - C01-069 [opensysml-ts-wasm] unsupported: sysml-wasm serves no derived property on a Symbol read (symbol_derived_reads)
-- C01-069 [sysml-toolkit-rs-checked] error: result refused by the checked reader: Function.result is incomplete: UnsupportedConfiguration
 - C01-070 [opensysml-ts-wasm] unsupported: sysml-wasm serves no derived property on a Symbol read (symbol_derived_reads)
-- C01-070 [sysml-toolkit-rs-checked] error: result refused by the checked reader: Function.result is incomplete: UnsupportedConfiguration
 - C01-071 [opensysml-ts-wasm] unsupported: sysml-wasm serves no derived property on a Symbol read (symbol_derived_reads)
-- C01-071 [sysml-toolkit-rs-checked] error: result refused by the checked reader: Function.result is incomplete: UnsupportedConfiguration
 - C01-072 [opensysml-ts-wasm] unsupported: sysml-wasm serves no derived property on a Symbol read (symbol_derived_reads)
-- C01-072 [sysml-toolkit-rs-checked] error: result refused by the checked reader: Function.result is incomplete: UnsupportedConfiguration
 - C01-073 [opensysml-ts-wasm] unsupported: sysml-wasm serves no derived property on a Symbol read (symbol_derived_reads)
-- C01-073 [sysml-toolkit-rs-checked] error: result refused by the checked reader: Function.result is incomplete: UnsupportedConfiguration
 - C01-074 [opensysml-ts-wasm] unsupported: sysml-wasm serves no derived property on a Symbol read (symbol_derived_reads)
-- C01-074 [sysml-toolkit-rs-checked] error: result refused by the checked reader: Function.result is incomplete: UnsupportedConfiguration
 - C01-075 [opensysml-ts-wasm] unsupported: sysml-wasm serves no derived property on a Symbol read (symbol_derived_reads)
-- C01-075 [sysml-toolkit-rs-checked] error: result refused by the checked reader: Function.result is incomplete: UnsupportedConfiguration
 - C01-076 [opensysml-ts-wasm] unsupported: sysml-wasm serves no derived property on a Symbol read (symbol_derived_reads)
-- C01-076 [sysml-toolkit-rs-checked] error: result refused by the checked reader: Function.result is incomplete: UnsupportedConfiguration
 - C01-077 [opensysml-ts-wasm] unsupported: sysml-wasm serves no derived property on a Symbol read (symbol_derived_reads)
-- C01-077 [sysml-toolkit-rs-checked] error: result refused by the checked reader: Function.result is incomplete: UnsupportedConfiguration
 - C01-078 [opensysml-ts-wasm] unsupported: sysml-wasm serves no derived property on a Symbol read (symbol_derived_reads)
-- C01-078 [sysml-toolkit-rs-checked] error: result refused by the checked reader: Function.result is incomplete: UnsupportedConfiguration
 - C01-079 [opensysml-ts-wasm] unsupported: sysml-wasm serves no derived property on a Symbol read (symbol_derived_reads)
-- C01-079 [sysml-toolkit-rs-checked] error: result refused by the checked reader: Function.result is incomplete: UnsupportedConfiguration
 - C01-080 [opensysml-ts-wasm] unsupported: sysml-wasm serves no derived property on a Symbol read (symbol_derived_reads)
-- C01-080 [sysml-toolkit-rs-checked] error: result refused by the checked reader: Function.result is incomplete: UnsupportedConfiguration
 - C01-081 [opensysml-ts-wasm] unsupported: sysml-wasm serves no derived property on a Symbol read (symbol_derived_reads)
 - C01-082 [opensysml-ts-wasm] unsupported: sysml-wasm serves no derived property on a Symbol read (symbol_derived_reads)
 - C01-083 [opensysml-ts-wasm] unsupported: sysml-wasm serves no derived property on a Symbol read (symbol_derived_reads)
@@ -3053,11 +3041,8 @@ Local changes at run time (tracked files only):
 - C01-107 [sysml-toolkit-rs-checked] error: directedFeature refused by the checked reader: property has an incomplete derivation
 - C01-108 [sysml-toolkit-rs-checked] error: directedFeature refused by the checked reader: property has an incomplete derivation
 - C01-109 [opensysml-ts-wasm] unsupported: sysml-wasm serves no derived property on a Symbol read (symbol_derived_reads)
-- C01-109 [sysml-toolkit-rs-checked] error: result refused by the checked reader: Function.result is incomplete: UnsupportedConfiguration
 - C01-110 [opensysml-ts-wasm] unsupported: sysml-wasm serves no derived property on a Symbol read (symbol_derived_reads)
-- C01-110 [sysml-toolkit-rs-checked] error: result refused by the checked reader: Function.result is incomplete: UnsupportedConfiguration
 - C01-111 [opensysml-ts-wasm] unsupported: sysml-wasm serves no derived property on a Symbol read (symbol_derived_reads)
-- C01-111 [sysml-toolkit-rs-checked] error: result refused by the checked reader: Function.result is incomplete: UnsupportedConfiguration
 - C01-112 [opensysml-ts-wasm] unsupported: sysml-wasm serves no derived property on a Symbol read (symbol_derived_reads)
 - C01-113 [opensysml-ts-wasm] unsupported: sysml-wasm serves no derived property on a Symbol read (symbol_derived_reads)
 - C01-114 [opensysml-ts-wasm] unsupported: sysml-wasm serves no derived property on a Symbol read (symbol_derived_reads)
@@ -4017,21 +4002,6 @@ Local changes at run time (tracked files only):
 - C31-031 [opensysml-ts-wasm] unsupported: the Symbol API kinds an ExhibitStateUsage as stateUsage, and sysml-wasm serves no derived read of its metaclass
 - C31-032 [opensysml-ts-wasm] unsupported: the Symbol API kinds an ExhibitStateUsage as stateUsage, and sysml-wasm serves no derived read of its metaclass
 - C31-033 [opensysml-ts-wasm] unsupported: the Symbol API kinds an ExhibitStateUsage as stateUsage, and sysml-wasm serves no derived read of its metaclass
-- D10-001 [sysml-toolkit-rs-checked] error: metadataDefinition refused by the checked reader: property has an incomplete derivation
-- D10-002 [sysml-toolkit-rs-checked] error: metadataDefinition refused by the checked reader: property has an incomplete derivation
-- D10-003 [sysml-toolkit-rs-checked] error: metadataDefinition refused by the checked reader: property has an incomplete derivation
-- D10-004 [sysml-toolkit-rs-checked] error: metadataDefinition refused by the checked reader: property has an incomplete derivation
-- D10-005 [sysml-toolkit-rs-checked] error: metadataDefinition refused by the checked reader: property has an incomplete derivation
-- D10-006 [sysml-toolkit-rs-checked] error: metadataDefinition refused by the checked reader: property has an incomplete derivation
-- D10-007 [sysml-toolkit-rs-checked] error: metadataDefinition refused by the checked reader: property has an incomplete derivation
-- D10-008 [sysml-toolkit-rs-checked] error: metadataDefinition refused by the checked reader: property has an incomplete derivation
-- D10-009 [sysml-toolkit-rs-checked] error: metadataDefinition refused by the checked reader: property has an incomplete derivation
-- D10-010 [sysml-toolkit-rs-checked] error: metadataDefinition refused by the checked reader: property has an incomplete derivation
-- D10-011 [sysml-toolkit-rs-checked] error: metadataDefinition refused by the checked reader: property has an incomplete derivation
-- D10-012 [sysml-toolkit-rs-checked] error: metadataDefinition refused by the checked reader: property has an incomplete derivation
-- D10-013 [sysml-toolkit-rs-checked] error: metadataDefinition refused by the checked reader: property has an incomplete derivation
-- D10-014 [sysml-toolkit-rs-checked] error: metadataDefinition refused by the checked reader: property has an incomplete derivation
-- D10-015 [sysml-toolkit-rs-checked] error: metadataDefinition refused by the checked reader: property has an incomplete derivation
 - D10-031 [opensysml-ts-wasm] unsupported: the Node client does not bind the Symbol's written facts (annotated element ids)
 - D10-031 [opensysml-ts] unsupported: the Node client does not bind the Symbol's written facts (annotated element ids)
 - D10-032 [opensysml-ts-wasm] unsupported: the Node client does not bind the Symbol's written facts (annotated element ids)

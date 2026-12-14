@@ -11,7 +11,7 @@ The suite grows over time: a release adds cases, and new cases may fail at first
 So the count can rise without any MDK changing. Release tags mark the last snapshot
 each release contains; [DISCUSSIONS.md](../DISCUSSIONS.md) explains every step.
 
-Latest: 2143 cases, OpenSysML `3e50ed1757`, sysml-toolkit `v0.13.0`, Pilot `82d26f18a7`.
+Latest: 2143 cases, OpenSysML `3e50ed1757`, sysml-toolkit `v0.13.1`, Pilot `82d26f18a7`.
 
 ## Charts
 
@@ -44,7 +44,7 @@ xychart-beta
     title "sysml-toolkit, checked property() (sysml-toolkit-rs-checked)"
     x-axis ["11-06", "11-07", "11-08", "11-09", "11-10", "11-11", "11-13", "11-14", "v1.0.0", "11-16", "11-17", "11-18", "v1.0.1", "11-19", "11-20", "11-21", "v1.1.0", "v1.2.0", "v1.3.0", "11-26", "v1.4.0", "11-27", "v1.5.0", "11-28", "v1.6.0", "12-02", "12-03", "v1.6.1", "12-04", "12-05", "v1.6.2", "v1.7.0", "v1.7.1", "v1.7.2", "12-14"]
     y-axis "fail + error" 0 --> 533
-    line [485, 485, 485, 126, 126, 132, 132, 132, 132, 132, 132, 132, 132, 132, 132, 132, 153, 153, 168, 168, 171, 171, 180, 180, 180, 180, 180, 180, 180, 180, 180, 183, 183, 183, 183]
+    line [485, 485, 485, 126, 126, 132, 132, 132, 132, 132, 132, 132, 132, 132, 132, 132, 153, 153, 168, 168, 171, 171, 180, 180, 180, 180, 180, 180, 180, 180, 180, 183, 183, 183, 153]
 ```
 
 The Pilot is the reference: its expected values are the suite's, and it has failed no
@@ -56,7 +56,8 @@ Newest first. The suite columns give fail + error; – means the suite did not e
 
 |date|snapshot|release|cases|OpenSysML|sysml-toolkit|Pilot|py-props|go-props|py|go|rs|ts|ts-wasm|java|dotnet-props|dotnet|toolkit|toolkit-checked|Pilot|what changed|
 |--|--|--|--:|--|--|--|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--|
-|2026-12-14|working tree||2143|`3e50ed1757`|`v0.13.0`|`82d26f18a7`|0|0|0|0|0|12|41|0|0|0|98|183|0|this snapshot (written with it, not yet committed)|
+|2026-12-14|working tree||2143|`3e50ed1757`|`v0.13.1`|`82d26f18a7`|0|0|0|0|0|12|41|0|0|0|98|153|0|this snapshot (written with it, not yet committed)|
+|2026-12-14|[`535a1e4`](https://github.com/hideo67/sysmlv2-tests/commit/535a1e4567935b436b7bddb49fbfa52a9f4da336)||2143|`3e50ed1757`|`v0.13.0`|`82d26f18a7`|0|0|0|0|0|12|41|0|0|0|98|183|0|OpenSysML 3e50ed1757 (#3061 fixes #3060): A30 direction passes in java, dotnet, rs, ts, ts-wasm (+10 each). DISCUSSIONS Step 78.|
 |2026-12-14|[`0b535f3`](https://github.com/hideo67/sysmlv2-tests/commit/0b535f34de7eefdc3873900058265feab4bf01b1)||2143|`a5af5d5c3d`|`v0.13.0`|`82d26f18a7`|0|0|0|0|10|22|51|10|0|10|98|183|0|OpenSysML a5af5d5c3d (#3005 fixes #2928): props +3, Symbol suites +15 each. DISCUSSIONS Step 77.|
 |2026-12-13|[`a747a00`](https://github.com/hideo67/sysmlv2-tests/commit/a747a001406e55274c3333439323f2f0cabcc240)|[v1.7.2](https://github.com/hideo67/sysmlv2-tests/releases/tag/v1.7.2)|2143|`1515e1ba5b`|`v0.13.0`|`82d26f18a7`|3|3|15|15|25|37|66|25|3|25|98|183|0|Symbol suites read written facts and derived properties through GetSymbol (#2913), +1150 each. DISCUSSIONS Step 76.|
 |2026-12-13|[`4c76c6a`](https://github.com/hideo67/sysmlv2-tests/commit/4c76c6aaf1cf77c6f132b49fa46204f740b19dc2)||2143|`1515e1ba5b`|`v0.13.0`|`82d26f18a7`|3|3|56|56|66|66|66|66|3|66|98|183|0|OpenSysML at 1515e1ba5b (#2851, #2977, #3001); props +6, census unanswered 21 -> 8. DISCUSSIONS Step 75.|

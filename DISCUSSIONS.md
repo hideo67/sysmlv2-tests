@@ -3724,11 +3724,38 @@ are gone, and `Connector::relatedFeature`/`sourceFeature`/`targetFeature` are
 unanswered on 33 successions instead of 54. This is most likely #3026.
 matrix-models is unchanged. Phase 2: unchanged (9685 different).
 
-sysml-toolkit v0.13.1 (tagged 2026-12-02) is not yet taken: its changelog
-lists checked-reader fixes (owned lists of expressions, `result`,
-`parameter`, eleven derived properties) that bear on
-sysml-toolkit-rs-checked. The Pilot's master has moved past the 2026-10 tag,
-but only by a version bump to 0.65.0.
+sysml-toolkit v0.13.1 (tagged 2026-12-02) is taken in Step 79. The Pilot's
+master has moved past the 2026-10 tag, but only by a version bump to 0.65.0.
+
+## Step 79: sysml-toolkit v0.13.1; checked reader answers `result` and `metadataDefinition` (+30)
+sysml-toolkit moved from v0.13.0 to v0.13.1 (tagged 2026-12-02; Step 78
+missed the tag). Its changelog lists fixes to the checked reader: the owned
+lists of expressions, `result` on every kind of function and on expressions
+that own none, `parameter`/`directedFeature` on expressions, and eleven
+derived properties answered where the property they derive from answers
+(`metadataDefinition` among them), plus fixes for large models. The suite's
+`Cargo.lock` follows it; no adapter changed.
+
+Suites. sysml-toolkit-rs (the compatibility reader) is unchanged, details
+included: 1995 / 98 / 50. sysml-toolkit-rs-checked moves 30 cases from error
+to pass: 1940 pass, 21 fail, 132 error, 50 unsupported (was 1910 / 21 / 162 /
+50):
+- C01-069..080 and C01-109..111: `result` of calculation, constraint,
+  requirement, use case, analysis and verification definitions, as #32 asked.
+- D10-001..015: `metadataDefinition` of a metadata usage, as #32 asked.
+
+Still refused by the checked reader:
+- #32: `endFeature` of a definition (B10, 8), a flow's
+  `sourceOutputFeature`/`targetInputFeature` (B20, 15 + 15), `directedFeature`
+  of actions, states and definitions (C01, 19), and an assignment's `referent`
+  (C20-106..108, a required property with no value, as before).
+  The changelog says the parameters of behaviors and steps are still refused.
+- #20: `result` (30), `function` (15) and `argument` (6) of the C21
+  expressions.
+- #44: the C21 `type` reads (21).
+
+Census. Unchanged for sysml-toolkit-rs, in both phases: the census reads
+through the compatibility reader, which v0.13.1 leaves as it was.
 
 ## Plan status
 All matrices of the Step 3 plan are written: 21 matrices, 1558 cases (A01,
