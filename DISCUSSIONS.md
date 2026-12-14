@@ -3655,6 +3655,42 @@ What fails now:
   `all_supertypes`; the props suites still report them unsupported, since
   GetElementProperties serves no KerML operation.
 
+## Step 77: OpenSysML at a5af5d5c3d (#3005 fixes #2928); B20 messages pass
+OpenSysML develop moved from `1515e1ba5b` to `a5af5d5c3d` (121 commits,
+13 merged PRs). #3005 fixes #2928: a message's ends are inherited from
+`Flows::messages`, and its `from`/`to` events redefine
+`Flows::Message::sourceEvent`/`targetEvent`, so they are named. The same PR
+lists a flow's payload among its Symbol children, the `child_ids` half of
+#3042. #3057 adds OpenSysML's own guards for #2929 and #3042 and moves its
+pin of this suite to v1.7.2. #3002 keeps a library type's metadata usages out
+of inherited features, #3047 binds an unnamed calc input by position, #3053
+and #3046 touch the export round trip and the parser. sysml-toolkit v0.13.0
+and the Pilot `82d26f18a7` are unchanged.
+
+Adapters. Nothing changed; every suite built as it was.
+
+Suites. Every move is fail to pass:
+- the three props suites pass B20-103..105 (message `ownedFeatureNames`):
+  2110 / 0 / 33, no failure left;
+- every Symbol suite, ts-wasm included, passes B20-091..105 (flow and
+  message `ownedFeatureNames`): py/go 2120 / 0 / 23, java/dotnet 2110 / 10 /
+  23, rs 2104 / 10 / 29, ts 1919 / 22 / 202, ts-wasm 940 / 51 / 1152.
+What fails is the A30 `direction` read without `member_of` (java, dotnet,
+rs, ts), the TypeScript B13 `endCount` without `isEnd`, and ts-wasm's old
+reads (Step 76).
+
+#3042 is half fixed. With the repro of the issue, `children()` of `f` now
+lists `payload`, `source` and `target`, but `get(name="P::Vehicle::f::payload")`
+still returns `Flows::Message::payload`. No case reads that lookup, so
+nothing fails; #3057 lists it, with the same lookup on a transition's implied
+`transitionLink`, in its `knownOwnershipGaps` under #3042. #2929 is open.
+
+Census. Phase 1: no property became answered or unanswered. OpenSysML
+names 2 more elements on matrix-models and 38 more on pilot-examples (the
+message events; `qualifiedName` +2 and +36). Phase 2: different values go from 9695
+to 9685: `Connector::connectorEnd`/`Type::endFeature` of the message and the
+event names now agree with the Pilot. `Element::owner` (#2929) is unchanged.
+
 ## Plan status
 All matrices of the Step 3 plan are written: 21 matrices, 1558 cases (A01,
 A02, A03, A10, A20, A30, A40, A50, A60, B10, B11, B12, B20, C01, C10, C20,
@@ -3739,3 +3775,4 @@ Step 73 took OpenSysML at 8d9b21b907 (#2849 fixes #2927); no case moved; census 
 Step 74 took OpenSysML at 62a38fdd54 (#2804, #2923); no case moved; Rust adapter fills EvalOptions by Default.
 Step 75 took OpenSysML at 1515e1ba5b (#2851, #2977, #3001): props +6 (C20 referent, while); census unanswered 21 -> 8.
 Step 76 read the Symbol suites' written facts and derived properties through GetSymbol (#2913): Symbol suites +1150 each (ts +973, ts-wasm unchanged).
+Step 77 took OpenSysML #3005 (fixes #2928, and the Symbol children half of #3042): props +3, Symbol suites +15 each; the props suites fail nothing.

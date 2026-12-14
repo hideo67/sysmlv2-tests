@@ -1,14 +1,14 @@
 # SysML v2 derived-property census
 
-Test suite commit: `bd21baec6490`
+Test suite commit: `a747a001406e`
 
 ## Versions tested
 
 |suite|MDK|version (git describe)|commit|commit date|standard library|API exercised|toolchain|run at (UTC)|
 |--|--|--|--|--|--|--|--|--|
-|pilot-java|SysML v2 Pilot Implementation|`2026-09.1-16-g82d26f18a` (master)|[`82d26f18a7`](https://github.com/Systems-Modeling/SysML-v2-Pilot-Implementation/commit/82d26f18a72569263f1971e1156c0f5f100e0b05)|2026-11-16|sysml.library of the tested commit (0.64.0-SNAPSHOT)|EMF model (org.omg.sysml.lang.sysml) via SysMLInteractive, build 0.64.0-SNAPSHOT|openjdk version "21.0.13.1" 2026-11-17|2026-12-13 05:55:24|
-|sysml-toolkit-rs|sysml-toolkit|`v0.13.0` (HEAD)|[`c8d256bdf6`](https://github.com/Open-MBEE/sysml-toolkit/commit/c8d256bdf6638d3f867e61850df332da43a0f9e9)|2026-11-19|SysML-v2-Release 2026-05 (de1070ae8), submodule spec-refs/SysML-v2-Release|Rust crate sysmlv2-parser, ResolvedModel compatibility reader (element_properties, derived), closure policy with implied heritage|rustc 1.99.1 (58cf8f9c3 2026-10-13)|2026-12-13 05:55:33|
-|opensysml-go-props|OpenSysML|`nightly-20261213-8cd7e01cfc-317-g1515e1ba5b` (develop)|[`1515e1ba5b`](https://github.com/Open-MBEE/OpenSysML/commit/1515e1ba5b41a4beda5e002703c3b64afdb1ce66)|2026-12-13|embedded; SysML-v2-Release 2026-09.1 (9546486f4), per scripts/pilot-pin.sh|Go API (client/opensysml) in process, element properties API (GetElementProperties)|go version go1.27.3 linux/amd64|2026-12-13 05:56:10|
+|pilot-java|SysML v2 Pilot Implementation|`2026-09.1-16-g82d26f18a` (master)|[`82d26f18a7`](https://github.com/Systems-Modeling/SysML-v2-Pilot-Implementation/commit/82d26f18a72569263f1971e1156c0f5f100e0b05)|2026-11-16|sysml.library of the tested commit (0.64.0-SNAPSHOT)|EMF model (org.omg.sysml.lang.sysml) via SysMLInteractive, build 0.64.0-SNAPSHOT|openjdk version "21.0.13.1" 2026-11-17|2026-12-14 00:07:28|
+|sysml-toolkit-rs|sysml-toolkit|`v0.13.0` (HEAD)|[`c8d256bdf6`](https://github.com/Open-MBEE/sysml-toolkit/commit/c8d256bdf6638d3f867e61850df332da43a0f9e9)|2026-11-19|SysML-v2-Release 2026-05 (de1070ae8), submodule spec-refs/SysML-v2-Release|Rust crate sysmlv2-parser, ResolvedModel compatibility reader (element_properties, derived), closure policy with implied heritage|rustc 1.99.1 (58cf8f9c3 2026-10-13)|2026-12-14 00:07:37|
+|opensysml-go-props|OpenSysML|`nightly-20261213-8cd7e01cfc-438-ga5af5d5c3d` (develop)|[`a5af5d5c3d`](https://github.com/Open-MBEE/OpenSysML/commit/a5af5d5c3db50a57d3971bc16469d76638cbffa0)|2026-12-13|embedded; SysML-v2-Release 2026-09.1 (9546486f4), per scripts/pilot-pin.sh|Go API (client/opensysml) in process, element properties API (GetElementProperties)|go version go1.27.3 linux/amd64|2026-12-14 00:08:11|
 
 Local changes at run time (tracked files only):
 
@@ -339,13 +339,13 @@ Elements per metaclass where the MDKs differ by more than 10% (largest differenc
 |`Documentation::documentedElement`|3/3|3/3|3/3|
 |`Element::documentation`|3/4222|3/3926|3/4136|
 |`Element::isLibraryElement`|4222/4222|3926/3926|4136/4136|
-|`Element::name`|1174/4222|943/3926|1159/4136|
+|`Element::name`|1174/4222|943/3926|1161/4136|
 |`Element::ownedAnnotation`|0/4222|0/3926|7/4136|
 |`Element::ownedElement`|1259/4222|910/3926|898/4136|
 |`Element::owner`|1756/4222|1612/3926|4110/4136|
 |`Element::owningMembership`|1718/4222|1574/3926|1673/4136|
 |`Element::owningNamespace`|1718/4222|1574/3926|1673/4136|
-|`Element::qualifiedName`|901/4222|882/3926|862/4136|
+|`Element::qualifiedName`|901/4222|882/3926|864/4136|
 |`Element::shortName`|30/4222|30/3926|30/4136|
 |`Element::textualRepresentation`|3/4222|3/3926|3/4136|
 |`EnumerationDefinition::enumeratedValue`|3/3|3/3|unanswered|
@@ -421,7 +421,7 @@ Elements per metaclass where the MDKs differ by more than 10% (largest differenc
 |`OccurrenceUsage::occurrenceDefinition`|377/377|234/375|375/377|
 |`OwningMembership::ownedMemberElement`|1718/1718|1574/1574|1673/1673|
 |`OwningMembership::ownedMemberElementId`|1718/1718|1574/1574|1673/1673|
-|`OwningMembership::ownedMemberName`|1174/1718|943/1574|1159/1673|
+|`OwningMembership::ownedMemberName`|1174/1718|943/1574|1161/1673|
 |`OwningMembership::ownedMemberShortName`|30/1718|30/1574|30/1673|
 |`Package::filterCondition`|0/39|0/39|0/39|
 |`ParameterMembership::ownedMemberParameter`|316/316|188/188|302/302|
@@ -634,13 +634,13 @@ Not carried by any element of this corpus: `ActorMembership::ownedActorParameter
 |`Documentation::documentedElement`|121/121|120/120|103/103|
 |`Element::documentation`|120/52706|119/45728|102/37830|
 |`Element::isLibraryElement`|52706/52706|45728/45728|37830/37830|
-|`Element::name`|13179/52706|7990/45728|9654/37830|
+|`Element::name`|13179/52706|7990/45728|9692/37830|
 |`Element::ownedAnnotation`|3/52706|0/45728|13/37830|
 |`Element::ownedElement`|15884/52706|12294/45728|9062/37830|
 |`Element::owner`|22022/52706|18578/45728|37638/37830|
 |`Element::owningMembership`|21481/52706|18071/45728|15229/37830|
 |`Element::owningNamespace`|21481/52706|18071/45728|15229/37830|
-|`Element::qualifiedName`|6286/52706|6250/45728|4493/37830|
+|`Element::qualifiedName`|6286/52706|6250/45728|4529/37830|
 |`Element::shortName`|63/52706|61/45728|41/37830|
 |`Element::textualRepresentation`|3/52706|3/45728|3/37830|
 |`ElementFilterMembership::condition`|15/15|15/15|7/7|
@@ -722,7 +722,7 @@ Not carried by any element of this corpus: `ActorMembership::ownedActorParameter
 |`OccurrenceUsage::occurrenceDefinition`|3148/3148|1734/3098|2159/2186 (41 unanswered)|
 |`OwningMembership::ownedMemberElement`|21481/21481|18071/18071|15229/15229|
 |`OwningMembership::ownedMemberElementId`|21481/21481|18071/18071|15229/15229|
-|`OwningMembership::ownedMemberName`|13179/21481|7990/18071|9654/15229|
+|`OwningMembership::ownedMemberName`|13179/21481|7990/18071|9692/15229|
 |`OwningMembership::ownedMemberShortName`|63/21481|61/18071|47/15229|
 |`Package::filterCondition`|10/378|10/378|6/263|
 |`ParameterMembership::ownedMemberParameter`|6068/6068|3054/3054|4427/4427|
