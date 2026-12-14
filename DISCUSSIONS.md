@@ -3676,7 +3676,7 @@ Suites. Every move is fail to pass:
   message `ownedFeatureNames`): py/go 2120 / 0 / 23, java/dotnet 2110 / 10 /
   23, rs 2104 / 10 / 29, ts 1919 / 22 / 202, ts-wasm 940 / 51 / 1152.
 What fails is the A30 `direction` read without `member_of` (java, dotnet,
-rs, ts), the TypeScript B13 `endCount` without `isEnd`, and ts-wasm's old
+rs, ts; those clients do not bind it, filed as OpenSysML #3060), the TypeScript B13 `endCount` without `isEnd`, and ts-wasm's old
 reads (Step 76).
 
 #3042 is half fixed. With the repro of the issue, `children()` of `f` now
