@@ -90,18 +90,15 @@ fn sym(m: &Model, qn: &str) -> R<Symbol> {
 /// included), by unquoted id.
 fn visible(m: &Model, s: &Symbol) -> R<Vec<(String, Symbol)>> {
     let mut out: Vec<(String, Symbol)> = vec![];
-    let mut members = vec![];
     // s.id() is an id the service reported, so it is looked up as an element id, never resolved
     // as a qualified name from the root (OpenSysML #2205, #2255)
     let listed = m.symbol_with(
         s.id(),
         &SymbolOptions { include_library_members: true, lookup: Lookup::ElementId, ..Default::default() },
     )?;
-    for mb in listed.members() {
-        if let Some(c) = get(m, &mb.id)? {
-            members.push(c);
-        }
-    }
+    // each read as a member of the symbol that lists it, so that relative facts such as
+    // direction are stated relative to it (OpenSysML #2251, bound in this client by #3061)
+    let members = listed.member_symbols()?;
     for listing in [s.children()?, s.parts()?, s.attributes()?, members] {
         for c in listing {
             let id = norm(c.id());
