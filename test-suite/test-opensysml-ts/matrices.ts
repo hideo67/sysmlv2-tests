@@ -95,6 +95,22 @@ async function lookup(m: Model, qn: string): Promise<ModelSymbol | undefined> {
   return undefined;
 }
 
+/** The client's name lookup of a member, read as a member of the type typeId (memberOf,
+ * OpenSysML #3061), as written or unquoted, where the backend serves it; otherwise as sym(). */
+async function symAsMemberOf(m: Model, qn: string, typeId: string): Promise<ModelSymbol> {
+  if (!MEMBER_DIRECTION()) return sym(m, qn);
+  for (const name of [qn, norm(qn)]) {
+    try {
+      return await m.symbolByName(name, { memberOf: typeId });
+    } catch (error) {
+      if (!(error instanceof SymbolNotFoundError)) {
+        throw error;
+      }
+    }
+  }
+  throw new Answer(`<no symbol ${qn}>`);
+}
+
 async function sym(m: Model, qn: string): Promise<ModelSymbol> {
   const s = await lookup(m, qn);
   if (s === undefined) {
@@ -366,6 +382,10 @@ async function check(m: Model, c: Case): Promise<Json> {
 
   let owner = parent(c.element);
   let id = norm(c.element);
+  // the Symbol the element is read through, when it is: its member is then looked up as a member
+  // of it (memberOf), so that relative facts such as direction are stated relative to it
+  // (OpenSysML #2251, bound in this client by #3061), as the Go and Python suites do
+  let memberOf = "";
   if (through.length > 0) {
     // each step is read as a member the previous Symbol lists: as a child, in its
     // members (own and inherited), or (for attributes, own and inherited) in its attribute facts
@@ -379,7 +399,8 @@ async function check(m: Model, c: Case): Promise<Json> {
         return `<${step} not visible through ${cur.id}>`;
       }
       owner = cur.id;
-      cur = await sym(m, step);
+      cur = await symAsMemberOf(m, step, cur.id);
+      memberOf = owner;
     }
   }
   if (c.unnamed) {
@@ -411,7 +432,7 @@ async function check(m: Model, c: Case): Promise<Json> {
     }
     id = found[c.unnamed.index].id;
   }
-  const s = await sym(m, id);
+  const s = memberOf !== "" && !c.unnamed ? await symAsMemberOf(m, id, memberOf) : await sym(m, id);
   const isDef = s.kind.toLowerCase().endsWith("def");
   if (DERIVED_READS() && (DERIVED_CHECKS.has(c.check) || ((c.check === "endCount" || c.check === "endNames") && isDef))) {
     // a definition's end features include inherited ones (Type::endFeature); an end's reference
@@ -549,6 +570,7 @@ async function check(m: Model, c: Case): Promise<Json> {
 
 /** Whether the backend derives the properties a Symbol request names (sysml-wasm does not). */
 const DERIVED_READS = (): boolean => conn.info.has("symbol_derived_reads");
+const MEMBER_DIRECTION = (): boolean => conn.info.has("symbol_member_direction");
 const NO_DERIVED_READS = "sysml-wasm serves no derived property on a Symbol read (symbol_derived_reads)";
 
 /** The checks read from derived properties. */
