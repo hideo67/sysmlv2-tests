@@ -39,6 +39,17 @@ public static class SymbolReads
 
     static async Task<Symbol> SymAsync(Model m, string qn) => await LookupAsync(m, qn) ?? throw new Answer($"<no symbol {qn}>");
 
+    /// <summary>The client's name lookup of a member, read as a member of the type typeId
+    /// (SymbolOptions.MemberOf, OpenSysML #3061), as written or unquoted.</summary>
+    static async Task<Symbol> SymAsMemberOfAsync(Model m, string qn, string typeId)
+    {
+        foreach (var name in new[] { qn, Norm(qn) }.Distinct())
+        {
+            if (await m.FindSymbolAsync(name, new SymbolOptions { ResolveName = true, MemberOf = typeId }) is Symbol s) return s;
+        }
+        throw new Answer($"<no symbol {qn}>");
+    }
+
     /// <summary>The members a Symbol enumerates, own and inherited, library-inherited ones included.</summary>
     static async Task<IReadOnlyList<SymbolMember>> MembersAsync(Model m, Symbol s) =>
         (await m.SymbolAsync(s.Id, new SymbolOptions { IncludeLibraryMembers = true, ResolveName = true })).Members;
@@ -162,6 +173,10 @@ public static class SymbolReads
 
         var owner = Parent(element);
         var id = Norm(element);
+        // the Symbol the element is read through, when it is: its member is then looked up as a member of
+        // it (SymbolOptions.MemberOf), so that relative facts such as direction are stated relative to it
+        // (OpenSysML #2251, bound in this client by #3061), as the Go and Python suites do
+        var memberOf = "";
         if (through.Count > 0)
         {
             // each step is read as a member the previous Symbol lists: as a child, in its members
@@ -176,7 +191,8 @@ public static class SymbolReads
                     || (await MemberIdsAsync(m, cur)).Contains(step);
                 if (!visible) return $"<{step} not visible through {cur.Id}>";
                 owner = cur.Id;
-                cur = await SymAsync(m, step);
+                cur = await SymAsMemberOfAsync(m, step, cur.Id);
+                memberOf = owner;
             }
         }
         if (unnamed is not null)
@@ -195,7 +211,7 @@ public static class SymbolReads
             if (found.Count <= index) return $"<unnamed {unnamed["metaclass"]} #{index} of {element} not listed>";
             id = found[index].Id;
         }
-        var s = await SymAsync(m, id);
+        var s = memberOf.Length > 0 && unnamed is null ? await SymAsMemberOfAsync(m, id, memberOf) : await SymAsync(m, id);
         var w = s.WrittenFacts;
         var isDef = s.Kind.ToLowerInvariant().EndsWith("def", StringComparison.Ordinal);
         if (DerivedChecks.Contains(check) || (check is "endCount" or "endNames" && isDef))
