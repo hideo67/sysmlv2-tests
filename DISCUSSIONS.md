@@ -3691,6 +3691,45 @@ message events; `qualifiedName` +2 and +36). Phase 2: different values go from 9
 to 9685: `Connector::connectorEnd`/`Type::endFeature` of the message and the
 event names now agree with the Pilot. `Element::owner` (#2929) is unchanged.
 
+## Step 78: OpenSysML at 3e50ed1757 (#3061 fixes #3060); A30 direction passes
+OpenSysML develop moved from `a5af5d5c3d` to `3e50ed1757` (57 commits, 4
+merged PRs). #3061 fixes #3060: the Node, Java, Rust and .NET clients bind
+`GetSymbolRequest.member_of` (`memberOf`, `SymbolOptions.asMemberOf`,
+`SymbolOptions::member_of`, `SymbolOptions.MemberOf`), and their member
+listings read each member as a member of the listing symbol. #3026 derives
+the implied relationships of control nodes and transitions. #3014 moves
+OpenSysML's Pilot pin to release 2026-10 (`82d26f18`, the Pilot commit this
+suite already uses); the embedded library is unchanged. #3055 is a refactor.
+#2929 and #3042 are still open. sysml-toolkit and the Pilot are unchanged
+here (see below).
+
+Adapters. As in the Go suite, the Java, .NET and TypeScript suites now look
+up each step of a `through` path, and the element at its end, as a member of
+the Symbol before it. The Rust suite reads a Symbol's members with
+`member_symbols()`, which does the same. TypeScript passes `memberOf` only
+where the backend advertises `symbol_member_direction`; sysml-wasm does.
+
+Suites. Every move is fail to pass: A30-027, -028, -031, -032, -035, -036,
+-039, -040, -043 and -044 (`direction` through a conjugated port) in java,
+dotnet, rs, ts and ts-wasm. Java and .NET now match Python and Go:
+2120 / 0 / 23. rs is 2114 / 0 / 29, ts 1929 / 12 / 202 (the B13 `endCount`
+without `isEnd`), ts-wasm 950 / 41 / 1152 (its old reads, Step 76). The props
+suites are unchanged.
+
+Census. Phase 1: on pilot-examples OpenSysML walks 12 more elements (37830 to
+37842): 6 unnamed decision and fork nodes it did not reach before, with their
+feature memberships. The "unresolved specialization references" notes
+on `Type::feature`, `Namespace::member` and the properties derived from them
+are gone, and `Connector::relatedFeature`/`sourceFeature`/`targetFeature` are
+unanswered on 33 successions instead of 54. This is most likely #3026.
+matrix-models is unchanged. Phase 2: unchanged (9685 different).
+
+sysml-toolkit v0.13.1 (tagged 2026-12-02) is not yet taken: its changelog
+lists checked-reader fixes (owned lists of expressions, `result`,
+`parameter`, eleven derived properties) that bear on
+sysml-toolkit-rs-checked. The Pilot's master has moved past the 2026-10 tag,
+but only by a version bump to 0.65.0.
+
 ## Plan status
 All matrices of the Step 3 plan are written: 21 matrices, 1558 cases (A01,
 A02, A03, A10, A20, A30, A40, A50, A60, B10, B11, B12, B20, C01, C10, C20,

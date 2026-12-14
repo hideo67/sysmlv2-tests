@@ -1,21 +1,19 @@
 # SysML v2 MDK test results
 
-Test suite commit: `a747a001406e`
-
 ## Versions tested
 
 |suite|MDK|version (git describe)|commit|commit date|standard library|API exercised|toolchain|run at (UTC)|
 |--|--|--|--|--|--|--|--|--|
-|opensysml-dotnet-props|OpenSysML|`nightly-20261213-8cd7e01cfc-438-ga5af5d5c3d` (develop)|[`a5af5d5c3d`](https://github.com/Open-MBEE/OpenSysML/commit/a5af5d5c3db50a57d3971bc16469d76638cbffa0)|2026-12-13|embedded; SysML-v2-Release 2026-09.1 (9546486f4), per scripts/pilot-pin.sh|.NET client (client/dotnet, a ProjectReference to this commit), element properties API (GetElementProperties), over sysml-grpc built from this commit|.NET SDK 10.0.402|2026-12-14 00:03:11|
-|opensysml-dotnet|OpenSysML|`nightly-20261213-8cd7e01cfc-438-ga5af5d5c3d` (develop)|[`a5af5d5c3d`](https://github.com/Open-MBEE/OpenSysML/commit/a5af5d5c3db50a57d3971bc16469d76638cbffa0)|2026-12-13|embedded; SysML-v2-Release 2026-09.1 (9546486f4), per scripts/pilot-pin.sh|.NET client (client/dotnet, a ProjectReference to this commit), Symbol API, over sysml-grpc built from this commit|.NET SDK 10.0.402|2026-12-14 00:03:00|
-|opensysml-go-props|OpenSysML|`nightly-20261213-8cd7e01cfc-438-ga5af5d5c3d` (develop)|[`a5af5d5c3d`](https://github.com/Open-MBEE/OpenSysML/commit/a5af5d5c3db50a57d3971bc16469d76638cbffa0)|2026-12-13|embedded; SysML-v2-Release 2026-09.1 (9546486f4), per scripts/pilot-pin.sh|Go API (client/opensysml) in process, element properties API (GetElementProperties)|go version go1.27.3 linux/amd64|2026-12-14 00:01:12|
-|opensysml-go|OpenSysML|`nightly-20261213-8cd7e01cfc-438-ga5af5d5c3d` (develop)|[`a5af5d5c3d`](https://github.com/Open-MBEE/OpenSysML/commit/a5af5d5c3db50a57d3971bc16469d76638cbffa0)|2026-12-13|embedded; SysML-v2-Release 2026-09.1 (9546486f4), per scripts/pilot-pin.sh|Go API (client/opensysml) in process, Symbol API|go version go1.27.3 linux/amd64|2026-12-14 00:01:03|
-|opensysml-java|OpenSysML|`nightly-20261213-8cd7e01cfc-438-ga5af5d5c3d` (develop)|[`a5af5d5c3d`](https://github.com/Open-MBEE/OpenSysML/commit/a5af5d5c3db50a57d3971bc16469d76638cbffa0)|2026-12-13|embedded; SysML-v2-Release 2026-09.1 (9546486f4), per scripts/pilot-pin.sh|Java client (client/java, installed from this commit), Symbol API, over sysml-grpc built from this commit|openjdk version "21.0.13.1" 2026-11-17|2026-12-14 00:02:44|
-|opensysml-py-props|OpenSysML|`nightly-20261213-8cd7e01cfc-438-ga5af5d5c3d` (develop)|[`a5af5d5c3d`](https://github.com/Open-MBEE/OpenSysML/commit/a5af5d5c3db50a57d3971bc16469d76638cbffa0)|2026-12-13|embedded; SysML-v2-Release 2026-09.1 (9546486f4), per scripts/pilot-pin.sh|Python client (client/python), element properties API (GetElementProperties), over sysml-grpc built from this commit|Python 3.14.4|2026-12-14 00:00:35|
-|opensysml-py|OpenSysML|`nightly-20261213-8cd7e01cfc-438-ga5af5d5c3d` (develop)|[`a5af5d5c3d`](https://github.com/Open-MBEE/OpenSysML/commit/a5af5d5c3db50a57d3971bc16469d76638cbffa0)|2026-12-13|embedded; SysML-v2-Release 2026-09.1 (9546486f4), per scripts/pilot-pin.sh|Python client (client/python), Symbol API, over sysml-grpc built from this commit|Python 3.14.4|2026-12-14 00:00:24|
-|opensysml-rs|OpenSysML|`nightly-20261213-8cd7e01cfc-438-ga5af5d5c3d` (develop)|[`a5af5d5c3d`](https://github.com/Open-MBEE/OpenSysML/commit/a5af5d5c3db50a57d3971bc16469d76638cbffa0)|2026-12-13|embedded; SysML-v2-Release 2026-09.1 (9546486f4), per scripts/pilot-pin.sh|Rust client (client/rust), Symbol API, over sysml-grpc built from this commit|rustc 1.99.1 (58cf8f9c3 2026-10-13)|2026-12-14 00:01:54|
-|opensysml-ts-wasm|OpenSysML|`nightly-20261213-8cd7e01cfc-438-ga5af5d5c3d` (develop)|[`a5af5d5c3d`](https://github.com/Open-MBEE/OpenSysML/commit/a5af5d5c3db50a57d3971bc16469d76638cbffa0)|2026-12-13|embedded; SysML-v2-Release 2026-09.1 (9546486f4), per scripts/pilot-pin.sh|TypeScript client (client/node), Symbol API, over the sysml-wasm WebAssembly module built from this commit (connectWasm)|Node.js v24.22.2|2026-12-14 00:02:28|
-|opensysml-ts|OpenSysML|`nightly-20261213-8cd7e01cfc-438-ga5af5d5c3d` (develop)|[`a5af5d5c3d`](https://github.com/Open-MBEE/OpenSysML/commit/a5af5d5c3db50a57d3971bc16469d76638cbffa0)|2026-12-13|embedded; SysML-v2-Release 2026-09.1 (9546486f4), per scripts/pilot-pin.sh|TypeScript client (client/node), Symbol API, over sysml-grpc built from this commit|Node.js v24.22.2|2026-12-14 00:02:16|
+|opensysml-dotnet-props|OpenSysML|`nightly-20261213-8cd7e01cfc-495-g3e50ed1757` (develop)|[`3e50ed1757`](https://github.com/Open-MBEE/OpenSysML/commit/3e50ed1757058bcd2363fcbe2700453db0269ef3)|2026-12-14|embedded; SysML-v2-Release 2026-10 (15e8a4651), per scripts/pilot-pin.sh|.NET client (client/dotnet, a ProjectReference to this commit), element properties API (GetElementProperties), over sysml-grpc built from this commit|.NET SDK 10.0.402|2026-12-14 06:03:26|
+|opensysml-dotnet|OpenSysML|`nightly-20261213-8cd7e01cfc-495-g3e50ed1757` (develop)|[`3e50ed1757`](https://github.com/Open-MBEE/OpenSysML/commit/3e50ed1757058bcd2363fcbe2700453db0269ef3)|2026-12-14|embedded; SysML-v2-Release 2026-10 (15e8a4651), per scripts/pilot-pin.sh|.NET client (client/dotnet, a ProjectReference to this commit), Symbol API, over sysml-grpc built from this commit|.NET SDK 10.0.402|2026-12-14 06:03:14|
+|opensysml-go-props|OpenSysML|`nightly-20261213-8cd7e01cfc-495-g3e50ed1757` (develop)|[`3e50ed1757`](https://github.com/Open-MBEE/OpenSysML/commit/3e50ed1757058bcd2363fcbe2700453db0269ef3)|2026-12-14|embedded; SysML-v2-Release 2026-10 (15e8a4651), per scripts/pilot-pin.sh|Go API (client/opensysml) in process, element properties API (GetElementProperties)|go version go1.27.3 linux/amd64|2026-12-14 06:01:15|
+|opensysml-go|OpenSysML|`nightly-20261213-8cd7e01cfc-495-g3e50ed1757` (develop)|[`3e50ed1757`](https://github.com/Open-MBEE/OpenSysML/commit/3e50ed1757058bcd2363fcbe2700453db0269ef3)|2026-12-14|embedded; SysML-v2-Release 2026-10 (15e8a4651), per scripts/pilot-pin.sh|Go API (client/opensysml) in process, Symbol API|go version go1.27.3 linux/amd64|2026-12-14 06:01:06|
+|opensysml-java|OpenSysML|`nightly-20261213-8cd7e01cfc-495-g3e50ed1757` (develop)|[`3e50ed1757`](https://github.com/Open-MBEE/OpenSysML/commit/3e50ed1757058bcd2363fcbe2700453db0269ef3)|2026-12-14|embedded; SysML-v2-Release 2026-10 (15e8a4651), per scripts/pilot-pin.sh|Java client (client/java, installed from this commit), Symbol API, over sysml-grpc built from this commit|openjdk version "21.0.13.1" 2026-11-17|2026-12-14 06:02:55|
+|opensysml-py-props|OpenSysML|`nightly-20261213-8cd7e01cfc-495-g3e50ed1757` (develop)|[`3e50ed1757`](https://github.com/Open-MBEE/OpenSysML/commit/3e50ed1757058bcd2363fcbe2700453db0269ef3)|2026-12-14|embedded; SysML-v2-Release 2026-10 (15e8a4651), per scripts/pilot-pin.sh|Python client (client/python), element properties API (GetElementProperties), over sysml-grpc built from this commit|Python 3.14.4|2026-12-14 06:01:00|
+|opensysml-py|OpenSysML|`nightly-20261213-8cd7e01cfc-495-g3e50ed1757` (develop)|[`3e50ed1757`](https://github.com/Open-MBEE/OpenSysML/commit/3e50ed1757058bcd2363fcbe2700453db0269ef3)|2026-12-14|embedded; SysML-v2-Release 2026-10 (15e8a4651), per scripts/pilot-pin.sh|Python client (client/python), Symbol API, over sysml-grpc built from this commit|Python 3.14.4|2026-12-14 06:00:48|
+|opensysml-rs|OpenSysML|`nightly-20261213-8cd7e01cfc-495-g3e50ed1757` (develop)|[`3e50ed1757`](https://github.com/Open-MBEE/OpenSysML/commit/3e50ed1757058bcd2363fcbe2700453db0269ef3)|2026-12-14|embedded; SysML-v2-Release 2026-10 (15e8a4651), per scripts/pilot-pin.sh|Rust client (client/rust), Symbol API, over sysml-grpc built from this commit|rustc 1.99.1 (58cf8f9c3 2026-10-13)|2026-12-14 06:02:01|
+|opensysml-ts-wasm|OpenSysML|`nightly-20261213-8cd7e01cfc-495-g3e50ed1757` (develop)|[`3e50ed1757`](https://github.com/Open-MBEE/OpenSysML/commit/3e50ed1757058bcd2363fcbe2700453db0269ef3)|2026-12-14|embedded; SysML-v2-Release 2026-10 (15e8a4651), per scripts/pilot-pin.sh|TypeScript client (client/node), Symbol API, over the sysml-wasm WebAssembly module built from this commit (connectWasm)|Node.js v24.22.2|2026-12-14 06:02:37|
+|opensysml-ts|OpenSysML|`nightly-20261213-8cd7e01cfc-495-g3e50ed1757` (develop)|[`3e50ed1757`](https://github.com/Open-MBEE/OpenSysML/commit/3e50ed1757058bcd2363fcbe2700453db0269ef3)|2026-12-14|embedded; SysML-v2-Release 2026-10 (15e8a4651), per scripts/pilot-pin.sh|TypeScript client (client/node), Symbol API, over sysml-grpc built from this commit|Node.js v24.22.2|2026-12-14 06:02:24|
 |pilot-java|SysML v2 Pilot Implementation|`2026-09.1-16-g82d26f18a` (master)|[`82d26f18a7`](https://github.com/Systems-Modeling/SysML-v2-Pilot-Implementation/commit/82d26f18a72569263f1971e1156c0f5f100e0b05)|2026-11-16|sysml.library of the tested commit (0.64.0-SNAPSHOT)|EMF model (org.omg.sysml.lang.sysml) via SysMLInteractive, build 0.64.0-SNAPSHOT|openjdk version "21.0.13.1" 2026-11-17|2026-12-14 00:03:27|
 |sysml-toolkit-rs-checked|sysml-toolkit|`v0.13.0` (HEAD)|[`c8d256bdf6`](https://github.com/Open-MBEE/sysml-toolkit/commit/c8d256bdf6638d3f867e61850df332da43a0f9e9)|2026-11-19|SysML-v2-Release 2026-05 (de1070ae8), submodule spec-refs/SysML-v2-Release|Rust crate sysmlv2-parser, ResolvedModel checked reader (property), closure policy with implied heritage|rustc 1.99.1 (58cf8f9c3 2026-10-13)|2026-12-14 00:03:15|
 |sysml-toolkit-rs|sysml-toolkit|`v0.13.0` (HEAD)|[`c8d256bdf6`](https://github.com/Open-MBEE/sysml-toolkit/commit/c8d256bdf6638d3f867e61850df332da43a0f9e9)|2026-11-19|SysML-v2-Release 2026-05 (de1070ae8), submodule spec-refs/SysML-v2-Release|Rust crate sysmlv2-parser, ResolvedModel compatibility reader (element_properties, derived), closure policy with implied heritage|rustc 1.99.1 (58cf8f9c3 2026-10-13)|2026-12-14 00:03:13|
@@ -33,7 +31,7 @@ Local changes at run time (tracked files only):
 |A03|128|128 / 0 / 0 / 0|128 / 0 / 0 / 0|128 / 0 / 0 / 0|128 / 0 / 0 / 0|128 / 0 / 0 / 0|128 / 0 / 0 / 0|128 / 0 / 0 / 0|128 / 0 / 0 / 0|96 / 0 / 32 / 0|96 / 0 / 32 / 0|128 / 0 / 0 / 0|128 / 0 / 0 / 0|110 / 18 / 0 / 0|
 |A10|36|36 / 0 / 0 / 0|36 / 0 / 0 / 0|36 / 0 / 0 / 0|36 / 0 / 0 / 0|36 / 0 / 0 / 0|36 / 0 / 0 / 0|36 / 0 / 0 / 0|36 / 0 / 0 / 0|20 / 0 / 16 / 0|20 / 0 / 16 / 0|36 / 0 / 0 / 0|36 / 0 / 0 / 0|36 / 0 / 0 / 0|
 |A20|100|100 / 0 / 0 / 0|100 / 0 / 0 / 0|100 / 0 / 0 / 0|100 / 0 / 0 / 0|100 / 0 / 0 / 0|100 / 0 / 0 / 0|100 / 0 / 0 / 0|100 / 0 / 0 / 0|80 / 0 / 20 / 0|80 / 0 / 20 / 0|100 / 0 / 0 / 0|100 / 0 / 0 / 0|100 / 0 / 0 / 0|
-|A30|44|44 / 0 / 0 / 0|34 / 10 / 0 / 0|44 / 0 / 0 / 0|44 / 0 / 0 / 0|34 / 10 / 0 / 0|44 / 0 / 0 / 0|44 / 0 / 0 / 0|34 / 10 / 0 / 0|34 / 10 / 0 / 0|34 / 10 / 0 / 0|44 / 0 / 0 / 0|44 / 0 / 0 / 0|42 / 2 / 0 / 0|
+|A30|44|44 / 0 / 0 / 0|44 / 0 / 0 / 0|44 / 0 / 0 / 0|44 / 0 / 0 / 0|44 / 0 / 0 / 0|44 / 0 / 0 / 0|44 / 0 / 0 / 0|44 / 0 / 0 / 0|44 / 0 / 0 / 0|44 / 0 / 0 / 0|44 / 0 / 0 / 0|44 / 0 / 0 / 0|42 / 2 / 0 / 0|
 |A40|45|45 / 0 / 0 / 0|45 / 0 / 0 / 0|45 / 0 / 0 / 0|45 / 0 / 0 / 0|45 / 0 / 0 / 0|45 / 0 / 0 / 0|45 / 0 / 0 / 0|45 / 0 / 0 / 0|45 / 0 / 0 / 0|45 / 0 / 0 / 0|45 / 0 / 0 / 0|45 / 0 / 0 / 0|45 / 0 / 0 / 0|
 |A50|54|54 / 0 / 0 / 0|54 / 0 / 0 / 0|54 / 0 / 0 / 0|54 / 0 / 0 / 0|54 / 0 / 0 / 0|54 / 0 / 0 / 0|54 / 0 / 0 / 0|54 / 0 / 0 / 0|36 / 0 / 18 / 0|36 / 0 / 18 / 0|54 / 0 / 0 / 0|54 / 0 / 0 / 0|54 / 0 / 0 / 0|
 |A60|32|32 / 0 / 0 / 0|32 / 0 / 0 / 0|32 / 0 / 0 / 0|32 / 0 / 0 / 0|32 / 0 / 0 / 0|32 / 0 / 0 / 0|32 / 0 / 0 / 0|32 / 0 / 0 / 0|32 / 0 / 0 / 0|32 / 0 / 0 / 0|32 / 0 / 0 / 0|32 / 0 / 0 / 0|32 / 0 / 0 / 0|
@@ -52,7 +50,7 @@ Local changes at run time (tracked files only):
 |D20|48|48 / 0 / 0 / 0|48 / 0 / 0 / 0|48 / 0 / 0 / 0|48 / 0 / 0 / 0|48 / 0 / 0 / 0|48 / 0 / 0 / 0|48 / 0 / 0 / 0|48 / 0 / 0 / 0|0 / 0 / 48 / 0|0 / 0 / 48 / 0|48 / 0 / 0 / 0|48 / 0 / 0 / 0|48 / 0 / 0 / 0|
 |E10|48|48 / 0 / 0 / 0|48 / 0 / 0 / 0|48 / 0 / 0 / 0|48 / 0 / 0 / 0|48 / 0 / 0 / 0|48 / 0 / 0 / 0|48 / 0 / 0 / 0|48 / 0 / 0 / 0|48 / 0 / 0 / 0|48 / 0 / 0 / 0|48 / 0 / 0 / 0|48 / 0 / 0 / 0|48 / 0 / 0 / 0|
 |F10|30|30 / 0 / 0 / 0|30 / 0 / 0 / 0|30 / 0 / 0 / 0|30 / 0 / 0 / 0|30 / 0 / 0 / 0|30 / 0 / 0 / 0|30 / 0 / 0 / 0|24 / 0 / 6 / 0|24 / 0 / 6 / 0|30 / 0 / 0 / 0|0 / 0 / 30 / 0|0 / 0 / 30 / 0|0 / 0 / 30 / 0|
-|**all**|2143|2110 / 0 / 33 / 0|2110 / 10 / 23 / 0|2110 / 0 / 33 / 0|2120 / 0 / 23 / 0|2110 / 10 / 23 / 0|2110 / 0 / 33 / 0|2120 / 0 / 23 / 0|2104 / 10 / 29 / 0|940 / 51 / 1152 / 0|1919 / 22 / 202 / 0|2093 / 0 / 50 / 0|1910 / 21 / 50 / 162|1995 / 98 / 50 / 0|
+|**all**|2143|2110 / 0 / 33 / 0|2120 / 0 / 23 / 0|2110 / 0 / 33 / 0|2120 / 0 / 23 / 0|2120 / 0 / 23 / 0|2110 / 0 / 33 / 0|2120 / 0 / 23 / 0|2114 / 0 / 29 / 0|950 / 41 / 1152 / 0|1929 / 12 / 202 / 0|2093 / 0 / 50 / 0|1910 / 21 / 50 / 162|1995 / 98 / 50 / 0|
 
 ## Results
 
@@ -515,24 +513,24 @@ Local changes at run time (tracked files only):
 |A30-024|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|
 |A30-025|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|
 |A30-026|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|
-|A30-027|PASS|FAIL|PASS|PASS|FAIL|PASS|PASS|FAIL|FAIL|FAIL|PASS|PASS|FAIL|
-|A30-028|PASS|FAIL|PASS|PASS|FAIL|PASS|PASS|FAIL|FAIL|FAIL|PASS|PASS|FAIL|
+|A30-027|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|FAIL|
+|A30-028|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|FAIL|
 |A30-029|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|
 |A30-030|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|
-|A30-031|PASS|FAIL|PASS|PASS|FAIL|PASS|PASS|FAIL|FAIL|FAIL|PASS|PASS|PASS|
-|A30-032|PASS|FAIL|PASS|PASS|FAIL|PASS|PASS|FAIL|FAIL|FAIL|PASS|PASS|PASS|
+|A30-031|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|
+|A30-032|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|
 |A30-033|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|
 |A30-034|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|
-|A30-035|PASS|FAIL|PASS|PASS|FAIL|PASS|PASS|FAIL|FAIL|FAIL|PASS|PASS|PASS|
-|A30-036|PASS|FAIL|PASS|PASS|FAIL|PASS|PASS|FAIL|FAIL|FAIL|PASS|PASS|PASS|
+|A30-035|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|
+|A30-036|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|
 |A30-037|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|
 |A30-038|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|
-|A30-039|PASS|FAIL|PASS|PASS|FAIL|PASS|PASS|FAIL|FAIL|FAIL|PASS|PASS|PASS|
-|A30-040|PASS|FAIL|PASS|PASS|FAIL|PASS|PASS|FAIL|FAIL|FAIL|PASS|PASS|PASS|
+|A30-039|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|
+|A30-040|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|
 |A30-041|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|
 |A30-042|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|
-|A30-043|PASS|FAIL|PASS|PASS|FAIL|PASS|PASS|FAIL|FAIL|FAIL|PASS|PASS|PASS|
-|A30-044|PASS|FAIL|PASS|PASS|FAIL|PASS|PASS|FAIL|FAIL|FAIL|PASS|PASS|PASS|
+|A30-043|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|
+|A30-044|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|
 |A40-001|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|
 |A40-002|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|
 |A40-003|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|
@@ -2458,58 +2456,8 @@ Local changes at run time (tracked files only):
 - A20-099 [opensysml-ts] unsupported: the Node client does not bind the Symbol's written facts (the declared value)
 - A20-100 [opensysml-ts-wasm] unsupported: the Node client does not bind the Symbol's written facts (the declared value)
 - A20-100 [opensysml-ts] unsupported: the Node client does not bind the Symbol's written facts (the declared value)
-- A30-027 [opensysml-dotnet] fail: direction A30::CmdPort::cmd: got "out", want "in"
-- A30-027 [opensysml-java] fail: direction A30::CmdPort::cmd: got "out", want "in"
-- A30-027 [opensysml-rs] fail: direction A30::CmdPort::cmd: got "out", want "in"
-- A30-027 [opensysml-ts-wasm] fail: direction A30::CmdPort::cmd: got "out", want "in"
-- A30-027 [opensysml-ts] fail: direction A30::CmdPort::cmd: got "out", want "in"
 - A30-027 [sysml-toolkit-rs] fail: direction A30::CmdPort::cmd: got "<A30::CmdPort::cmd not visible through A30::CmdPort::'~CmdPort'>", want "in"
-- A30-028 [opensysml-dotnet] fail: direction A30::CmdPort::ack: got "in", want "out"
-- A30-028 [opensysml-java] fail: direction A30::CmdPort::ack: got "in", want "out"
-- A30-028 [opensysml-rs] fail: direction A30::CmdPort::ack: got "in", want "out"
-- A30-028 [opensysml-ts-wasm] fail: direction A30::CmdPort::ack: got "in", want "out"
-- A30-028 [opensysml-ts] fail: direction A30::CmdPort::ack: got "in", want "out"
 - A30-028 [sysml-toolkit-rs] fail: direction A30::CmdPort::ack: got "<A30::CmdPort::ack not visible through A30::CmdPort::'~CmdPort'>", want "out"
-- A30-031 [opensysml-dotnet] fail: direction A30::CmdPort::cmd: got "out", want "in"
-- A30-031 [opensysml-java] fail: direction A30::CmdPort::cmd: got "out", want "in"
-- A30-031 [opensysml-rs] fail: direction A30::CmdPort::cmd: got "out", want "in"
-- A30-031 [opensysml-ts-wasm] fail: direction A30::CmdPort::cmd: got "out", want "in"
-- A30-031 [opensysml-ts] fail: direction A30::CmdPort::cmd: got "out", want "in"
-- A30-032 [opensysml-dotnet] fail: direction A30::CmdPort::ack: got "in", want "out"
-- A30-032 [opensysml-java] fail: direction A30::CmdPort::ack: got "in", want "out"
-- A30-032 [opensysml-rs] fail: direction A30::CmdPort::ack: got "in", want "out"
-- A30-032 [opensysml-ts-wasm] fail: direction A30::CmdPort::ack: got "in", want "out"
-- A30-032 [opensysml-ts] fail: direction A30::CmdPort::ack: got "in", want "out"
-- A30-035 [opensysml-dotnet] fail: direction A30::CmdPort::cmd: got "out", want "in"
-- A30-035 [opensysml-java] fail: direction A30::CmdPort::cmd: got "out", want "in"
-- A30-035 [opensysml-rs] fail: direction A30::CmdPort::cmd: got "out", want "in"
-- A30-035 [opensysml-ts-wasm] fail: direction A30::CmdPort::cmd: got "out", want "in"
-- A30-035 [opensysml-ts] fail: direction A30::CmdPort::cmd: got "out", want "in"
-- A30-036 [opensysml-dotnet] fail: direction A30::CmdPort::ack: got "in", want "out"
-- A30-036 [opensysml-java] fail: direction A30::CmdPort::ack: got "in", want "out"
-- A30-036 [opensysml-rs] fail: direction A30::CmdPort::ack: got "in", want "out"
-- A30-036 [opensysml-ts-wasm] fail: direction A30::CmdPort::ack: got "in", want "out"
-- A30-036 [opensysml-ts] fail: direction A30::CmdPort::ack: got "in", want "out"
-- A30-039 [opensysml-dotnet] fail: direction A30::CmdPort::cmd: got "out", want "in"
-- A30-039 [opensysml-java] fail: direction A30::CmdPort::cmd: got "out", want "in"
-- A30-039 [opensysml-rs] fail: direction A30::CmdPort::cmd: got "out", want "in"
-- A30-039 [opensysml-ts-wasm] fail: direction A30::CmdPort::cmd: got "out", want "in"
-- A30-039 [opensysml-ts] fail: direction A30::CmdPort::cmd: got "out", want "in"
-- A30-040 [opensysml-dotnet] fail: direction A30::CmdPort::ack: got "in", want "out"
-- A30-040 [opensysml-java] fail: direction A30::CmdPort::ack: got "in", want "out"
-- A30-040 [opensysml-rs] fail: direction A30::CmdPort::ack: got "in", want "out"
-- A30-040 [opensysml-ts-wasm] fail: direction A30::CmdPort::ack: got "in", want "out"
-- A30-040 [opensysml-ts] fail: direction A30::CmdPort::ack: got "in", want "out"
-- A30-043 [opensysml-dotnet] fail: direction A30::CmdPort::cmd: got "out", want "in"
-- A30-043 [opensysml-java] fail: direction A30::CmdPort::cmd: got "out", want "in"
-- A30-043 [opensysml-rs] fail: direction A30::CmdPort::cmd: got "out", want "in"
-- A30-043 [opensysml-ts-wasm] fail: direction A30::CmdPort::cmd: got "out", want "in"
-- A30-043 [opensysml-ts] fail: direction A30::CmdPort::cmd: got "out", want "in"
-- A30-044 [opensysml-dotnet] fail: direction A30::CmdPort::ack: got "in", want "out"
-- A30-044 [opensysml-java] fail: direction A30::CmdPort::ack: got "in", want "out"
-- A30-044 [opensysml-rs] fail: direction A30::CmdPort::ack: got "in", want "out"
-- A30-044 [opensysml-ts-wasm] fail: direction A30::CmdPort::ack: got "in", want "out"
-- A30-044 [opensysml-ts] fail: direction A30::CmdPort::ack: got "in", want "out"
 - A50-019 [opensysml-ts-wasm] unsupported: the Node client does not bind the Symbol's written facts (the owner); the standard query API is not served by this backend (sysml-wasm has no Query)
 - A50-019 [opensysml-ts] unsupported: the Node client does not bind the Symbol's written facts (the owner); available through the standard query API (owner)
 - A50-020 [opensysml-ts-wasm] unsupported: the Node client does not bind the Symbol's written facts (the owner); the standard query API is not served by this backend (sysml-wasm has no Query)
