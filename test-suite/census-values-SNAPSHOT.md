@@ -5,7 +5,7 @@
 |suite|MDK|version (git describe)|commit|commit date|standard library|API exercised|toolchain|run at (UTC)|
 |--|--|--|--|--|--|--|--|--|
 |pilot-java|SysML v2 Pilot Implementation|`2026-09.1-16-g82d26f18a` (master)|[`82d26f18a7`](https://github.com/Systems-Modeling/SysML-v2-Pilot-Implementation/commit/82d26f18a72569263f1971e1156c0f5f100e0b05)|2026-11-16|sysml.library of the tested commit (0.64.0-SNAPSHOT)|EMF model (org.omg.sysml.lang.sysml) via SysMLInteractive, build 0.64.0-SNAPSHOT|openjdk version "21.0.13.1" 2026-11-17|2026-12-14 00:07:28|
-|opensysml-go-props|OpenSysML|`nightly-20261213-8cd7e01cfc-495-g3e50ed1757` (develop)|[`3e50ed1757`](https://github.com/Open-MBEE/OpenSysML/commit/3e50ed1757058bcd2363fcbe2700453db0269ef3)|2026-12-14|embedded; SysML-v2-Release 2026-10 (15e8a4651), per scripts/pilot-pin.sh|Go API (client/opensysml) in process, element properties API (GetElementProperties)|go version go1.27.3 linux/amd64|2026-12-14 06:04:58|
+|opensysml-go-props|OpenSysML|`nightly-20261213-8cd7e01cfc-642-g34228a909b` (develop)|[`34228a909b`](https://github.com/Open-MBEE/OpenSysML/commit/34228a909ba78e378467fdd26897413d41210c22)|2026-12-14|embedded; SysML-v2-Release 2026-10 (15e8a4651), per scripts/pilot-pin.sh|Go API (client/opensysml) in process, element properties API (GetElementProperties)|go version go1.27.3 linux/amd64|2026-12-15 00:19:29|
 |sysml-toolkit-rs|sysml-toolkit|`v0.13.1` (HEAD)|[`898a13442c`](https://github.com/Open-MBEE/sysml-toolkit/commit/898a13442cd82dd75f63983ea1065b329653d3ab)|2026-12-02|SysML-v2-Release 2026-05 (de1070ae8), submodule spec-refs/SysML-v2-Release|Rust crate sysmlv2-parser, ResolvedModel compatibility reader (element_properties, derived), closure policy with implied heritage|rustc 1.99.1 (58cf8f9c3 2026-10-13)|2026-12-14 06:38:53|
 
 Local changes at run time (tracked files only):
@@ -26,7 +26,7 @@ by qualified name. See the docstring of `census_values.py` for the rules.
 
 Elements: Pilot 4222, opensysml-go-props 4136; matched 4116 (106 of the Pilot's and 20 of opensysml-go-props's without counterpart; 16 matched with another metaclass).
 
-Values compared: 167128: equal 156767, equal but for order 676, different 9685; unanswered by opensysml-go-props 83.
+Values compared: 167138: equal 159164, equal but for order 676, different 7298; unanswered by opensysml-go-props 73.
 
 <details><summary>Elements without counterpart, by metaclass</summary>
 
@@ -53,7 +53,6 @@ Values compared: 167128: equal 156767, equal but for order 676, different 9685; 
 
 |property|compared|equal|order only|different|unanswered|most often only in the Pilot's value|most often only in opensysml-go-props's|
 |--|--:|--:|--:|--:|--:|--|--|
-|`Element::owner`|4116|1729|0|2387|0||`(model element)` 2387|
 |`Namespace::membership`|1717|206|58|1453|0|`#?OwningMembership` 10327; `#?FeatureMembership` 9524; `(model element)` 286|`#?Alias` 251; `#?FeatureMembership` 122; `(model element without counterpart)` 13|
 |`Type::inheritedMembership`|1652|156|47|1449|0|`#?OwningMembership` 10292; `#?FeatureMembership` 9434; `(model element)` 233|`#?FeatureMembership` 122; `(model element without counterpart)` 3; `#?OwningMembership` 2|
 |`Namespace::member`|1717|206|71|1440|0|`#?MultiplicityRange` 6291; `#?Documentation` 2203; `#?Invariant` 890|`#Base::Anything::self` 69; `#Links::Link::participant` 20; `#?Documentation` 18|
@@ -72,7 +71,7 @@ Values compared: 167128: equal 156767, equal but for order 676, different 9685; 
 |`Connector::defaultFeaturingType`|47|8|0|39|0|`(model element)` 6|`(model element)` 33|
 |`Type::ownedFeature`|1652|1621|0|31|0|`(model element)` 27|`(model element without counterpart)` 6|
 |`Type::ownedFeatureMembership`|1652|1621|0|31|0|`(model element)` 27|`(model element without counterpart)` 6|
-|`Feature::type`|1414|1386|0|28|8|`#Performances::BooleanEvaluation` 6; `#States::StateTransitionAction` 5; `#Performances::Evaluation` 4|`#Actions::TransitionAction` 6; `#Base::Anything` 3; `#Performances::LiteralRationalEvaluation` 2|
+|`Feature::type`|1418|1390|0|28|4|`#Performances::BooleanEvaluation` 6; `#States::StateTransitionAction` 5; `#Performances::Evaluation` 4|`#Actions::TransitionAction` 6; `#Base::Anything` 3; `#Performances::LiteralRationalEvaluation` 2|
 |`Type::multiplicity`|1652|1628|0|24|0|`(model element)` 24||
 |`Type::output`|1652|1629|0|23|0|`(model element)` 6; `#ControlFunctions::if::elseValue::result` 1; `#ControlFunctions::if::thenValue::result` 1|`(model element)` 11; `#States::StateTransitionAction::payload` 3; `#Performances::LiteralRationalEvaluation::result` 2|
 |`Definition::usage`|230|211|0|19|0|`#Interfaces::BinaryInterface::participant` 7|`#Ports::Port::self` 12; `#Ports::Port::subports` 12; `#Ports::Port::interfacingPorts` 12|
@@ -110,14 +109,10 @@ Values compared: 167128: equal 156767, equal but for order 676, different 9685; 
 |`Usage::nestedMetadata`|685|684|0|1|0|`(model element)` 1||
 |`Behavior::step`|46|39|7|0|0|||
 
-212 more properties are equal wherever both answer.
+215 more properties are equal wherever both answer.
 
 <details><summary>Examples of different values</summary>
 
-- `Element::owner`
-  - `/OwningMembership[0]` (OwningMembership): Pilot (empty); opensysml-go-props (root)
-  - `F10/OwningMembership[7]` (OwningMembership): Pilot (empty); opensysml-go-props F10
-  - `F10::vehicle/FeatureTyping[0]` (FeatureTyping): Pilot (empty); opensysml-go-props F10::vehicle
 - `Namespace::membership`
   - `F10::vehicle` (PartUsage): Pilot F10::Vehicle/FeatureMembership[0], F10::Vehicle/FeatureMembership[1], F10::Vehicle/FeatureMembership[2], F10::Vehicle/FeatureMembership[3], F10::Vehicle/FeatureMembership[4], F10::Vehicle/FeatureMembership[5], F10::Vehicle/FeatureMembership[6], #?OwningMembership, … (104 more); opensysml-go-props F10::Vehicle/FeatureMembership[0], F10::Vehicle/FeatureMembership[1], F10::Vehicle/FeatureMembership[2], F10::Vehicle/FeatureMembership[3], F10::Vehicle/FeatureMembership[4], F10::Vehicle/FeatureMembership[5], F10::Vehicle/FeatureMembership[6], #?OwningMembership, … (100 more)
   - `F10::Vehicle::c3` (ConnectionUsage): Pilot F10::Vehicle::c3/EndFeatureMembership[0], F10::Vehicle::c3/EndFeatureMembership[1], #?OwningMembership, #?OwningMembership, #?OwningMembership, #?OwningMembership, #?OwningMembership, #?OwningMembership, … (125 more); opensysml-go-props F10::Vehicle::c3/EndFeatureMembership[0], F10::Vehicle::c3/EndFeatureMembership[1], #?OwningMembership, #?OwningMembership, #?OwningMembership, #?OwningMembership, #?OwningMembership, #?OwningMembership, … (107 more)

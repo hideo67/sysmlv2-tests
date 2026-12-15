@@ -3757,6 +3757,52 @@ Still refused by the checked reader:
 Census. Unchanged for sysml-toolkit-rs, in both phases: the census reads
 through the compatibility reader, which v0.13.1 leaves as it was.
 
+## Step 80: OpenSysML at 34228a909b (#3058 fixes #2929, #3059 fixes #3042); suites unchanged, census closer
+OpenSysML develop moved from `3e50ed1757` to `34228a909b` (147 commits, 10
+merged PRs). #3058 derives a relationship's `owner` through its owning
+relationship and closes #2929. #3059 binds the names of implied flow and
+transition features, lists the feature a flow's end owns and closes #3042.
+#3018 and #3021 serve the derived properties of views, viewpoints, cases and
+requirements. #3009 closes leftover review findings, #3066 adds pulling a
+model from a SysML v2 API server, and #3048/#3049/#3052/#3054 are SonarCloud
+refactors. The client changes are the Java `Puller` and rational values in the
+Node client. No adapter changed. sysml-toolkit and the Pilot are unchanged.
+
+Suites. All ten OpenSysML suites are unchanged, details included (java,
+dotnet, py, go 2120 / 0 / 23; rs 2114 / 0 / 29; ts 1929 / 12 / 202; ts-wasm
+950 / 41 / 1152; the props suites as before).
+
+Census. Phase 1, opensysml-go-props: 15 properties that were unanswered
+("not derived by OpenSysML") are now answered: `resultExpression` of analysis
+case definitions and usages, `verifiedRequirement` of verification case
+definitions and usages, `UseCaseUsage::includedUseCase`, `satisfiedViewpoint`,
+`view`, `viewCondition` and `viewRendering` of view definitions,
+`exposedElement`, `satisfiedViewpoint`, `viewCondition` and `viewRendering` of
+view usages, and `viewpointStakeholder` of viewpoint definitions and usages.
+`Element::owner` no longer fills more than the Pilot: 1711/4136 on
+matrix-models (was 4110/4136; the Pilot 1756/4222) and 15615/37842 on
+pilot-examples (was 37650). `Feature::type` is unanswered on 4 elements of
+matrix-models (was 8) and 50 of pilot-examples (was 210). The element counts are
+unchanged (4136, 37842).
+
+Two new notes, neither a defect:
+- `ViewUsage::viewCondition` "always empty" on pilot-examples (0/7; the
+  Pilot 2/9). The Pilot's two are `vehiclePartsTree_Safety` (`filter @Safety`)
+  in `Annex_A_VehicleViews.sysml` and `SysML v2 Spec Annex A
+  SimpleVehicleModel.sysml`. OpenSysML rejects both files (the `vehicle_b`
+  name hiding they import), so the census does not walk them. Read through
+  GetElementProperties, the same view usage answers its filter expression, as
+  does a view definition's `filter`.
+- `VerificationCaseDefinition::verifiedRequirement`,
+  `ViewDefinition::satisfiedViewpoint` and `ViewUsage::exposedElement` "fill
+  more". The first two fill as many elements as the Pilot (3 and 1) out of
+  fewer elements. `exposedElement` fills 4 of 7 view usages, the Pilot 1 of 9;
+  phase 2 cannot compare values on pilot-examples. Not looked into further.
+
+Phase 2 (matrix-models): `Element::owner` now equals the Pilot's on every
+element, so the 2387 differences in it are gone: different 7298 (was 9685),
+unanswered 73 (was 83), and 215 properties equal wherever both answer (was 212).
+
 ## Plan status
 All matrices of the Step 3 plan are written: 21 matrices, 1558 cases (A01,
 A02, A03, A10, A20, A30, A40, A50, A60, B10, B11, B12, B20, C01, C10, C20,
